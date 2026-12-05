@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { installCommunityMediaRoutes } from './helpers/community-media-externals.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const BASE_URL=process.env.BASE_URL||'http://127.0.0.1:4173/';
@@ -17,8 +18,6 @@ async function installRoutes(page){
     if(offset+limit<fixtureItems.length)body.next=`/v1/items?full=true&offset=${offset+limit}&limit=${limit}`;
     await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
   });
-  await page.route('https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json',route=>route.fulfill({status:503,body:'{}'}));
-  await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/items?ref=main',route=>route.fulfill({status:503,body:'{}'}));
   await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify([{name:'quality_gate_ui.json',type:'file',download_url:questUrl}])}));
   await page.route(questUrl,route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(quest)}));
 }
@@ -29,7 +28,9 @@ const expected=['https://suno.com/s/vbkPccvrI66ij4gJ','https://suno.com/s/trsx9n
 const labels={de:'▶ Auf Suno anhören',en:'▶ Listen on Suno',fr:'▶ Écouter sur Suno',es:'▶ Escuchar en Suno',it:'▶ Ascolta su Suno'};
 try{
 for(const width of [320,412,1280])for(const surface of ['light','black'])for(const language of ['en','de','fr','es','it']){
-  const context=await browser.newContext({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600});
+  console.log(`Radio case ${width}px ${surface} ${language}`);
+  const context=await browser.newContext({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600,reducedMotion:'reduce'});
+  await installCommunityMediaRoutes(context);
   await context.addInitScript(({language,surface})=>{
     localStorage.setItem('arcLang',language==='de'?'de':'en');
     localStorage.setItem('arcUiLanguage',language);
@@ -43,8 +44,7 @@ for(const width of [320,412,1280])for(const surface of ['light','black'])for(con
   await installRoutes(page);
   await context.route('https://suno.com/s/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>Suno link test fixture</title>'}));
   await page.goto(BASE_URL,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelector('#dataStatusPersistent')?.dataset.state==='live');
-  await page.waitForFunction(l=>document.documentElement.lang===l,language);
+  await page.waitForFunction(l=>document.documentElement.lang===l&&typeof window.arcSetLanguage==='function'&&Boolean(document.querySelector('.fan-creations-hub')),language);
   await page.evaluate(s=>document.documentElement.dataset.surface=s,surface);
   const tile=page.locator('[data-app-target="raiderRadio"]');
   assert.equal(await tile.locator('b').innerText(),'Fan Creations');
