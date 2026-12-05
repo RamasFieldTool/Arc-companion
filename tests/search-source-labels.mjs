@@ -21,7 +21,7 @@ for(const locale of Object.keys(copies))for(const fallback of [false,true]){
  await expect(page.locator('.recycle-group .search-group-head b')).toHaveText(copies[locale][1]);
  await expect(page.locator('.recycle-group .search-group-head small')).toHaveText(hints[locale]);
  await expect(page.locator('.recycle-source-yield>span').first()).toHaveText(copies[locale][2]+':');
- await expect(page.locator('#liveEventsSourceText')).toContainText(fallback?copies[locale][3]:({de:'offizieller Embark',en:'official Embark',fr:'officiel d’Embark',es:'oficial de Embark',it:'ufficiale Embark'}[locale]));
+ await expect(page.locator('#liveEventsSourceText')).toContainText(fallback?copies[locale][3]:({de:'offizieller Embark',en:'official Embark',fr:'officiel d’Embark',es:'oficial de Embark',it:'ufficiale di Embark'}[locale]));
  if(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)>2)throw Error('Search overflow');
  await page.locator('#appBack').click();await page.locator('#arcLanguageButton').click();
  const other=locale==='de'?'fr':'de';

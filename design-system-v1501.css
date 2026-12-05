@@ -177,6 +177,14 @@ body.palette-enabled .launcher-utilities button{
   min-height:40px!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:999px!important;
   color:var(--ui-muted)!important;font-size:13px!important;
 }
+/* The home shortcut opens the existing quest tab inside My planning. */
+#appLauncher .launcher-quest-shortcut{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;
+  color:var(--ui-text,#edf1f7);background:var(--ui-panel,#202733);font-size:13px;font-weight:700;text-decoration:none;
+}
+#appLauncher .launcher-quest-shortcut:is(:hover,:focus-visible){text-decoration:underline}
+#appLauncher .launcher-quest-shortcut:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
 @media(hover:hover){body.palette-enabled #appLauncher .app-tile:hover{transform:translateY(-2px)!important;border-color:var(--tile-color)!important;box-shadow:0 8px 20px var(--ui-shadow)!important}}
 body.palette-enabled #appLauncher .app-tile:focus-visible{outline:3px solid var(--tile-color)!important;outline-offset:2px!important}
 

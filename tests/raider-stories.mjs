@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { installCommunityMediaRoutes } from './helpers/community-media-externals.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -58,6 +59,9 @@ for(const lang of ['de','en','fr','es']){
 }
 
 const BASE_URL=process.env.BASE_URL||'http://127.0.0.1:4173/';
+const requestedWidth=process.env.STORY_TEST_WIDTH;
+assert.ok(requestedWidth===undefined||['360','390','430'].includes(requestedWidth),'STORY_TEST_WIDTH must be 360, 390 or 430');
+const widths=values=>values.filter(width=>requestedWidth===undefined||requestedWidth===String(width));
 const bluffSource=storyContext.window.RFTCommunityStories.find(story=>story.id==='veraeppelt');
 assert.equal(bluffSource.author,'Zoe Bristow');
 assert.equal(createHash('sha256').update(bluffSource.content).digest('hex'),'0dbc80ffde9cac5c0f9ca4214d02c910b928dfead4a6d71078d0bad328b3de0b');
@@ -98,10 +102,12 @@ async function installRoutes(page){
 }
 async function visible(page,selector){await page.locator(selector).waitFor({state:'visible'});}
 async function hash(page,value){await page.waitForFunction(expected=>location.hash===expected,value);}
+async function waitForStoryControls(page){
+  await page.waitForFunction(()=>typeof window.arcSetLanguage==='function'&&Boolean(document.querySelector('#arcLanguageButton')));
+}
 async function checkText(page,language){
   const expected=storyExpected[language];
-  // Boot reapplies the engine language after both catalog and quests settle.
-  await page.waitForFunction(()=>['live','partial','fallback'].includes(document.getElementById('dataStatusPersistent')?.dataset.state)&&typeof window.arcSetLanguage==='function');
+  await waitForStoryControls(page);
   await page.waitForFunction(({language,title,credit})=>document.querySelector('.fan-story-body')?.lang===language&&document.querySelector('.fan-story-title')?.textContent===title&&!document.querySelector('.fan-story-body h3')&&document.querySelector('.fan-story-credit p')?.textContent===credit,{language,title:expected.title,credit:expected.credit});
   const text=await page.locator('.fan-story-body').evaluate(el=>[...el.children].map(node=>node.textContent).join('\n\n'));
   assert.equal(await page.locator('.fan-story-body').getAttribute('lang'),language);
@@ -129,8 +135,9 @@ async function checkLayout(page,expectedInk='rgb(238, 231, 220)'){
 await mkdir(new URL('../test-artifacts/stories/',import.meta.url),{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
-  for(const width of [360,430])for(const surface of ['light','dark','black']){
-    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true});
+  for(const width of widths([360,430]))for(const surface of ['light','dark','black']){
+    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await installCommunityMediaRoutes(context);
     await context.addInitScript(surface=>{
       if(!localStorage.getItem('arcUiLanguage')){
         localStorage.setItem('arcLang','de');
@@ -143,7 +150,7 @@ try{
     page.on('pageerror',error=>errors.push(String(error)));
     await installRoutes(page);
     await page.goto(BASE_URL+'#raiderRadio/stories/veraeppelt',{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>['live','partial','fallback'].includes(document.getElementById('dataStatusPersistent')?.dataset.state)&&typeof window.arcSetLanguage==='function');
+    await waitForStoryControls(page);
     await visible(page,'.fan-story-detail');
     for(const language of ['de','en','fr','es','it']){
       const expected=bluffSource.translations[language];
@@ -179,8 +186,9 @@ try{
     console.log(`PASS Veräppelt ${width}px ${surface}: five languages, full prose, portrait cover, reload and back navigation`);
     await context.close();
   }
-  for(const width of [360,390,430])for(const surface of ['light','dark','black'])for(const language of ['de','en','fr','es']){
-    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true});
+  for(const width of widths([360,390,430]))for(const surface of ['light','dark','black'])for(const language of ['de','en','fr','es']){
+    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await installCommunityMediaRoutes(context);
     await context.addInitScript(({language,surface})=>{
       localStorage.setItem('arcLang',language==='de'?'de':'en');
       localStorage.setItem('arcUiLanguage',language);
@@ -272,7 +280,7 @@ try{
     // Zoe's story follows the selected app language, including a switch while open.
     await page.goto(BASE_URL+'#raiderRadio/stories/captain-defib',{waitUntil:'domcontentloaded'});
     await visible(page,'.fan-story-detail');
-    await page.waitForFunction(()=>['live','partial','fallback'].includes(document.getElementById('dataStatusPersistent')?.dataset.state)&&typeof window.arcSetLanguage==='function');
+    await waitForStoryControls(page);
     for(const targetLanguage of [language,...['de','en','fr','es'].filter(value=>value!==language)]){
       const expected=zoeSource.translations[targetLanguage];
       await page.evaluate(lang=>window.arcSetLanguage(lang),targetLanguage);
@@ -293,7 +301,7 @@ try{
     assert.equal(await page.locator('.fan-story-detail .fan-story-author').textContent(),'Zoe Bristow');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
     await page.reload({waitUntil:'domcontentloaded'});await visible(page,'.fan-legend-reveal');
-    await page.waitForFunction(()=>typeof window.arcSetLanguage==='function');
+    await waitForStoryControls(page);
     await page.locator('.fan-story-view>.fan-view-back').tap();await visible(page,'.fan-stories-grid');
     assert.equal(await page.locator('.fan-story-card').count(),7);
     const cardExpected=zoeSource.translations[await page.evaluate(()=>document.documentElement.lang)];
@@ -328,8 +336,9 @@ try{
     await context.close();
   }
   // Italian uses the existing selector overlay, rather than arcSetLanguage('it').
-  for(const width of [360,390])for(const surface of ['light','dark','black']){
-    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true});
+  for(const width of widths([360,390]))for(const surface of ['light','dark','black']){
+    const context=await browser.newContext({viewport:{width,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await installCommunityMediaRoutes(context);
     await context.addInitScript(surface=>{
       if(!localStorage.getItem('arcUiLanguage')){
         localStorage.setItem('arcLang','en');localStorage.setItem('arcUiLanguage','en');
@@ -340,7 +349,7 @@ try{
     page.on('pageerror',error=>errors.push(String(error)));
     await installRoutes(page);
     await page.goto(BASE_URL,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>['live','partial','fallback'].includes(document.getElementById('dataStatusPersistent')?.dataset.state));
+    await waitForStoryControls(page);
     for(const language of ['it','de','it','en','it']){
       if(await page.locator('#appBack').isVisible())await page.locator('#appBack').tap();
       await visible(page,'#appLauncher');
@@ -354,17 +363,42 @@ try{
         const expected=story.translations?.[language]||story.translations?.[story.originalLanguage||story.language]||story.translations?.de||{title:story.title,summary:story.summary,content:story.content};
         const expectedLanguage=story.translations?.[language]?language:(story.originalLanguage||story.language||'de');
         assert.ok(expected?.content.length>(story.id==='der-letzte-schlag'?800:1500),`${story.id} ${language}: original story content missing`);
-        await page.waitForFunction(({id,title})=>document.querySelector(`[data-story-id="${id}"] .fan-story-card-title`)?.textContent===title,{id:story.id,title:expected.title});
-        assert.equal(await page.locator(`[data-story-id="${story.id}"] .fan-story-summary`).textContent(),expected.summary);
-        if(language==='it')assert.equal(await page.locator(`[data-story-id="${story.id}"] .fan-story-read`).textContent(),'Leggi il racconto');
+        // The story module and language overlay can update in different frames.
+        // Capture each verified view together instead of reading across re-renders.
+        const card=await (await page.waitForFunction(({id,title,summary,read})=>{
+          const card=document.querySelector(`[data-story-id="${id}"]`);
+          const actual={
+            title:card?.querySelector('.fan-story-card-title')?.textContent,
+            summary:card?.querySelector('.fan-story-summary')?.textContent,
+            read:card?.querySelector('.fan-story-read')?.textContent,
+          };
+          return actual.title===title&&actual.summary===summary&&(!read||actual.read===read)?actual:false;
+        },{id:story.id,title:expected.title,summary:expected.summary,read:language==='it'?'Leggi il racconto':null})).jsonValue();
+        assert.equal(card.summary,expected.summary);
+        if(language==='it')assert.equal(card.read,'Leggi il racconto');
         await page.locator(`[data-story-id="${story.id}"] .fan-story-read`).tap();await visible(page,'.fan-story-detail');
-        await page.waitForFunction(lang=>document.querySelector('.fan-story-body')?.lang===lang,expectedLanguage);
-        assert.equal(await page.locator('.fan-story-title').textContent(),expected.title);
-        assert.equal(await page.locator('.fan-story-body').evaluate(el=>[...el.children].map(node=>node.textContent).join('\n\n')),expected.content);
-        await page.waitForFunction(()=>document.querySelector('.fan-story-hero>img')?.naturalWidth>0);
+        const detail=await (await page.waitForFunction(({lang,title,content,back,credit})=>{
+          const body=document.querySelector('.fan-story-body');
+          const actual={
+            lang:body?.lang,
+            title:document.querySelector('.fan-story-title')?.textContent,
+            prose:body?[...body.children].map(node=>node.textContent).join('\n\n'):'',
+            back:document.querySelector('.fan-story-view>.fan-view-back')?.textContent,
+            credit:document.querySelector('.fan-story-credit p')?.textContent,
+          };
+          return actual.lang===lang&&actual.title===title&&actual.prose===content&&
+            (!back||actual.back===back)&&(!credit||actual.credit===credit)&&
+            document.querySelector('.fan-story-hero>img')?.naturalWidth>0?actual:false;
+        },{
+          lang:expectedLanguage,title:expected.title,content:expected.content,
+          back:language==='it'?'← Torna a Raider Stories':null,
+          credit:language==='it'?`Racconto della community di ${story.author}`:null,
+        })).jsonValue();
+        assert.equal(detail.title,expected.title);
+        assert.equal(detail.prose,expected.content);
         if(language==='it'){
-          assert.equal(await page.locator('.fan-story-view>.fan-view-back').textContent(),'← Torna a Raider Stories');
-          assert.equal(await page.locator('.fan-story-credit p').first().textContent(),`Racconto della community di ${story.author}`);
+          assert.equal(detail.back,'← Torna a Raider Stories');
+          assert.equal(detail.credit,`Racconto della community di ${story.author}`);
           await checkLayout(page,story.id==='leaper'||story.id==='der-letzte-schlag'||story.id==='spitzhacken-therapie'?'rgb(242, 241, 230)':story.id==='captain-defib'?'rgb(255, 240, 217)':'rgb(238, 231, 220)');
           if(story.id==='captain-defib'){
             assert.equal(await page.locator('.fan-legend-question').textContent(),expected.nameQuestion);
@@ -393,7 +427,7 @@ try{
       }
     }
     assert.deepEqual(errors,[]);
-    console.log(`PASS Italian all five stories ${width}px ${surface}: real selector IT–DE–IT–EN–IT, complete prose, cards, credits, reload, mobile layout and runtime`);
+    console.log(`PASS Italian all seven stories ${width}px ${surface}: real selector IT–DE–IT–EN–IT, complete prose, cards, credits, reload, mobile layout and runtime`);
     await context.close();
   }
 }finally{await browser.close();}

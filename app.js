@@ -426,7 +426,16 @@ function questStatusText(){
 }
 function renderQuestSourceStatus(){
   if(!questStatus)return;
-  questStatus.textContent=questStatusText();
+  const locale=window.RFTDataLabels?.language()||localStorage.getItem('arcUiLanguage')||lang;
+  const added=questLoadState==='loading'?0:quests.filter(q=>q.rftSupplement===true).length;
+  const supplementLabels={
+    de:'Community-Quests ergänzt (ARC Tracker, Stand 20.11.2026).',
+    en:'community quests added (ARC Tracker, data updated 20 Nov 2026).',
+    fr:'quêtes communautaires ajoutées (ARC Tracker, données du 20 nov. 2026).',
+    es:'misiones de la comunidad añadidas (ARC Tracker, datos del 20 nov. 2026).',
+    it:'missioni della community aggiunte (ARC Tracker, dati del 20 nov. 2026).'
+  };
+  questStatus.textContent=questStatusText()+(added?` ${added} ${supplementLabels[locale]||supplementLabels.en}`:'');
   questStatus.dataset.state=questLoadState;
   questStatus.classList.toggle('load-error',questLoadState==='error');
   questStatus.classList.toggle('load-partial',questLoadState==='partial'||questLoadState==='snapshot');
@@ -513,7 +522,7 @@ async function refreshQuests(){
       result={quests:await loadQuestSnapshot(),state:'snapshot',loaded:0,total:0};
     }
     if(generation!==questLoadGeneration)return;
-    quests=result.quests;
+    quests=window.RFTQuestSupplement?.merge(result.quests)||result.quests;
     questLoadError=false;
     questLoadState=result.state;
     questLoadCounts={loaded:result.loaded,total:result.total};
@@ -570,7 +579,13 @@ async function loadFullCatalog(){
           throw error;
         }
         const data=await r.json();
-        if(total===null) total=Number(data.total ?? data.count ?? 0) || null;
+        const pageTotal=Number(data.total ?? data.count ?? 0) || null;
+        if(total===null) total=pageTotal;
+        else if(total!==pageTotal){
+          const error=new Error('Catalog total changed during pagination');
+          error.catalogIncomplete=true;
+          throw error;
+        }
         if(!Array.isArray(data.items)) throw new Error('Invalid item response');
         all.push(...data.items);
         if(!data.next) break;
@@ -578,13 +593,18 @@ async function loadFullCatalog(){
         if(offset>2000) throw new Error('Pagination guard');
       }
       const unique=[...new Map(all.map(i=>[i.id,i])).values()];
-      if(total && unique.length!==total) throw new Error(`Catalog incomplete ${unique.length}/${total}`);
+      if(total && unique.length!==total){
+        const error=new Error(`Catalog incomplete ${unique.length}/${total}`);
+        error.catalogIncomplete=true;
+        throw error;
+      }
       return mergeManualCatalogItems(unique);
     }catch(error){
       if(error?.catalogSourceChanged&&pass===0){
         console.warn('Catalog source changed during pagination; restarting from the selected backup.',error);
         continue;
       }
+      if(pass===0&&selectedSource==='mahcks'&&error.catalogIncomplete&&await window.RFTCatalogSelectBackup?.(error))continue;
       throw error;
     }
   }
@@ -641,28 +661,58 @@ async function mergeManualCatalogItems(catalog){
 const CATALOG_CACHE_KEY='rftItemCatalogCacheV1';
 const CATALOG_CHECK_KEY='rftItemCatalogLastCheckV1';
 const CATALOG_REFRESH_INTERVAL=30*24*60*60*1000;
+const CATALOG_RECOVERY_CHECK_KEY='rftItemCatalogRecoveryCheckV1';
+const CATALOG_RECOVERY_INTERVAL=15*60*1000;
+const CATALOG_BACKUP_INTERVAL=6*60*60*1000;
+function catalogIsDegraded(source){return source==='local-fallback'||source==='github-partial'}
 
 function readCatalogCache(){
   try{
     const saved=JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY)||'null');
     const minimumCount=saved?.source==='local-fallback'?1:100;
-    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','local-fallback'].includes(saved.source)||!Number.isFinite(Date.parse(saved.checkedAt)))return null;
+    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','github-partial','local-fallback'].includes(saved.source)||!Number.isFinite(Date.parse(saved.checkedAt)))return null;
     const ids=new Set();
     for(const item of saved.items){if(!item?.id||typeof item.id!=='string'||ids.has(item.id))return null;ids.add(item.id)}
     return saved;
   }catch{return null}
 }
-function saveCatalogCache(catalog,source,checkedAt=new Date().toISOString()){
+function saveCatalogCache(catalog,source,checkedAt=new Date().toISOString(),generatedAt=globalThis.window?.__arcCatalogMeta?.generatedAt){
   try{
-    localStorage.setItem(CATALOG_CACHE_KEY,JSON.stringify({version:1,source,checkedAt,items:catalog}));
+    localStorage.setItem(CATALOG_CACHE_KEY,JSON.stringify({version:1,source,checkedAt,generatedAt,items:catalog}));
     return true;
   }catch(error){console.warn('Catalog cache could not be saved.',error);return false}
 }
 function catalogCheckIsDue(cache){
   try{
-    const checked=Date.parse(localStorage.getItem(CATALOG_CHECK_KEY)||cache?.checkedAt||'');
-    return !Number.isFinite(checked)||Date.now()-checked>=CATALOG_REFRESH_INTERVAL;
+    const degraded=catalogIsDegraded(cache?.source);
+    const interval=degraded?CATALOG_RECOVERY_INTERVAL:cache?.source==='snapshot'||cache?.source==='github'?CATALOG_BACKUP_INTERVAL:CATALOG_REFRESH_INTERVAL;
+    const checked=Date.parse(degraded?localStorage.getItem(CATALOG_RECOVERY_CHECK_KEY)||'':localStorage.getItem(CATALOG_CHECK_KEY)||cache?.checkedAt||'');
+    return !Number.isFinite(checked)||Date.now()-checked>=interval;
+
   }catch{return true}
+}
+
+function restoreCatalogMetadata(cache){
+  window.RFTCatalogUseCachedMeta?.(cache.source,cache.checkedAt,{partial:cache.source==='github-partial',generatedAt:cache.generatedAt});
+}
+function markCatalogCheck(checkedAt){
+  try{
+    localStorage.setItem(CATALOG_CHECK_KEY,checkedAt);
+    localStorage.setItem(CATALOG_RECOVERY_CHECK_KEY,checkedAt);
+  }catch{}
+}
+let catalogRequest=null;
+function runCatalogRequest(work){
+  if(catalogRequest)return catalogRequest;
+  window.RFTCatalogUpdating=true;
+  window.RFTCatalogRefreshFailed=false;
+  catalogRequest=Promise.resolve().then(work).finally(()=>{
+    catalogRequest=null;
+    window.RFTCatalogUpdating=false;
+    window.renderDataStatus?.();
+  });
+  window.renderDataStatus?.();
+  return catalogRequest;
 }
 
 async function boot(){
@@ -672,7 +722,7 @@ async function boot(){
   if(cached){
     items=cached.items;
     usingFallback=cached.source==='local-fallback';
-    window.RFTCatalogUseCachedMeta?.(cached.source,cached.checkedAt);
+    restoreCatalogMetadata(cached);
   }
   try{
     goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
@@ -682,7 +732,7 @@ async function boot(){
       if(items.length!==cached.items.length)saveCatalogCache(items,cached.source,cached.checkedAt);
       ({items,goals}=window.RFTFrozenTrailData.extend(items,goals));
       applyLanguage();
-      if(catalogCheckIsDue(cached))void refreshCatalogFromNetwork(cached);
+      if(catalogCheckIsDue(cached))void window.RFTCatalogRefresh();
       return;
     }
   }catch(err){
@@ -699,17 +749,18 @@ async function boot(){
   }
 
   const checkedAt=new Date().toISOString();
-  try{localStorage.setItem(CATALOG_CHECK_KEY,checkedAt)}catch{}
+  markCatalogCheck(checkedAt);
   try{
     items=await loadFullCatalog();
     const source=window.__arcCatalogMeta?.source||'mahcks';
     usingFallback=source==='local-fallback';
     saveCatalogCache(items,source,checkedAt);
-    if(source!=='mahcks')window.RFTCatalogUseCachedMeta?.(source,checkedAt,{partial:window.__arcCatalogMeta?.partial===true});
+    if(source!=='mahcks')window.RFTCatalogUseCachedMeta?.(source,checkedAt,{partial:window.__arcCatalogMeta?.partial===true,generatedAt:window.__arcCatalogMeta?.generatedAt});
     else if(window.__arcCatalogMeta)window.__arcCatalogMeta.checkedAt=checkedAt;
   }catch(err){
     console.error(err);
     try{
+      window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       items=await fetch('items.json?v=294',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
       if(!goals.length)goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
@@ -733,29 +784,40 @@ async function boot(){
 }
 
 async function refreshCatalogFromNetwork(cached){
+  const priorMeta=window.__arcCatalogMeta;
   const checkedAt=new Date().toISOString();
-  try{localStorage.setItem(CATALOG_CHECK_KEY,checkedAt)}catch{}
+  markCatalogCheck(checkedAt);
+  window.RFTCatalogRetryLive?.();
   try{
     const fresh=await loadFullCatalog();
     const source=window.__arcCatalogMeta?.source||'mahcks';
+    // Don't replace a known complete on-device catalog with a partial remote result.
+    if(cached&&!catalogIsDegraded(cached.source)&&catalogIsDegraded(source))throw new Error('New catalog is partial');
     const corrected=fresh.map(window.RFTCatalogUpdate.correct);
     const expanded=window.RFTFrozenTrailData.extend(corrected,goals);
     items=expanded.items;
     usingFallback=source==='local-fallback';
     saveCatalogCache(fresh,source,checkedAt);
-    if(source!=='mahcks')window.RFTCatalogUseCachedMeta?.(source,checkedAt,{partial:window.__arcCatalogMeta?.partial===true});
+    if(source!=='mahcks')window.RFTCatalogUseCachedMeta?.(source,checkedAt,{partial:window.__arcCatalogMeta?.partial===true,generatedAt:window.__arcCatalogMeta?.generatedAt});
     else if(window.__arcCatalogMeta)window.__arcCatalogMeta.checkedAt=checkedAt;
     status.classList.remove('load-error');
     applyLanguage();
     window.renderDataStatus?.();
   }catch(error){
-    console.warn('Monthly catalog check failed; retaining the validated local catalog cache.',error);
-    usingFallback=cached.source==='local-fallback';
-    window.RFTCatalogUseCachedMeta?.(cached.source,cached.checkedAt);
+    console.warn('Catalog refresh failed; retaining available items.',error);
+    window.RFTCatalogRefreshFailed=true;
+    if(cached){
+      usingFallback=cached.source==='local-fallback';
+      restoreCatalogMetadata(cached);
+    }else if(priorMeta){
+      window.__arcCatalogMeta=priorMeta;
+    }
     window.renderDataStatus?.();
   }
 }
-boot();
+window.RFTCatalogRefresh=()=>runCatalogRequest(()=>refreshCatalogFromNetwork(readCatalogCache()));
+window.RFTCatalogBooting=true;
+void boot().finally(()=>{window.RFTCatalogBooting=false;window.renderDataStatus?.()});
 
 document.getElementById('questRetry')?.addEventListener('click',()=>void refreshQuests());
 

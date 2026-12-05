@@ -16,7 +16,17 @@ const questUrl='https://raw.githubusercontent.com/RaidTheory/arcraiders-data/mai
 function itemLabel(item){return item?.name?.de||item?.name?.en||item?.de||item?.en||item?.id||''}
 async function installRoutes(page,mode){
  await installItemCatalogRoute(page,fixtureItems,mode);
- await page.route(SNAPSHOT_URL,async route=>{if(mode==='snapshot'||mode==='invalid-live')await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(snapshotFixture)});else await route.fulfill({status:503,contentType:'application/json',body:'{"error":"simulated snapshot outage"}'})});
+ if(['short-page','cross-page-duplicate'].includes(mode)){
+  const raw=Array.from({length:137},(_,i)=>({...fixtureItems[i%fixtureItems.length],id:`catalog_source_regression_${i}`}));
+  await page.route('https://arcdata.mahcks.com/v1/items**',async route=>{
+   const u=new URL(route.request().url()),offset=Number(u.searchParams.get('offset')),limit=Number(u.searchParams.get('limit'));
+   let slice=raw.slice(offset,offset+limit);
+   if(offset===90&&mode==='short-page')slice=slice.slice(0,-1);
+   if(offset===90&&mode==='cross-page-duplicate')slice[0]=raw[89];
+   await route.fulfill({status:200,json:{items:slice,total:raw.length,count:slice.length,offset,limit,next:offset+limit<raw.length?`?offset=${offset+limit}`:undefined}});
+  });
+ }
+ await page.route(SNAPSHOT_URL,async route=>{if(['snapshot','invalid-live','short-page','cross-page-duplicate'].includes(mode))await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(snapshotFixture)});else await route.fulfill({status:503,contentType:'application/json',body:'{"error":"simulated snapshot outage"}'})});
  await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/items?ref=main',async route=>{if(mode==='github'||mode==='partial')await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fallbackFiles.map(({name,type,download_url})=>({name,type,download_url})))});else await route.fulfill({status:503,contentType:'application/json',body:'{"error":"simulated GitHub outage"}'})});
  for(let i=0;i<fallbackFiles.length;i++){const file=fallbackFiles[i];await page.route(file.download_url,async route=>{if(mode==='partial'&&i===fallbackFiles.length-1)await route.fulfill({status:503,contentType:'application/json',body:'{"error":"simulated single-file failure"}'});else await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(file.item)})})}
  await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',async route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify([{name:'quality_gate_quest.json',type:'file',download_url:questUrl}])}));
@@ -43,4 +53,40 @@ async function runScenario(browser,{name,mode,expectedState,interactive=false,mo
  }
  if(pageErrors.length)throw new Error(`${name}: uncaught browser error(s): ${pageErrors.join(' | ')}`);console.log(`PASS ${name}: ${expectedState} via ${source}`);await context.close();
 }
-const browser=await chromium.launch({headless:true});try{await runScenario(browser,{name:'Mahcks live + unified planning interactions',mode:'live',expectedState:'live',interactive:true});await runScenario(browser,{name:'Monthly Mahcks cache avoids repeat API requests',mode:'live',expectedState:'cached',cached:true});await runScenario(browser,{name:'Failed monthly refresh retains cached Mahcks catalog',mode:'fallback',expectedState:'cached',expiredCache:true});await runScenario(browser,{name:'Invalid Mahcks page selects validated snapshot',mode:'invalid-live',expectedState:'snapshot'});await runScenario(browser,{name:'Mahcks down, validated Ramas snapshot',mode:'snapshot',expectedState:'snapshot'});await runScenario(browser,{name:'Mahcks and snapshot down, complete RaidTheory catalog',mode:'github',expectedState:'github'});await runScenario(browser,{name:'Mahcks and snapshot down, partial RaidTheory catalog',mode:'partial',expectedState:'partial'});await runScenario(browser,{name:'All external item sources down',mode:'fallback',expectedState:'fallback'});await runScenario(browser,{name:'Mobile browser emulation + unified planning persistence',mode:'snapshot',expectedState:'snapshot',interactive:true,mobile:true});await runScenario(browser,{name:'Slow Mahcks response within timeout remains live',mode:'slow-live',expectedState:'live',mobile:true});console.log('All browser and mobile-emulation quality-gate scenarios passed.')}finally{await browser.close()}
+
+async function runRecovery(browser){
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ await context.addInitScript(()=>{
+  if(sessionStorage.getItem('recovery-fixture'))return;
+  sessionStorage.setItem('recovery-fixture','1');
+  const now=new Date().toISOString();
+  localStorage.setItem('arcLang','en');localStorage.setItem('arcUiLanguage','en');localStorage.setItem('arcLanguageOnboardingPending','0');
+  localStorage.setItem('arcOwned',JSON.stringify({wire:7}));
+  localStorage.setItem('rftItemCatalogLastCheckV1',now);
+  localStorage.setItem('rftItemCatalogCacheV1',JSON.stringify({version:1,source:'local-fallback',checkedAt:now,items:[{id:'wire',name:{en:'Wire'}}]}));
+ });
+ const page=await context.newPage();
+ let requests=0;page.on('request',r=>{if(new URL(r.url()).hostname==='arcdata.mahcks.com')requests++});
+ await installRoutes(page,'fallback');
+ await page.goto(BASE_URL,{waitUntil:'domcontentloaded'});
+ await waitForState(page,'fallback');
+ await page.waitForFunction(()=>localStorage.getItem('rftItemCatalogRecoveryCheckV1')&&!window.RFTCatalogUpdating&&!window.RFTCatalogBooting);
+ if(!requests)throw new Error('Previously stored base data did not receive an immediate recovery check');
+ await page.locator('[data-app-target="itemsSection"]').tap();
+ const panel=page.locator('#searchCatalogStatus');
+ if(!(await panel.innerText()).includes('Base data can be missing items'))throw new Error('Missing inline base-data warning');
+ await page.route('https://arcdata.mahcks.com/v1/items**',route=>{
+  const offset=Number(new URL(route.request().url()).searchParams.get('offset'))||0;
+  const rows=fixtureItems.slice(offset,offset+45);
+  return route.fulfill({status:200,json:{items:rows,total:fixtureItems.length,count:rows.length,offset,next:offset+45<fixtureItems.length?'next':undefined}});
+ });
+ await page.locator('#retrySearchCatalog').tap();
+ await waitForState(page,'live');
+ if(!(await panel.innerText()).includes('Source: Mahcks'))throw new Error('Live source was not shown after retry');
+ const owned=await page.evaluate(()=>JSON.parse(localStorage.getItem('arcOwned')).wire);
+ if(owned!==7)throw new Error('Catalog retry touched saved stock');
+ console.log('PASS degraded cache migration, visible source, manual retry, retained inventory');
+ await context.close();
+}
+
+const browser=await chromium.launch({headless:true});try{await runScenario(browser,{name:'Mahcks live + unified planning interactions',mode:'live',expectedState:'live',interactive:true});await runScenario(browser,{name:'Monthly Mahcks cache avoids repeat API requests',mode:'live',expectedState:'cached',cached:true});await runScenario(browser,{name:'Failed monthly refresh retains cached Mahcks catalog',mode:'fallback',expectedState:'cached',expiredCache:true});await runScenario(browser,{name:'Invalid Mahcks page selects validated snapshot',mode:'invalid-live',expectedState:'snapshot'});await runScenario(browser,{name:'Mahcks down, validated Ramas snapshot',mode:'snapshot',expectedState:'snapshot'});await runScenario(browser,{name:'Mahcks and snapshot down, complete RaidTheory catalog',mode:'github',expectedState:'github'});await runScenario(browser,{name:'Mahcks and snapshot down, partial RaidTheory catalog',mode:'partial',expectedState:'partial'});await runScenario(browser,{name:'All external item sources down',mode:'fallback',expectedState:'fallback'});await runScenario(browser,{name:'Mobile browser emulation + unified planning persistence',mode:'snapshot',expectedState:'snapshot',interactive:true,mobile:true});await runScenario(browser,{name:'Slow Mahcks response within timeout remains live',mode:'slow-live',expectedState:'live',mobile:true});await runScenario(browser,{name:'HTTP 200 short page uses snapshot',mode:'short-page',expectedState:'snapshot'});await runScenario(browser,{name:'Cross-page duplicate triggers full snapshot recovery',mode:'cross-page-duplicate',expectedState:'snapshot'});await runRecovery(browser);console.log('All browser and mobile-emulation quality-gate scenarios passed.')}finally{await browser.close()}

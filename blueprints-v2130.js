@@ -7,11 +7,11 @@
 
   // Only fields independently corroborated outside the community spawn table
   // are allowed to show the stronger CONFIRMED badge.
+  const MAJOR_POOL=new Set(['bobcat','dolabra','equalizer','jupiter','tempest','vulcano']);
+  const MAJOR_CONDITION={de:'Jede grosse Kartenbedingung',en:'Any major map condition',fr:'Toute condition majeure',es:'Cualquier condición principal del mapa',it:'Qualsiasi condizione principale della mappa'};
   const CONFIRMED_FIELDS={
     'burletta':new Set(['quest','scavengable']),
-    'equalizer':new Set(['condition','container','scavengable']),
     'hullcracker':new Set(['quest']),
-    'jupiter':new Set(['condition','container','scavengable']),
     'lure-grenade':new Set(['quest']),
     'trigger-nade':new Set(['quest','scavengable']),
     'vita-spray':new Set(['quest'])
@@ -31,7 +31,7 @@
   function save(){localStorage.setItem(KEY,JSON.stringify([...learned]));}
   function primary(x){const source=typeof itemById==='function'?itemById(x.id.replaceAll('-','_')+'_blueprint'):null;return x['name_'+lang()]||source?.name?.[lang()]||x.name_en||x.name_de||x.name||x.id;}
   function secondary(x){return tr('plan');}
-  function value(z,k){if(z===true)return tr('yes');if(z===false)return tr('no');return z===null||z===undefined?tr('unknown'):(window.RFTDataLabels?.value(z,k)||z);}
+  function value(z,k){if(k==='condition'&&z==='Any major map condition')return MAJOR_CONDITION[lang()]||MAJOR_CONDITION.en;if(z===true)return tr('yes');if(z===false)return tr('no');return z===null||z===undefined?tr('unknown'):(window.RFTDataLabels?.value(z,k)||z);}
 
   function ensureReset(){
     const drawer=$('blueprintDrawer');
@@ -68,6 +68,7 @@
   function status(x,k){
     const a=x.acquisition||{};
     if(a[k]===null||a[k]===undefined)return 'unknown';
+    if(MAJOR_POOL.has(x.id)&&((k==='condition'&&a[k]==='Any major map condition')||(k==='scavengable'&&a[k]===true&&a.condition==='Any major map condition')))return 'confirmed';
     if(CONFIRMED_FIELDS[x.id]?.has(k))return 'confirmed';
     return 'community';
   }
@@ -110,7 +111,7 @@
     try{
       const [bp,acq]=await Promise.all([
         fetch('blueprints.json?v=blueprint-91-20261128-1').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
-        fetch('blueprint-acquisition-v2130.json?v=blueprint-91-20261128-1').then(r=>r.ok?r.json():({}))
+        fetch('blueprint-acquisition-v2130.json?v=blueprint-acquisition-2.3.0-20261205-1').then(r=>r.ok?r.json():({}))
       ]);
       data=bp.map(x=>({...x,acquisition:acq[x.id]||null}));
       $('blueprintQ').oninput=render;

@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      check_external_media_dependencies:
+        description: Also probe live fonts, events and ARC data independently
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
         run: |
           node tests/data-integrity.mjs
           node tests/blueprint-catalog.mjs
+          node --test tests/frozen-trail-data-audit.test.cjs
           node tests/startup-animation.mjs
           node tests/catalog-update-2.mjs
           node tests/catalog-monthly-cache.mjs
@@ -52,6 +58,7 @@ jobs:
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Start local app server
+        id: local-app-server
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/arc-http.log 2>&1 &
           echo $! > /tmp/arc-http.pid
@@ -140,7 +147,10 @@ jobs:
       - name: Run quest loader resilience, retry, localization and mobile tests
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node tests/quest-loader-resilience.mjs
+        run: |
+          node tests/quest-loader-resilience.mjs
+          node tests/quest-home-event-localization.mjs
+          node tests/search-source-labels.mjs
       - name: Run owned quantity stepper regression
         env:
           BASE_URL: http://127.0.0.1:4173/
@@ -153,18 +163,36 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173/
         run: node tests/italian-language.mjs
-      - name: Run community story text, navigation, radio and mobile language checks
+      - name: Verify startup animation, skip and reduced motion separately
+        if: ${{ !cancelled() && steps.local-app-server.outcome == 'success' }}
+        timeout-minutes: 2
+        run: node tests/startup-animation-browser.mjs
+      - name: Run Raider Radio collection, album navigation and five-language layout checks
+        if: ${{ !cancelled() && steps.local-app-server.outcome == 'success' }}
+        timeout-minutes: 8
+        run: node tests/raider-radio.mjs
+      - name: Run community stories at 360px
+        if: ${{ !cancelled() && steps.local-app-server.outcome == 'success' }}
+        timeout-minutes: 12
         env:
-          BASE_URL: http://127.0.0.1:4173/
+          STORY_TEST_WIDTH: '360'
+        run: node tests/raider-stories.mjs
+      - name: Run community stories at 390px
+        if: ${{ !cancelled() && steps.local-app-server.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          STORY_TEST_WIDTH: '390'
+        run: node tests/raider-stories.mjs
+      - name: Run community stories at 430px
+        if: ${{ !cancelled() && steps.local-app-server.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          STORY_TEST_WIDTH: '430'
         run: node tests/raider-stories.mjs
       - name: Run community contribution permission, privacy and mobile checks
         env:
           BASE_URL: http://127.0.0.1:4173/
         run: node tests/fan-contributions.mjs
-      - name: Run Raider Radio collection, album navigation and five-language layout checks
-        env:
-          BASE_URL: http://127.0.0.1:4173/
-        run: node tests/raider-radio.mjs
       - name: Run item image metadata, error fallback and five-language layout regression
         env:
           BASE_URL: http://127.0.0.1:4173/
@@ -196,3 +224,15 @@ jobs:
       - name: Show server log on failure
         if: failure()
         run: cat /tmp/arc-http.log || true
+
+  community-media-network:
+    name: Live external dependencies (opt-in diagnostic)
+    if: github.event_name == 'workflow_dispatch' && inputs.check_external_media_dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/community-media-network.mjs

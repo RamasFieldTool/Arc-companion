@@ -37,7 +37,7 @@ try{
     if(category==='quests'){
       const openFilter=page.locator('#questDrawer .quest-filter[data-filter="open"]');
       if(!await openFilter.evaluate(el=>el.classList.contains('active')))throw new Error('Quest action did not show open quests');
-      await page.locator('#questsList .quest-card').waitFor({state:'visible'});
+      await page.locator('#questsList [data-quest-record="v15_empty_goal_test"]').waitFor({state:'visible'});
     }
     await noMutation();
   };

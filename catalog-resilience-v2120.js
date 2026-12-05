@@ -78,12 +78,14 @@
       if(!data||!Array.isArray(data.items)) return false;
       if(requestUrl?.searchParams.get('full')!=='true') return true;
       const total=Number(data.total);
-      const offset=Math.max(0,Number(data.offset ?? requestUrl.searchParams.get('offset'))||0);
+      const offset=Number(requestUrl.searchParams.get('offset')??0);
+      const limit=Number(requestUrl.searchParams.get('limit')??45);
       const count=Number(data.count);
-      if(!Number.isFinite(total)||total<1) return false;
-      if(Number.isFinite(count)&&count!==data.items.length) return false;
-      if(offset<total&&data.items.length===0) return false;
-      if(offset+data.items.length<total&&!data.next) return false;
+      if(!Number.isInteger(total)||total<1||!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1) return false;
+      if(data.offset!=null&&Number(data.offset)!==offset) return false;
+      if(count!==data.items.length||count!==Math.min(limit,Math.max(0,total-offset))) return false;
+      if(Boolean(data.next)!==(offset+count<total)) return false;
+      validateCatalogItems(data.items,'Mahcks page',0);
       return true;
     }catch{
       return false;
@@ -211,8 +213,33 @@
     return responseForCatalog(input,catalog,window.__arcCatalogMeta?.partial?'RaidTheory-GitHub-Partial':'RaidTheory-GitHub');
   }
 
+  // Load a complete replacement source before exposing any of its pages to the catalog.
+  // Also used when pages look valid individually but fail the catalog-wide check.
+  async function selectBackup(reason){
+    let snapshotError;
+    try{
+      await loadSnapshotCatalog();
+      preferredBackup='snapshot';
+      record('selection','snapshot');
+      console.warn('Using validated Ramas catalog snapshot.',reason);
+      return true;
+    }catch(error){snapshotError=error}
+    try{
+      await loadGithubCatalog();
+      preferredBackup='github';
+      record('selection','github');
+      console.warn('Using RaidTheory GitHub catalog.',reason,snapshotError);
+      return true;
+    }catch(githubError){
+      record('selection','local-fallback');
+      setMeta('local-fallback',false,{mahcksError:String(reason||''),snapshotError:String(snapshotError||''),githubError:String(githubError||'')});
+      return false;
+    }
+  }
+  window.RFTCatalogSelectBackup=reason=>preferredBackup?Promise.resolve(false):selectBackup(reason);
+
   // Permit a controlled recheck on a later catalog refresh; existing snapshot remains available on failure.
-  window.RFTCatalogRetryLive=()=>{preferredBackup=null;record('selection','retry-upstream');};
+  window.RFTCatalogRetryLive=()=>{preferredBackup=null;snapshotCatalogPromise=null;githubCatalogPromise=null;record('selection','retry-upstream');};
 
   window.fetch=async function(input,init){
     if(!isMahcksItems(input)) return nativeFetch(input,init);
@@ -244,29 +271,9 @@
       }
     }
 
-    let snapshotError;
-    try{
-      const response=await snapshotResponseFor(input);
-      preferredBackup='snapshot';
-      record('selection','snapshot');
-      console.warn('Mahcks items API unavailable or invalid; using validated Ramas catalog snapshot.',mahcksError);
-      return response;
-    }catch(error){
-      snapshotError=error;
-      console.warn('Validated Ramas catalog snapshot unavailable; trying RaidTheory directly.',snapshotError);
+    if(await selectBackup(mahcksError)){
+      return preferredBackup==='snapshot'?snapshotResponseFor(input):githubResponseFor(input);
     }
-
-    try{
-      const response=await githubResponseFor(input);
-      preferredBackup='github';
-      record('selection','github');
-      console.warn('Using RaidTheory GitHub catalog after Mahcks/snapshot failure.',mahcksError,snapshotError);
-      return response;
-    }catch(githubError){
-      console.error('All external catalog fallbacks failed.',githubError);
-      record('selection','local-fallback');
-      setMeta('local-fallback',false,{mahcksError:String(mahcksError||''),snapshotError:String(snapshotError||''),githubError:String(githubError||'')});
-      throw mahcksError||snapshotError||githubError;
-    }
+    throw mahcksError||new Error('All external catalog sources unavailable');
   };
 })();
