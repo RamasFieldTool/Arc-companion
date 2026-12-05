@@ -43,14 +43,20 @@ try{
  // Complete live source.
  {
   const {context,page,errors}=await setupPage({beforeNavigate:page=>routeOneQuest(page)});await waitQuestState(page,'live');await page.locator('#questDrawer').evaluate(el=>{el.open=true});
-  if(await page.locator('#questDrawer .quest-card').count()!==1)throw new Error('Live source: expected exactly one quest card');
+  if(await page.locator('#questDrawer .quest-card:not([data-rft-supplement])').count()!==1)throw new Error('Live source: expected exactly one quest card');
+  const added=page.locator('#questDrawer .quest-card[data-rft-supplement]');
+  if(await added.count()!==23)throw new Error('Source-gaps: expected 23 distinct supplemental quest cards');
+  const cleanHands=page.locator('#questDrawer [data-quest-record="clean_hands"]');
+  if(!(await cleanHands.innerText()).includes('Clean Hands'))throw new Error('Missing Clean Hands in live merge');
+  const panel=page.locator('#questStatus');
+  if(!(await panel.innerText()).includes('23 community quests added'))throw new Error('Supplemental quest source not identified');
   requireNoErrors('complete live source',errors);console.log('PASS complete live quest source');await context.close();
  }
  // Full GitHub API outage uses the checksum-validated local snapshot and preserves saved states.
  {
   const prior={legacy_done:'done',kept_open:'open'};const {context,page,errors}=await setupPage({storedState:JSON.stringify(prior),beforeNavigate:page=>routeIndex(page,route=>route.fulfill({status:503,body:'simulated outage'}))});
   await waitQuestState(page,'snapshot');await page.waitForFunction(()=>document.getElementById('dataStatusPersistent')?.dataset.state==='partial');await page.locator('#questDrawer').evaluate(el=>{el.open=true});
-  if(await page.locator('#questDrawer .quest-card').count()!==100)throw new Error('Outage: complete local snapshot did not render all 100 quests');
+  if(await page.locator('#questDrawer .quest-card:not([data-rft-supplement])').count()!==100)throw new Error('Outage: complete local snapshot did not render all 100 quests');
   const snapshotNotice=await page.locator('#questStatus').innerText();if(!snapshotNotice.includes('not confirmed in-game'))throw new Error(`Outage: snapshot caveat missing: ${snapshotNotice}`);
   const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('arcQuestStatus')));if(JSON.stringify(state)!==JSON.stringify(prior))throw new Error(`Outage changed saved quest states: ${JSON.stringify(state)}`);
   requireNoErrors('full outage',errors);console.log('PASS full API outage, complete snapshot and unchanged saved quest states');await context.close();
@@ -58,12 +64,12 @@ try{
  // One missing quest file and a connection drop during an individual file request both select full snapshot.
  for(const [name,opts] of [['single quest file fails',{failureStatus:404}],['connection drops during file load',{abort:true}]]){
   const {context,page,errors}=await setupPage({beforeNavigate:page=>routeTwoQuests(page,opts)});await waitQuestState(page,'snapshot');await page.locator('#questDrawer').evaluate(el=>{el.open=true});
-  if(await page.locator('#questDrawer .quest-card').count()!==100)throw new Error(`${name}: complete snapshot was not selected`);
+  if(await page.locator('#questDrawer .quest-card:not([data-rft-supplement])').count()!==100)throw new Error(`${name}: complete snapshot was not selected`);
   requireNoErrors(name,errors);console.log(`PASS ${name}`);await context.close();
  }
  {
   const {context,page,errors}=await setupPage({beforeNavigate:page=>routeTwoQuests(page,{snapshotFailure:true})});await waitQuestState(page,'partial');await page.locator('#questDrawer').evaluate(el=>{el.open=true});
-  if(await page.locator('#questDrawer .quest-card').count()!==1)throw new Error('Unrecoverable partial source did not retain the one successful quest');
+  if(await page.locator('#questDrawer .quest-card:not([data-rft-supplement])').count()!==1)throw new Error('Unrecoverable partial source did not retain the one successful quest');
   if(!(await page.locator('#questStatus').innerText()).includes('1 of 2'))throw new Error('Unrecoverable partial source did not report its loaded/expected count');
   requireNoErrors('partial source without snapshot',errors);console.log('PASS incomplete live data is labelled and successful files remain available when snapshot cannot be read');await context.close();
  }

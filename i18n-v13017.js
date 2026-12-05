@@ -237,8 +237,8 @@
       #arcLanguageMenu button.is-selected::after{content:'✓';font-weight:800}
       #arcLanguageFirstRun{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:#0c1119dc;backdrop-filter:blur(7px)}
       .arc-language-first-card{width:min(460px,100%);border:1px solid #ffffff20;border-radius:22px;background:#1b222c;color:#f5f8fc;padding:24px;box-shadow:0 24px 70px #000a}
-      .arc-language-first-card h2{margin:0 0 8px;font:700 24px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.3px}
-      .arc-language-first-card p{margin:0 0 20px;color:#bdc8d6;line-height:1.5}
+      #arcLanguageFirstRun .arc-language-first-card h2{margin:0 0 8px;color:#f5f8fc!important;font:700 24px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.3px}
+      #arcLanguageFirstRun .arc-language-first-card p{margin:0 0 20px;color:#bdc8d6!important;line-height:1.5}
       .arc-language-first-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .arc-language-first-grid button{min-height:54px;padding:10px 12px;border:1px solid #ffffff18;border-radius:13px;background:#252f3c;color:#f5f8fc;font:650 15px system-ui;cursor:pointer}
       .arc-language-first-grid button:hover,.arc-language-first-grid button:focus-visible{border-color:#ff986a;background:#303c4b;outline:none}

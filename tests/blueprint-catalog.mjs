@@ -17,6 +17,6 @@ assert.match(acquisition['banjo'].source, /Collector Set DLC/);
 assert.match(acquisition['emperor-gateway-conduit'].source, /Redirection/);
 assert.match(script, /a\.source\?field\(x,'source'\)/, 'acquisition notes must display in blueprint details');
 assert.match(script, /a\.source\]/, 'acquisition notes must be searchable');
-assert.match(script, /blueprint-91-20261128-1/, 'data fetch cache-buster must be updated');
-assert.match(html, /blueprint-91-20261128-1/, 'page asset cache-buster must be updated');
+assert.match(script, /blueprint-acquisition-v2130\.json\?v=blueprint-acquisition-2\.3\.0-20261205-1/, 'acquisition fetch cache-buster must be updated');
+assert.match(html, /blueprints-v2130\.js\?v=blueprint-acquisition-2\.3\.0-20261205-1/, 'page asset cache-buster must be updated');
 console.log('Blueprint catalog integrity OK: 91 unique entries and eight acquisition notes.');

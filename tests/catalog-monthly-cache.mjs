@@ -30,6 +30,13 @@ assert.equal(context.catalogCheckIsDue(cached), false, 'recent successful check 
 const localBase = items.slice(0, 51);
 assert.equal(context.saveCatalogCache(localBase, 'local-fallback', checkedAt), true, 'small local fallback saves');
 assert.equal(context.readCatalogCache().items.length, 51, 'small local fallback remains reusable');
+assert.equal(context.catalogCheckIsDue(context.readCatalogCache()), true, 'legacy base cache automatically retries once after update');
+store.set('rftItemCatalogRecoveryCheckV1', checkedAt);
+assert.equal(context.catalogCheckIsDue(context.readCatalogCache()), false, 'a recent degraded check is throttled');
+store.set('rftItemCatalogRecoveryCheckV1', new Date(Date.now()-16*60*1000).toISOString());
+assert.equal(context.catalogCheckIsDue(context.readCatalogCache()), true, 'base data is rechecked after 15 minutes rather than 30 days');
+context.saveCatalogCache(items, 'snapshot', checkedAt, '2026-10-31T13:39:14.485Z');
+assert.equal(context.readCatalogCache().generatedAt, '2026-10-31T13:39:14.485Z', 'snapshot publication date remains separate from last successful check');
 
 const oldDate = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000).toISOString();
 context.saveCatalogCache(items, 'mahcks', oldDate);

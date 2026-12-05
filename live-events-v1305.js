@@ -19,14 +19,14 @@
       intro:'Aktuelle und kommende Kartenbedingungen aus dem offiziellen Embark-Feed. Zeiten erscheinen in deiner Gerätezeit.',
       region:'SERVER-REGION',lead:'ERINNERUNG',active:'JETZT AKTIV',upcoming:'ALS NÄCHSTES',source:'Quelle: offizieller Embark-Feed',localSource:'Quelle: lokaler Ersatzstand – Aktualität prüfen',official:'OFFIZIELLE ÜBERSICHT',closePanel:'EVENTS SCHLIESSEN',
       remind:'ERINNERN',remembered:'GEMERKT',noneActive:'Zurzeit ist keine Kartenbedingung aktiv.',noneUpcoming:'Keine kommenden Events in den geladenen Daten.',
-      activeFor:'noch',startsIn:'in',major:'MAJOR',minor:'MINOR',ends:'Ende',starts:'Start',
+      activeFor:'noch',startsIn:'in',major:'HAUPTBEDINGUNG',minor:'NEBENBEDINGUNG',ends:'Ende',starts:'Start',leadOption:n=>`${n} Min. vorher`,originalNote:'Nicht übersetzte Eventnamen stammen aus dem englischen Embark-Feed.',
       loadError:'Live-Daten konnten gerade nicht geladen werden. Nutze bitte die offizielle Übersicht.',
       stale:'Der geladene Zeitplan ist möglicherweise veraltet. Bitte mit der offiziellen Übersicht abgleichen.',
       reminderSaved:'Erinnerung gespeichert. Die Kalenderdatei kann dich auch bei geschlossener App benachrichtigen.',
       notificationGranted:'Zusätzlich erscheint ein Hinweis, solange das Tool geöffnet ist.',
       notificationLimited:'Kalender-Erinnerung erstellt. Browser-Hinweise funktionieren nur zuverlässig, solange das Tool geöffnet ist.',
       summary:(active,next)=>active?`${active} aktiv${next?` · nächstes in ${next}`:''}`:(next?`Nächstes Event in ${next}`:'Keine aktuellen Events'),
-      regionNames:{europe:'EUROPA','north-america':'NORDAMERIKA',brazil:'BRASILIEN','east-asia':'OSTASIEN',oceania:'OZEANIEN'},
+      regionNames:{europe:'Europa','north-america':'Nordamerika',brazil:'Brasilien','east-asia':'Ostasien',oceania:'Ozeanien'},
       reminderTitle:'ARC Event startet bald'
     },
     en:{
@@ -34,20 +34,57 @@
       intro:'Current and upcoming map conditions from the official Embark feed. Times use your device timezone.',
       region:'SERVER REGION',lead:'REMINDER',active:'ACTIVE NOW',upcoming:'UP NEXT',source:'Source: official Embark feed',localSource:'Source: local fallback – check freshness',official:'OFFICIAL OVERVIEW',closePanel:'CLOSE EVENTS',
       remind:'REMIND ME',remembered:'SAVED',noneActive:'No map condition is active right now.',noneUpcoming:'No upcoming events in the loaded data.',
-      activeFor:'for',startsIn:'in',major:'MAJOR',minor:'MINOR',ends:'Ends',starts:'Starts',
+      activeFor:'for',startsIn:'in',major:'MAJOR',minor:'MINOR',ends:'Ends',starts:'Starts',leadOption:n=>`${n} min before`,
       loadError:'Live data could not be loaded right now. Please use the official overview.',
       stale:'The loaded schedule may be outdated. Please compare it with the official overview.',
       reminderSaved:'Reminder saved. The calendar file can notify you even when the app is closed.',
       notificationGranted:'An additional alert will appear while the tool remains open.',
       notificationLimited:'Calendar reminder created. Browser alerts are only reliable while the tool remains open.',
       summary:(active,next)=>active?`${active} active${next?` · next in ${next}`:''}`:(next?`Next event in ${next}`:'No current events'),
-      regionNames:{europe:'EUROPE','north-america':'NORTH AMERICA',brazil:'BRAZIL','east-asia':'EAST ASIA',oceania:'OCEANIA'},
+      regionNames:{europe:'Europe','north-america':'North America',brazil:'Brazil','east-asia':'East Asia',oceania:'Oceania'},
       reminderTitle:'ARC event starts soon'
+    },
+    fr:{
+      kicker:'INFO EN DIRECT',title:'ÉVÉNEMENTS EN DIRECT',loading:'Chargement des données officielles …',open:'OUVRIR',close:'FERMER',
+      intro:'Conditions actuelles et à venir, issues du flux officiel d’Embark. Les heures suivent le fuseau de votre appareil.',
+      region:'RÉGION DU SERVEUR',lead:'RAPPEL',active:'EN COURS',upcoming:'À VENIR',source:'Source : flux officiel d’Embark',localSource:'Source : données locales de secours, à vérifier',official:'VUE OFFICIELLE',closePanel:'FERMER LES ÉVÉNEMENTS',
+      remind:'ME RAPPELER',remembered:'ENREGISTRÉ',noneActive:'Aucune condition de carte active.',noneUpcoming:'Aucun événement à venir dans les données chargées.',
+      activeFor:'encore',startsIn:'dans',major:'CONDITION MAJEURE',minor:'CONDITION MINEURE',ends:'Fin',starts:'Début',leadOption:n=>`${n} min avant`,originalNote:'Les noms non traduits proviennent du flux anglais d’Embark.',
+      loadError:'Impossible de charger les données. Consultez la vue officielle.',stale:'Le calendrier chargé est peut-être ancien. Consultez la vue officielle.',
+      reminderSaved:'Rappel enregistré. Le fichier calendrier permet un rappel même si l’outil est fermé.',notificationGranted:'Une notification s’affiche également si l’outil reste ouvert.',notificationLimited:'Les notifications du navigateur ne sont fiables que lorsque l’outil reste ouvert.',
+      summary:(active,next)=>active?`${active} en cours${next?` · prochain dans ${next}`:''}`:(next?`Prochain événement dans ${next}`:'Aucun événement en cours'),
+      regionNames:{europe:'Europe','north-america':'Amérique du Nord',brazil:'Brésil','east-asia':'Asie de l’Est',oceania:'Océanie'},reminderTitle:'Un événement ARC commence bientôt'
+    },
+    es:{
+      kicker:'INFORMACIÓN EN DIRECTO',title:'EVENTOS EN DIRECTO',loading:'Cargando datos oficiales …',open:'ABRIR',close:'CERRAR',
+      intro:'Condiciones actuales y próximas del feed oficial de Embark. Las horas se muestran en la zona horaria de tu dispositivo.',
+      region:'REGIÓN DEL SERVIDOR',lead:'RECORDATORIO',active:'AHORA ACTIVOS',upcoming:'A CONTINUACIÓN',source:'Fuente: feed oficial de Embark',localSource:'Fuente: datos locales de respaldo; comprueba su vigencia',official:'RESUMEN OFICIAL',closePanel:'CERRAR EVENTOS',
+      remind:'RECORDAR',remembered:'GUARDADO',noneActive:'No hay condiciones de mapa activas.',noneUpcoming:'No hay próximos eventos en los datos cargados.',
+      activeFor:'quedan',startsIn:'en',major:'CONDICIÓN PRINCIPAL',minor:'CONDICIÓN SECUNDARIA',ends:'Fin',starts:'Inicio',leadOption:n=>`${n} min antes`,originalNote:'Los nombres no traducidos proceden del feed en inglés de Embark.',
+      loadError:'No se pudieron cargar los datos. Consulta el resumen oficial.',stale:'El calendario cargado podría estar desactualizado. Consulta el resumen oficial.',
+      reminderSaved:'Recordatorio guardado. El archivo de calendario permite recibir un aviso incluso con la herramienta cerrada.',notificationGranted:'También se muestra un aviso mientras la herramienta está abierta.',notificationLimited:'Los avisos del navegador solo son fiables mientras la herramienta está abierta.',
+      summary:(active,next)=>active?`${active} en curso${next?` · siguiente en ${next}`:''}`:(next?`Próximo evento en ${next}`:'No hay eventos en curso'),
+      regionNames:{europe:'Europa','north-america':'Norteamérica',brazil:'Brasil','east-asia':'Asia oriental',oceania:'Oceanía'},reminderTitle:'Un evento ARC empieza pronto'
+    },
+    it:{
+      kicker:'INFORMAZIONI LIVE',title:'EVENTI LIVE',loading:'Caricamento dei dati ufficiali …',open:'APRI',close:'CHIUDI',
+      intro:'Condizioni attuali e future dal feed ufficiale di Embark. Gli orari seguono il fuso del dispositivo.',
+      region:'REGIONE DEL SERVER',lead:'PROMEMORIA',active:'IN CORSO',upcoming:'PROSSIMAMENTE',source:'Fonte: feed ufficiale di Embark',localSource:'Fonte: dati locali di riserva; verifica che siano aggiornati',official:'PANORAMICA UFFICIALE',closePanel:'CHIUDI EVENTI',
+      remind:'RICORDAMI',remembered:'SALVATO',noneActive:'Nessuna condizione della mappa è attiva.',noneUpcoming:'Nessun evento futuro nei dati caricati.',
+      activeFor:'ancora',startsIn:'tra',major:'CONDIZIONE PRINCIPALE',minor:'CONDIZIONE SECONDARIA',ends:'Fine',starts:'Inizio',leadOption:n=>`${n} min prima`,originalNote:'I nomi non tradotti provengono dal feed in inglese di Embark.',
+      loadError:'Impossibile caricare i dati. Consulta la panoramica ufficiale.',stale:'Il calendario caricato potrebbe non essere aggiornato. Consulta la panoramica ufficiale.',
+      reminderSaved:'Promemoria salvato. Il file di calendario può avvisarti anche con lo strumento chiuso.',notificationGranted:'Viene mostrato anche un avviso mentre lo strumento è aperto.',notificationLimited:'Gli avvisi del browser sono affidabili solo con lo strumento aperto.',
+      summary:(active,next)=>active?`${active} in corso${next?` · prossimo tra ${next}`:''}`:(next?`Prossimo evento tra ${next}`:'Nessun evento in corso'),
+      regionNames:{europe:'Europa','north-america':'Nord America',brazil:'Brasile','east-asia':'Asia orientale',oceania:'Oceania'},reminderTitle:'Un evento ARC sta per iniziare'
     }
   };
 
   const el=id=>document.getElementById(id);
-  const language=()=>el('enBtn')?.classList.contains('active')?'en':'de';
+  const language=()=>{
+    const preferred=safeStorageGet('arcUiLanguage',document.documentElement.lang);
+    return Object.hasOwn(COPY,preferred)?preferred:(el('enBtn')?.classList.contains('active')?'en':'de');
+  };
+  const dateLocales={de:'de-CH',en:'en-GB',fr:'fr-FR',es:'es-ES',it:'it-IT'};
   const copy=()=>COPY[language()];
   const regionSelect=el('liveEventsRegion');
   const leadSelect=el('liveEventsLead');
@@ -104,7 +141,7 @@
     const hours=Math.floor(seconds/3600),minutes=Math.floor((seconds%3600)/60),secs=seconds%60;
     return hours?`${hours}:${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}`:`${minutes}:${String(secs).padStart(2,'0')}`;
   }
-  function localTime(date){return new Intl.DateTimeFormat(language()==='en'?'en-GB':'de-CH',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(date)}
+  function localTime(date){return new Intl.DateTimeFormat(dateLocales[language()],{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(date)}
   function visibleEvents(){
     const now=trustedNow();
     const active=state.events.filter(event=>event.start<=now&&event.end>now);
@@ -112,12 +149,16 @@
     return {active,upcoming};
   }
 
+  const eventLabel=(raw,field)=>window.RFTDataLabels?.value(raw,field,language())||raw;
+
   function card(event,active){
     const c=copy(),key=eventKey(event),saved=readReminders().some(item=>item.key===key);
     const meta=event.type==='major'?c.major:c.minor;
     const startIso=event.start.toISOString(),endIso=event.end.toISOString();
+    const condition=eventLabel(event.conditionName,'condition');
+    const map=eventLabel(event.mapDisplayName,'map');
     return `<article class="live-event-card ${active?'is-active':''} ${event.type==='major'?'is-major':''}">
-      <div class="live-event-copy"><strong>${escapeHtml(window.RFTDataLabels?.value(event.conditionName,'condition')||event.conditionName)}</strong><span>${escapeHtml(window.RFTDataLabels?.value(event.mapDisplayName,'map')||event.mapDisplayName)}</span><small>${escapeHtml(meta)}</small>
+      <div class="live-event-copy"><strong${language()!=='en'&&condition===event.conditionName?' lang="en"':''}>${escapeHtml(condition)}</strong><span>${escapeHtml(map)}</span><small>${escapeHtml(meta)}</small>
         <div class="live-event-times" aria-label="${escapeHtml(`${c.starts} / ${c.ends}`)}">
           <div class="live-event-time"><span class="live-event-time-label">${escapeHtml(c.starts)}</span><time datetime="${escapeHtml(startIso)}">${escapeHtml(localTime(event.start))}</time></div>
           <div class="live-event-time"><span class="live-event-time-label">${escapeHtml(c.ends)}</span><time datetime="${escapeHtml(endIso)}">${escapeHtml(localTime(event.end))}</time></div>
@@ -129,17 +170,18 @@
 
   function render(){
     const c=copy(),{active,upcoming}=visibleEvents();
-    el('liveEventsKicker').textContent=`${c.kicker} // ${c.regionNames[currentRegion()]}`;
+    el('liveEventsKicker').textContent=`${c.kicker} // ${c.regionNames[currentRegion()].toLocaleUpperCase(dateLocales[language()])}`;
+    for(const option of regionSelect.options)if(c.regionNames[option.value])option.textContent=c.regionNames[option.value];
+    for(const option of leadSelect.options)option.textContent=c.leadOption(option.value);
     el('liveEventsTitle').textContent=c.title;
     el('liveEventsIntro').textContent=c.intro;
     el('liveEventsRegionLabel').textContent=c.region;
     el('liveEventsLeadLabel').textContent=c.lead;
     el('liveEventsActiveTitle').textContent=c.active;
     el('liveEventsUpcomingTitle').textContent=c.upcoming;
-    const remoteSources={de:COPY.de.source,en:COPY.en.source,fr:'Source : flux officiel d’Embark',es:'Fuente: feed oficial de Embark',it:'Fonte: feed ufficiale Embark'};
-    const fallbackSources={de:COPY.de.localSource,en:COPY.en.localSource,fr:'Source : données locales de secours – vérifier l’actualité',es:'Fuente: datos locales de respaldo – comprobar vigencia',it:'Fonte: dati locali di riserva – verificare l’aggiornamento'};
-    const uiLanguage=safeStorageGet('arcUiLanguage',document.documentElement.lang||language());
-    el('liveEventsSourceText').textContent=state.source===LOCAL_DATA?(fallbackSources[uiLanguage]||fallbackSources.en):(remoteSources[uiLanguage]||remoteSources.en);
+    const source=state.source===LOCAL_DATA?c.localSource:c.source;
+    const hasOriginal=c.originalNote&&[...active,...upcoming].some(event=>eventLabel(event.conditionName,'condition')===event.conditionName);
+    el('liveEventsSourceText').textContent=hasOriginal?`${source}. ${c.originalNote}`:source;
     el('liveEventsClose').textContent=c.closePanel;
     el('liveEventsAction').textContent=panel.open?c.close:c.open;
     document.querySelector('.live-events-source a').textContent=c.official;
@@ -148,6 +190,7 @@
     const next=upcoming[0];
     el('liveEventsSummary').textContent=c.summary(active.length,next?duration(next.start):'');
     state.lastBoundary=Math.min(...[...active.map(event=>event.end.getTime()),...upcoming.map(event=>event.start.getTime())].filter(time=>time>trustedNow()),Infinity);
+    notice.textContent=noticeState.map(key=>c[key]).join(' ');
     updateCountdowns();
   }
 
@@ -162,17 +205,19 @@
     if(now>=state.lastBoundary)render();
   }
 
-  function setNotice(message,type=''){
-    notice.textContent=message;
+  let noticeState=[];
+  function setNotice(keys=[],type=''){
+    noticeState=keys;
+    notice.textContent=keys.map(key=>copy()[key]).join(' ');
     notice.classList.toggle('is-error',type==='error');
   }
 
   function formatIcsDate(date){return date.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
   function escapeIcs(value){return String(value).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
   function downloadCalendar(event,lead){
-    const title=`ARC Raiders: ${event.conditionName} – ${event.mapDisplayName}`;
+    const title=`ARC Raiders: ${eventLabel(event.conditionName,'condition')} – ${eventLabel(event.mapDisplayName,'map')}`;
     const uid=`${Math.abs(eventKey(event).split('').reduce((hash,char)=>(hash*31+char.charCodeAt(0))|0,0))}-${event.start.getTime()}@ramasfieldtool`;
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','PRODID:-//Ramas Field Tool//Live Events//EN','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${formatIcsDate(new Date())}`,`DTSTART:${formatIcsDate(event.start)}`,`DTEND:${formatIcsDate(event.end)}`,`SUMMARY:${escapeIcs(title)}`,`DESCRIPTION:${escapeIcs('Official ARC Raiders map condition schedule · arcraiders.com/map-conditions')}`,'BEGIN:VALARM',`TRIGGER:-PT${lead}M`,'ACTION:DISPLAY',`DESCRIPTION:${escapeIcs(title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'];
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','PRODID:-//Ramas Field Tool//Live Events//EN','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${formatIcsDate(new Date())}`,`DTSTART:${formatIcsDate(event.start)}`,`DTEND:${formatIcsDate(event.end)}`,`SUMMARY:${escapeIcs(title)}`,`DESCRIPTION:${escapeIcs(`${copy().source} · arcraiders.com/map-conditions`)}`,'BEGIN:VALARM',`TRIGGER:-PT${lead}M`,'ACTION:DISPLAY',`DESCRIPTION:${escapeIcs(title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'];
     const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
     const url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download=`arc-event-${event.conditionName.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.ics`;
@@ -186,14 +231,14 @@
     if(!reminders.some(item=>item.key===key))reminders.push({key,start:event.start.toISOString(),end:event.end.toISOString(),name:event.conditionName,map:event.mapDisplayName,lead,notified:false});
     writeReminders(reminders);
     downloadCalendar(event,lead);
-    let extra=copy().notificationLimited;
+    let extra='notificationLimited';
     if('Notification' in window){
       try{
         const permission=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
-        if(permission==='granted')extra=copy().notificationGranted;
+        if(permission==='granted')extra='notificationGranted';
       }catch{}
     }
-    setNotice(`${copy().reminderSaved} ${extra}`);
+    setNotice(['reminderSaved',extra]);
     render();
   }
 
@@ -203,7 +248,7 @@
       const start=new Date(item.start).getTime(),end=new Date(item.end||item.start).getTime(),due=start-Number(item.lead)*60000;
       if(end<now)return;
       if(!item.notified&&now>=due&&now<start&&'Notification' in window&&Notification.permission==='granted'){
-        try{new Notification(copy().reminderTitle,{body:`${item.name} · ${item.map}`,tag:item.key})}catch{}
+        try{new Notification(copy().reminderTitle,{body:`${eventLabel(item.name,'condition')} · ${eventLabel(item.map,'map')}`,tag:item.key})}catch{}
         item.notified=true;
       }
       kept.push(item);
@@ -212,17 +257,17 @@
   }
 
   async function load(){
-    setNotice('');
+    setNotice();
     el('liveEventsSummary').textContent=copy().loading;
     try{
       const payload=await fetchPayload();
       state.events=normalizePayload(payload);
       const latestEnd=Math.max(...state.events.map(event=>event.end.getTime()));
-      if(latestEnd<trustedNow()+3600000)setNotice(copy().stale,'error');
+      if(latestEnd<trustedNow()+3600000)setNotice(['stale'],'error');
       render();
     }catch(error){
       console.error('Live event feed unavailable',error);
-      state.events=[];setNotice(copy().loadError,'error');render();
+      state.events=[];setNotice(['loadError'],'error');render();
     }
   }
 

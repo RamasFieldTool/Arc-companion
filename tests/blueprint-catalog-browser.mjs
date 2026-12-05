@@ -34,6 +34,14 @@ try {
     assert.match(details, /Harvester Payload/);
     const box = await info.boundingBox();
     assert(box && box.x >= 0 && box.x + box.width <= viewport.width + 1, 'blueprint detail must fit viewport');
+    await page.locator('#blueprintQ').fill('Equalizer');
+    const equalizer = page.locator('.blueprint-entry').filter({ has: page.locator('.blueprint-row[data-id="equalizer"]') }).locator('details.blueprint-info');
+    await equalizer.locator('summary').click();
+    await equalizer.locator('.blueprint-info-grid').waitFor({ state: 'visible' });
+    const condition = equalizer.locator('.blueprint-info-grid > div').filter({hasText:'Any major map condition'});
+    assert.match(await condition.innerText(), /confirmed/i);
+    const container = equalizer.locator('.blueprint-info-grid > div').filter({hasText:'Harvester'});
+    assert.match(await container.innerText(), /community data/i);
     await context.close();
   }
   assert.deepEqual(errors, [], 'blueprint page should not throw browser errors');

@@ -25,6 +25,7 @@ jobs:
         run: |
           node tests/data-integrity.mjs
           node tests/blueprint-catalog.mjs
+          node --test tests/frozen-trail-data-audit.test.cjs
           node tests/startup-animation.mjs
           node tests/catalog-update-2.mjs
           node tests/catalog-monthly-cache.mjs
@@ -140,7 +141,10 @@ jobs:
       - name: Run quest loader resilience, retry, localization and mobile tests
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node tests/quest-loader-resilience.mjs
+        run: |
+          node tests/quest-loader-resilience.mjs
+          node tests/quest-home-event-localization.mjs
+          node tests/search-source-labels.mjs
       - name: Run owned quantity stepper regression
         env:
           BASE_URL: http://127.0.0.1:4173/

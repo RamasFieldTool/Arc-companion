@@ -163,6 +163,43 @@ function updateStatusElement(el,state,c){
   el.classList.toggle('error',state==='error');
   if(el.title!==titles[state])el.title=titles[state];
 }
+const CATALOG_SEARCH_COPY={
+  de:['Quelle','Datenstand','Geprüft','Erneut laden','Wird geprüft …','Keine Treffer können an den Basisdaten liegen.','Katalogquelle wird geladen …','Stand unbekannt','Katalog nicht verfügbar','Prüfung fehlgeschlagen. Die bisherigen Daten bleiben verfügbar.'],
+  en:['Source','Data date','Checked','Retry catalog','Checking …','Base data can be missing items.','Loading catalog source …','Date unknown','Catalog unavailable','Check failed. The previous data remains available.'],
+  fr:['Source','Date des données','Vérifié','Recharger le catalogue','Vérification …','Des objets peuvent manquer dans les données de base.','Chargement de la source …','Date inconnue','Catalogue indisponible','Échec de la vérification. Les données précédentes restent disponibles.'],
+  es:['Fuente','Fecha de los datos','Comprobado','Recargar catálogo','Comprobando …','Es posible que falten objetos en los datos básicos.','Cargando la fuente …','Fecha desconocida','Catálogo no disponible','La comprobación falló. Los datos anteriores siguen disponibles.'],
+  it:['Fonte','Data dei dati','Verificato','Ricarica catalogo','Verifica …','Alcuni oggetti possono mancare dai dati di base.','Caricamento della fonte …','Data sconosciuta','Catalogo non disponibile','Verifica non riuscita. I dati precedenti restano disponibili.']
+};
+function renderSearchCatalogStatus(c){
+  let panel=document.getElementById('searchCatalogStatus');
+  if(!panel){
+    const notice=document.getElementById('fallbackNotice');
+    if(!notice)return;
+    panel=document.createElement('div');
+    panel.id='searchCatalogStatus';
+    panel.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin:.55rem 0';
+    panel.innerHTML='<small role="status" aria-live="polite"></small><button type="button" id="retrySearchCatalog" hidden></button>';
+    notice.insertAdjacentElement('afterend',panel);
+    panel.querySelector('button').addEventListener('click',()=>void window.RFTCatalogRefresh?.());
+  }
+  const locale=statusLanguage();
+  const [sourceLabel,dataDateLabel,checkedLabel,retry,busy,baseHint,loading,unknownDate,unavailable,failedCheck]=CATALOG_SEARCH_COPY[locale]||CATALOG_SEARCH_COPY.en;
+  const meta=window.__arcCatalogMeta||{};
+  const format=value=>Number.isFinite(Date.parse(value))?new Date(value).toLocaleDateString(locale,{timeZone:'UTC'}):'';
+  const sourceNames={mahcks:'Mahcks',snapshot:c.snapshotTitle,github:c.githubTitle,'github-partial':'RaidTheory GitHub','local-fallback':c.fallbackTitle};
+  const dataDate=format(meta.generatedAt),checked=format(meta.checkedAt);
+  const isBase=meta.source==='local-fallback'||meta.partial===true;
+  const rebuilding=Boolean(window.RFTCatalogUpdating);
+  const failed=!sourceNames[meta.source]&&!window.RFTCatalogBooting;
+  const sourceLine=sourceNames[meta.source]?`${sourceLabel}: ${sourceNames[meta.source]} · ${dataDate?`${dataDateLabel}: ${dataDate}`:unknownDate}${checked?` · ${checkedLabel}: ${checked}`:''}${isBase?` · ${baseHint}`:''}`:failed?unavailable:loading;
+  const line=panel.querySelector('small');
+  const detail=window.RFTCatalogRefreshFailed&&sourceNames[meta.source]?`${sourceLine} · ${failedCheck}`:sourceLine;
+  if(line.textContent!==detail)line.textContent=detail;
+  const button=panel.querySelector('button');
+  if(button.textContent!==(rebuilding?busy:retry))button.textContent=rebuilding?busy:retry;
+  button.disabled=rebuilding||Boolean(window.RFTCatalogBooting);
+  button.hidden=!(meta.source&&meta.source!=='loading'&&meta.source!=='mahcks')&&!failed&&!rebuilding;
+}
 function renderDataStatus(){
   const dock=ensurePersistentDataStatus();
   const headerStatus=document.getElementById('dataStatus');
@@ -174,6 +211,7 @@ function renderDataStatus(){
   updateStatusElement(headerStatus,state,c);
   updateStatusElement(persistentStatus,state,c);
   updateHomeLogoAccessibility();
+  renderSearchCatalogStatus(c);
 
   if(notice){
     notice.hidden=!['fallback','snapshot','github','partial'].includes(state);
@@ -286,7 +324,7 @@ renderDataStatus();
 function loadI18nV13017(){
   if(document.querySelector('script[data-arc-i18n-v13017]'))return;
   const script=document.createElement('script');
-  script.src='i18n-v13017.js?v=next-raid-locale-1';
+  script.src='i18n-v13017.js?v=audit-language-20261205-1';
   script.dataset.arcI18nV13017='';
   script.async=false;
   document.body.append(script);
