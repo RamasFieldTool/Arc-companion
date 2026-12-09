@@ -88,8 +88,8 @@
       ],
       [
         "Aufgaben (Stufen 6–8)",
-        "Laut Community-Quellen: an einer Schneeballschlacht teilnehmen, gemeinsam mit anderen Raidern extrahieren und der Queen auf Pendola Pass Schaden zufügen. Die exakten Zielwerte und Belohnungsmengen sind hier nicht erfasst.",
-        "https://arcraiders.wiki/wiki/Flickering_Flames_2026"
+        "Laut Community-Quellen: an einer Schneeballschlacht teilnehmen und der Queen auf Pendola Pass Schaden zufügen. Für Vaulto: Zweimal mit Raidern ausserhalb deines eigenen Trupps sicher zurückkehren. Weitere Zielwerte und Belohnungsmengen sind hier nicht erfasst.",
+        "https://arcraidershub.com/blog/flickering-flames-2026"
       ]
     ]
   },
@@ -113,8 +113,8 @@
       ],
       [
         "Objectives (stages 6–8)",
-        "Community sources describe a snowball fight, extracting with fellow Raiders, and damaging the Queen on Pendola Pass. Exact targets and reward quantities are not listed here.",
-        "https://arcraiders.wiki/wiki/Flickering_Flames_2026"
+        "Community sources describe a snowball fight and damaging the Queen on Pendola Pass. For Vaulto: return safely twice with Raiders outside your own squad. Other exact targets and reward quantities are not listed here.",
+        "https://arcraidershub.com/blog/flickering-flames-2026"
       ]
     ]
   }
