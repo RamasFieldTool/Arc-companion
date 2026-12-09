@@ -67,6 +67,59 @@
 
   const UPDATE_INFO={"de": {"title": "FROZEN TRAIL – NEUE INFOS", "source": "Quelle öffnen", "items": [["STILETTO – COMMUNITY-STAND", "Wiki-Prüfstand: 09.10.2026. Genannt werden 7 kg und Magazingrößen 10/12/14/16. Die Seite wurde am 08.10. bearbeitet und ist noch unvollständig. Diese Zahlen wurden nicht im Spiel bestätigt; sie werden nicht für Planung oder Rezepte verwendet.", "https://arcraiders.wiki/wiki/Stiletto"], ["BANTAM – VORLÄUFIGE ANGABEN", "Wiki-Prüfstand: 09.10.2026. Genannt werden 3 kg und 8 Schuss. Der gelesene Seitenstand stammt vom 07.10., vor dem Update. Keine bestätigten aktuellen Spielwerte; noch keine geprüften Rezepte oder Materialkosten.", "https://arcraiders.wiki/wiki/Bantam"], ["OUTPOST – FREISCHALTUNG", "Community-Quellen, geprüft am 09.10.2026: Sheltered Retreat wird ab Spielerlevel 18 verfügbar. Für den Outpost müssen alle drei Projektphasen abgeschlossen werden. Im Tool ist bisher nur die Materialphase als Ziel erfasst; sie bildet nicht die vollständige Freischaltung ab. Nicht selbst im Spiel geprüft.", "https://arcraiders.wiki/wiki/Outpost"]]}, "en": {"title": "FROZEN TRAIL – NEW INFORMATION", "source": "Open source", "items": [["STILETTO – COMMUNITY DATA", "Wiki checked on 9 October 2026: lists 7 kg and magazine sizes 10/12/14/16. The page was edited on 8 October and remains incomplete. These numbers have not been verified in-game and are not used for planning or recipes.", "https://arcraiders.wiki/wiki/Stiletto"], ["BANTAM – PRELIMINARY DATA", "Wiki checked on 9 October 2026: lists 3 kg and 8 rounds. The retrieved page dates from 7 October, before the update. These are not confirmed current game values; recipes and material costs remain unverified.", "https://arcraiders.wiki/wiki/Bantam"], ["OUTPOST – UNLOCKING", "Community sources checked on 9 October 2026: Sheltered Retreat becomes available at player level 18. Unlocking the Outpost requires all three project stages. The tool currently tracks only the material phase as a goal; this does not cover the complete unlock process. Not personally verified in-game.", "https://arcraiders.wiki/wiki/Outpost"]]}, "fr": {"title": "FROZEN TRAIL – NOUVELLES INFORMATIONS", "source": "Consulter la source", "items": [["STILETTO – DONNÉES COMMUNAUTAIRES", "Wiki consulté le 9 octobre 2026 : 7 kg et chargeurs de 10/12/14/16 coups. Page modifiée le 8 octobre, encore incomplète. Chiffres non vérifiés en jeu, non utilisés pour la planification ou les recettes.", "https://arcraiders.wiki/wiki/Stiletto"], ["BANTAM – DONNÉES PROVISOIRES", "Wiki consulté le 9 octobre 2026 : 3 kg et 8 coups. Version lue du 7 octobre, avant la mise à jour. Valeurs actuelles non confirmées ; recettes et coûts en matériaux encore à vérifier.", "https://arcraiders.wiki/wiki/Bantam"], ["OUTPOST – DÉBLOCAGE", "Sources communautaires consultées le 9 octobre 2026 : Sheltered Retreat devient disponible au niveau de joueur 18. Débloquer l’Outpost nécessite les trois étapes du projet. L’outil suit uniquement la phase de matériaux comme objectif ; elle ne couvre pas tout le déblocage. Non vérifié personnellement en jeu.", "https://arcraiders.wiki/wiki/Outpost"]]}, "es": {"title": "FROZEN TRAIL – NUEVA INFORMACIÓN", "source": "Abrir fuente", "items": [["STILETTO – DATOS DE LA COMUNIDAD", "Wiki consultada el 9 de octubre de 2026: 7 kg y cargadores de 10/12/14/16 disparos. Página editada el 8 de octubre, aún incompleta. Cifras sin verificar en el juego; no se usan para planificación ni recetas.", "https://arcraiders.wiki/wiki/Stiletto"], ["BANTAM – DATOS PROVISIONALES", "Wiki consultada el 9 de octubre de 2026: 3 kg y 8 disparos. La versión leída es del 7 de octubre, anterior a la actualización. Valores actuales sin confirmar; recetas y costes de materiales aún sin verificar.", "https://arcraiders.wiki/wiki/Bantam"], ["OUTPOST – DESBLOQUEO", "Fuentes comunitarias consultadas el 9 de octubre de 2026: Sheltered Retreat está disponible a partir del nivel de jugador 18. Desbloquear el Outpost requiere las tres fases del proyecto. La herramienta solo incluye la fase de materiales como objetivo; no cubre todo el desbloqueo. No verificado personalmente en el juego.", "https://arcraiders.wiki/wiki/Outpost"]]}, "it": {"title": "FROZEN TRAIL – NUOVE INFORMAZIONI", "source": "Apri la fonte", "items": [["STILETTO – DATI DELLA COMMUNITY", "Wiki consultata il 9 ottobre 2026: 7 kg e caricatori da 10/12/14/16 colpi. Pagina modificata l’8 ottobre, ancora incompleta. Valori non verificati nel gioco, non usati per pianificazione o ricette.", "https://arcraiders.wiki/wiki/Stiletto"], ["BANTAM – DATI PROVVISORI", "Wiki consultata il 9 ottobre 2026: 3 kg e 8 colpi. Versione letta del 7 ottobre, precedente all’aggiornamento. Valori attuali non confermati; ricette e costi dei materiali ancora da verificare.", "https://arcraiders.wiki/wiki/Bantam"], ["OUTPOST – SBLOCCO", "Fonti della community consultate il 9 ottobre 2026: Sheltered Retreat è disponibile dal livello giocatore 18. Sbloccare l’Outpost richiede tutte e tre le fasi del progetto. Lo strumento include solo la fase dei materiali come obiettivo; non copre l’intero sblocco. Non verificato personalmente nel gioco.", "https://arcraiders.wiki/wiki/Outpost"]]}};
 
+  const FLICKERING_FLAMES={
+  "de": {
+    "title": "FLICKERING FLAMES · TEIL 2",
+    "items": [
+      [
+        "Freischaltung",
+        "Schliesse Teil 1 ab. Danach kannst du Aufgaben für die Vertreter der Contradas erledigen.",
+        "https://arcraiders.com/news/live-update-2-9-0"
+      ],
+      [
+        "Geschenke (Stufe 4)",
+        "Materialien laut Community-Quellen (Wiki und ARC Tracker): 2× Bloated Tuna Can, 2× Bully Fragmenter, 2× Insulation Roll, 15× Candleberries.",
+        "https://arcraiders.wiki/wiki/Flickering_Flames_2026"
+      ],
+      [
+        "Essen (Stufe 5)",
+        "Materialien laut Community-Quellen (Wiki und ARC Tracker): 2× Expired Pasta, 2× Vaporizer Regulator, 2× Fancy Plate, 15× Candleberries.",
+        "https://arctracker.io/projects"
+      ],
+      [
+        "Aufgaben (Stufen 6–8)",
+        "Laut Community-Quellen: an einer Schneeballschlacht teilnehmen und der Queen auf Pendola Pass Schaden zufügen. Für Vaulto: Zweimal mit Raidern ausserhalb deines eigenen Trupps sicher zurückkehren. Weitere Zielwerte und Belohnungsmengen sind hier nicht erfasst.",
+        "https://arcraidershub.com/blog/flickering-flames-2026"
+      ]
+    ]
+  },
+  "en": {
+    "title": "FLICKERING FLAMES · PART 2",
+    "items": [
+      [
+        "Unlock",
+        "Complete Part 1 to unlock favors for the Contrada representatives.",
+        "https://arcraiders.com/news/live-update-2-9-0"
+      ],
+      [
+        "Presents (stage 4)",
+        "Materials according to community sources (Wiki and ARC Tracker): 2× Bloated Tuna Can, 2× Bully Fragmenter, 2× Insulation Roll, 15× Candleberries.",
+        "https://arcraiders.wiki/wiki/Flickering_Flames_2026"
+      ],
+      [
+        "Food (stage 5)",
+        "Materials according to community sources (Wiki and ARC Tracker): 2× Expired Pasta, 2× Vaporizer Regulator, 2× Fancy Plate, 15× Candleberries.",
+        "https://arctracker.io/projects"
+      ],
+      [
+        "Objectives (stages 6–8)",
+        "Community sources describe a snowball fight and damaging the Queen on Pendola Pass. For Vaulto: return safely twice with Raiders outside your own squad. Other exact targets and reward quantities are not listed here.",
+        "https://arcraidershub.com/blog/flickering-flames-2026"
+      ]
+    ]
+  }
+};
+
   const drawer=document.getElementById('tipsDrawer');
   const categories=document.getElementById('tipsCategories');
   const closeButton=document.getElementById('tipsClose');
@@ -85,7 +138,8 @@
     document.getElementById('tipsIntro').textContent=copy.intro;
     closeButton.textContent=copy.close;
     const update=UPDATE_INFO[window.RFTDataLabels?.language()||currentLanguage()]||UPDATE_INFO.en;
-    const listed=[...copy.categories,update];
+    const project=FLICKERING_FLAMES[window.RFTDataLabels?.language()||currentLanguage()]||FLICKERING_FLAMES.en;
+    const listed=[...copy.categories,project,update];
     categories.innerHTML=listed.map((category,categoryIndex)=>`
       <details class="tips-category">
         <summary>
