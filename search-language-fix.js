@@ -129,8 +129,8 @@ function recyclingSourceCard(i,query){
   const copy=searchResultCopy();
   return `<div class="recycle-source-card">
     <div class="recycle-source-main">
-      <div class="recycle-source-name">${itemName(i)}</div>
-      <div class="recycle-source-yield"><span>${copy.yields}:</span> ${yieldText}</div>
+      <div class="recycle-source-name">${escapeHtml(itemName(i))}</div>
+      <div class="recycle-source-yield"><span>${copy.yields}:</span> ${escapeHtml(yieldText)}</div>
     </div>
     <div class="recycle-source-full">${card(i)}</div>
   </div>`;
