@@ -26,6 +26,11 @@ jobs:
           ref: main
           path: site
 
+      - name: Remove development-only files
+        run: |
+          rm -rf site/.git site/.github site/docs site/tests site/tools site/scripts
+          find site -maxdepth 1 -type f -name '*.zip' -delete
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
