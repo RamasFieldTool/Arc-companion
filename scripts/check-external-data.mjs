@@ -3,7 +3,16 @@ const checks=[];
 async function json(url,label,validate){
   const started=Date.now();
   try{
-    const response=await fetch(url,{headers:{'User-Agent':'RamasFieldTool-health-check'},signal:AbortSignal.timeout(12000)});
+    const headers={'User-Agent':'RamasFieldTool-health-check'};
+    if(new URL(url).hostname==='api.github.com'&&process.env.GITHUB_TOKEN)headers.Authorization=`Bearer ${process.env.GITHUB_TOKEN}`;
+    let response;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        response=await fetch(url,{headers,signal:AbortSignal.timeout(12000)});
+        if(response.ok||![408,429,500,502,503,504].includes(response.status)||attempt===2)break;
+      }catch(error){if(attempt===2)throw error;}
+      await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
+    }
     if(!response.ok) throw new Error(`HTTP ${response.status}`);
     const data=await response.json();
     const details=validate(data);
