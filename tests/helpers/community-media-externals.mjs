@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const root = new URL('../../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const sources = await Promise.all(['index.html', 'live-events-v1305.js', 'item-find-locations.js'].map(read));
-const fonts = [...new Set(sources[0].match(/https:\/\/fonts\.googleapis\.com\/css2?\?[^"']+/g))];
+const fonts = [...new Set(sources[0].replaceAll('&amp;', '&').match(/https:\/\/fonts\.googleapis\.com\/css2?\?[^"']+/g))];
 const events = sources[1].match(/const REMOTE_DATA='(https:\/\/[^']+)'/)?.[1];
 const ref = sources[2].match(/const REF='([a-f0-9]{40})'/)?.[1];
 assert.ok(fonts.length && events && ref, 'Find the app’s external font, event and bot sources');

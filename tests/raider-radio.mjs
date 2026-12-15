@@ -39,6 +39,7 @@ for(const width of [320,412,1280])for(const surface of ['light','black'])for(con
   },{language,surface});
   const page=await context.newPage();const errors=[],audioRequests=[],archiveRequests=[];
   page.on('pageerror',e=>errors.push(String(e)));
+  page.on('requestfailed',r=>console.error('Request failed:',r.failure()?.errorText,r.url()));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',r=>{if(r.resourceType()==='media'||/\.(mp3|wav|ogg|m4a)(?:\?|$)/i.test(r.url()))audioRequests.push(r.url());if(new URL(r.url()).pathname.endsWith('/fan-contest-archive.json'))archiveRequests.push(r.url())});
   await installRoutes(page);
