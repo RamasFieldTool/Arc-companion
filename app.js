@@ -673,7 +673,7 @@ async function mergeManualCatalogItems(catalog){
 
 const CATALOG_CACHE_KEY='rftItemCatalogCacheV1';
 const CATALOG_CHECK_KEY='rftItemCatalogLastCheckV1';
-const CATALOG_REFRESH_INTERVAL=30*24*60*60*1000;
+const CATALOG_REFRESH_INTERVAL=6*60*60*1000;
 const CATALOG_RECOVERY_CHECK_KEY='rftItemCatalogRecoveryCheckV1';
 const CATALOG_RECOVERY_INTERVAL=15*60*1000;
 const CATALOG_BACKUP_INTERVAL=6*60*60*1000;
@@ -682,8 +682,8 @@ function catalogIsDegraded(source){return source==='local-fallback'||source==='g
 function readCatalogCache(){
   try{
     const saved=JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY)||'null');
-    const minimumCount=saved?.source==='local-fallback'?1:100;
-    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','github-partial','local-fallback'].includes(saved.source)||!Number.isFinite(Date.parse(saved.checkedAt)))return null;
+    const minimumCount=['local-fallback','github-partial'].includes(saved?.source)?1:500;
+    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','github-partial','local-fallback'].includes(saved.source)||(!Number.isFinite(Date.parse(saved.checkedAt))||Date.parse(saved.checkedAt)>Date.now()+5*60*1000))return null;
     const ids=new Set();
     for(const item of saved.items){if(!item?.id||typeof item.id!=='string'||ids.has(item.id))return null;ids.add(item.id)}
     return saved;
