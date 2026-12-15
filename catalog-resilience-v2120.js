@@ -110,7 +110,7 @@
       if(!response.ok) throw new Error(`Ramas snapshot ${response.status}`);
       const snapshot=await response.json();
       if(snapshot?.schema!=='ramas-field-tool-item-snapshot'||snapshot?.formatVersion!==1) throw new Error('Ramas snapshot: invalid schema');
-      const items=validateCatalogItems(snapshot.items,'Ramas snapshot',100);
+      const items=validateCatalogItems(snapshot.items,'Ramas snapshot',500);
       if(Number(snapshot.count)!==items.length) throw new Error(`Ramas snapshot: count mismatch ${snapshot.count}/${items.length}`);
       record('snapshot','valid',{count:items.length});
       setMeta('snapshot',false,{total:items.length,generatedAt:snapshot.generatedAt||null});
@@ -246,7 +246,7 @@
     if(preferredBackup==='snapshot') return snapshotResponseFor(input);
     if(preferredBackup==='github') return githubResponseFor(input);
 
-    const delays=[0,500];
+    const delays=[0,500,1500];
     let mahcksError;
     for(let attempt=0;attempt<delays.length;attempt++){
       if(delays[attempt]) await wait(delays[attempt]);
