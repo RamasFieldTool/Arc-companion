@@ -2,6 +2,7 @@
 // Pin identities across upstream/fallback changes; never rewrite saved stock or goals.
 (()=>{
   const languages=['de','en','fr','es','it'];
+  // English names are fallbacks, not verified translations.
   const names=en=>Object.fromEntries(languages.map(lang=>[lang,en]));
   const source='https://beebom.com/arc-raiders-outpost-guide/';
   const provenance={checkedAt:'2026-10-09',status:'published-game-screenshot',source};
