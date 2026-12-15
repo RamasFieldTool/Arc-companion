@@ -657,9 +657,32 @@ async function loadManualCatalogSupplement(){
   }
   return manualCatalogSupplementPromise;
 }
+const COVERAGE_CATALOG_SUPPLEMENT_URL='catalog-data/catalog-coverage-2-9-0.json?v=1';
+let coverageCatalogSupplementPromise=null;
+function loadCoverageCatalogSupplement(){
+  if(!coverageCatalogSupplementPromise){
+    coverageCatalogSupplementPromise=(async()=>{
+      const response=await fetch(COVERAGE_CATALOG_SUPPLEMENT_URL,{cache:'no-store'});
+      if(!response.ok)throw new Error(`Catalog coverage supplement ${response.status}`);
+      const data=await response.json();
+      if(data?.schema!=='rft-manual-item-supplement'||data.formatVersion!==1||!Array.isArray(data.items))throw new Error('Invalid coverage supplement');
+      const ids=new Set();
+      for(const item of data.items){
+        if(!/^[a-z0-9_]+$/.test(item?.id||'')||ids.has(item.id)||!item.name?.en||!['Key','Trinket'].includes(item.type))throw new Error('Invalid coverage item');
+        ids.add(item.id);
+      }
+      return data.items;
+    })().catch(error=>{
+      coverageCatalogSupplementPromise=null;
+      console.warn('Catalog coverage supplement unavailable; continuing with selected catalog.',error);
+      return [];
+    });
+  }
+  return coverageCatalogSupplementPromise;
+}
 async function mergeManualCatalogItems(catalog){
-  const additions=await loadManualCatalogSupplement();
-  if(!additions.length)return catalog;
+  const [additions,coverage]=await Promise.all([loadManualCatalogSupplement(),loadCoverageCatalogSupplement()]);
+  if(!additions.length&&!coverage.length)return catalog;
   const merged=new Map(catalog.map(item=>[item.id,item]));
   let changed=0;
   for(const addition of additions){
@@ -675,9 +698,19 @@ async function mergeManualCatalogItems(catalog){
     if(Object.hasOwn(current,'imageFilename')&&!Object.hasOwn(current,'rftImageEvidence'))delete item.rftImageEvidence;
     merged.set(addition.id,item);
   }
+  // Coverage records are only fallbacks. Never replace a provider item or change a saved ID.
+  const nameKey=item=>`${item.type||''}:${String(item.name?.en||item.en||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}`;
+  const names=new Set([...merged.values()].map(nameKey));
+  let coverageAdded=0;
+  for(const item of coverage){
+    const key=nameKey(item);
+    if(merged.has(item.id)||names.has(key))continue;
+    merged.set(item.id,structuredClone(item));names.add(key);coverageAdded++;
+  }
   if(window.__arcCatalogMeta){
     window.__arcCatalogMeta.total=merged.size;
     window.__arcCatalogMeta.manualSupplemental=changed;
+    window.__arcCatalogMeta.coverageSupplemental=coverageAdded;
   }
   if(changed)console.info(`Added ${changed} pinned manual item records to the selected catalog.`);
   return [...merged.values()];

@@ -1,0 +1,140 @@
+{
+  "schema": "rft-manual-item-supplement",
+  "formatVersion": 1,
+  "checkedAt": "2026-12-16",
+  "coverage": "Eleven corroborated item names and categories only; other fields intentionally absent.",
+  "items": [
+    {
+      "id": "arcade_duck",
+      "name": {
+        "en": "Arcade Duck"
+      },
+      "type": "Trinket",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Arcade_Duck",
+        "corroboration": "https://arctracker.io/items/arcade_duck"
+      }
+    },
+    {
+      "id": "bronze_statuette",
+      "name": {
+        "en": "Bronze Statuette"
+      },
+      "type": "Trinket",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Bronze_Statuette",
+        "corroboration": "https://arctracker.io/items/bronze_statuette"
+      }
+    },
+    {
+      "id": "emperor_gateway_conduit",
+      "name": {
+        "en": "Emperor Gateway Conduit"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Emperor_Gateway_Conduit",
+        "corroboration": "https://arctracker.io/items/emperor_gateway_conduit"
+      }
+    },
+    {
+      "id": "expired_override_code",
+      "name": {
+        "en": "Expired Override Code"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Expired_Override_Code",
+        "corroboration": "https://arctracker.io/items/expired_override_code"
+      }
+    },
+    {
+      "id": "frosty_duck",
+      "name": {
+        "en": "Frosty Duck"
+      },
+      "type": "Trinket",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Frosty_Duck",
+        "corroboration": "https://arctracker.io/items/frosty_duck"
+      }
+    },
+    {
+      "id": "mri_duck",
+      "name": {
+        "en": "MRI Duck"
+      },
+      "type": "Trinket",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/MRI_Duck",
+        "corroboration": "https://arctracker.io/items/mri_duck"
+      }
+    },
+    {
+      "id": "pendola_pass_observatory_key",
+      "name": {
+        "en": "Pendola Pass Observatory Key"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Pendola_Pass_Observatory_Key",
+        "corroboration": "https://arctracker.io/items/pendola_pass_observatory_key"
+      }
+    },
+    {
+      "id": "pendola_pass_old_town_key",
+      "name": {
+        "en": "Pendola Pass Old Town Key"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Pendola_Pass_Old_Town_Key",
+        "corroboration": "https://arctracker.io/items/pendola_pass_old_town_key"
+      }
+    },
+    {
+      "id": "pendola_pass_railyard_key",
+      "name": {
+        "en": "Pendola Pass Railyard Key"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Pendola_Pass_Railyard_Key",
+        "corroboration": "https://arctracker.io/items/pendola_pass_railyard_key"
+      }
+    },
+    {
+      "id": "pendola_pass_train_station_key",
+      "name": {
+        "en": "Pendola Pass Train Station Key"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Pendola_Pass_Train_Station_Key",
+        "corroboration": "https://arctracker.io/items/pendola_pass_train_station_key"
+      }
+    },
+    {
+      "id": "storm_hut_override_code",
+      "name": {
+        "en": "Storm Hut Override Code"
+      },
+      "type": "Key",
+      "rftEvidence": {
+        "status": "community-index-name-only",
+        "source": "https://arcraiders.wiki/wiki/Storm_Hut_Override_Code",
+        "corroboration": "https://arctracker.io/items/storm_hut_override_code"
+      }
+    }
+  ]
+}

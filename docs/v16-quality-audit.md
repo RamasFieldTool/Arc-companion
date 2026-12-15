@@ -4,6 +4,10 @@ Scope: security, data integrity, stability, maintainability. No new features.
 Baseline audit: 1680c02 (2026-12-15). Development starts from main; recheck findings against current branch before changing code.
 No production merge until independent review, regression tests and owner approval.
 
+## Original tracking snapshot (pre-verification)
+
+The current evidence and residual status are below.
+
 | ID | Finding | Phase | Status |
 |---|---|---|---|
 | C-1 | Preview origin isolation | 1 | Implemented in code – tests pending |
@@ -53,7 +57,7 @@ This inspection continues the existing branch; production base `1680c02` is unto
 | C-2 | Existing changes use escaped display values and URL policy in the search, blueprint, map and weapon-case modules. Runtime suite exercises normal inputs and source outages. | No blanket security certification; a project-wide CSP is deferred until the inline-script migration is independently reviewed. |
 | C-3 | `ccf5423` removes the app's automatic Cloudflare beacon; privacy policy still lists external data/font services. | Host-level injection on production not asserted; inspect fresh deployed build before publication. |
 | C-4 | `app.js` guarded progress parsing preserves raw invalid data and a recovery copy when available. Safety regression covers malformed stock without losing the raw value. | This is not a rewrite of all historical storage modules. Restricted/private-browser storage remains a device-level check. |
-| C-5 | Backup format 2 explicitly includes Outpost, imports format 1, preserves Outpost when omitted, and accepts explicit null as a clear operation. Browser round trip, fresh profile, legacy migration and rejection checked by `tests/user-data-safety.mjs`. | Retain V15 export before updating: V15 cannot restore format 2. Real Android file-picker flow is not covered by emulation. |
+| C-5 | Backup format 2 explicitly includes Outpost, imports format 1, preserves Outpost when omitted, and accepts explicit null as a clear operation. Browser round trip, fresh profile, legacy migration, rejection and quota rollback are covered by `tests/user-data-safety.mjs`. | Retain V15 export before updating: V15 cannot restore format 2. Real Android file-picker flow is not covered by emulation. |
 | C-6 | Catalog now calls `RFTCatalogFetch` instead of replacing global fetch. Direct pagination/backup tests and runtime scenarios cover source isolation; other modules retain the existing loader order. | Whole-app module migration and observer consolidation would be a separate refactor, not declared complete. |
 | C-7 | `scripts/pages-runtime-files.txt` is an explicit allowlist; `tests/pages-artifact.mjs` checks exclusions and runtime assets. | Test deployment intentionally not performed; run independent packaged browser smoke. |
 | C-8 | Existing ID index and lazy map initialization retained. One Google Fonts stylesheet request; Radio cover payload down from 6,559,221 to 657,456 bytes for four covers. | No unmeasured startup or frame-rate claim. Search debounce and lazy initialization of legacy content modules are not claimed. |
@@ -62,7 +66,7 @@ This inspection continues the existing branch; production base `1680c02` is unto
 | C-11 | Pendola regression now checks 44px primary controls, visible focus, keyboard pan, Tab wrap and Escape focus return. | Map/list equivalence and full-device accessibility audit remain out of scope of the targeted fix. |
 | C-12 | Previous failing run 49660952977 stopped at the Android Pendola action hint. `b86eeaf` fixes image loading without changing expectations; run 49668216498 passed that step. Candidate static suite adds source and artifact checks; token is scoped to GitHub API; scheduled write runs are serialized. | Review final whole-workflow outcome; external jobs may still flag actual outages. |
 | C-13 | Added change, contribution, provenance and security guidance; version and document metadata updated. | No invented blanket license; PWA and telemetry are not part of this update. |
-| I-1 | Baseline provider-relative completeness is tested; 7 of 13 exact live page requests did not return usable responses in the audit environment. | No independently established current global item total, no unverified imports or completeness claim. |
+| I-1 | Baseline provider-relative completeness is tested; 7 of 13 exact live page requests did not return usable responses in the audit environment. Added eleven separately corroborated keys, codes and trinkets. See [item-by-item comparison](v16-i1-coverage.md). | No independently established current global item total, no unverified imports or completeness claim. |
 | I-2 | Guarded per-page validation, retries and complete-source substitution; multi-fallback browser scenarios including HTTP 200 short pages. | Mahcks availability is outside the app. No claim of consistently live data. |
 | I-3 | Preserve explicit null, zero or live recipe conflicts; only backfill absent values with evidence, without overwriting the selected provider's data. | No unverified current recipe overrides shipped. |
 | I-4 | Guard matches actual `crash_mat` in 588-row source snapshot and preserves the ID, with 24 m wording in five locales. Legacy pins do not steal conflicting identities or break loads. | In-game label/inventory and actual Android are not asserted. |
@@ -75,7 +79,7 @@ This inspection continues the existing branch; production base `1680c02` is unto
 | D-2 | 91 unique blueprint entries checked. Six acquisition changes sourced to Embark 2.3.0; desktop and mobile browser cases passed on data package. | Unknown acquisition or recipes remain unknown. |
 | D-3 | Stash 10–12 now use 300k / 750k / 1.5m coins. Embark confirms +2 tiers and 328 maximum before bonuses; costs and intermediate slots cite dated community data. Existing goal keys and historical completion remain unchanged. | No unsourced project/Envoy/Expedition bonuses added to calculations. |
 | D-4 | Pendola load and map-hint race fixed; desktop/Android-emulated regression covers both. Evidence label clarifies maps are approximate and not verified in-game. | No unverified coordinates, Storm Huts, extractions, or reconciled spawn totals asserted. |
-| D-5 | Stale/expired timed feeds cannot present offers as current; data health checks freshness, existing five-language UI regression retained. | Old packaged feed is historical emergency data, not proof of a current rotation. |
+| D-5 | Stale/expired timed feeds cannot present offers as current; the data health diagnostic rejects a feed with no unexpired European windows, existing five-language UI regression retained. | Old packaged feed is historical emergency data, not proof of a current rotation. |
 | D-6 | Existing checks cover 101 displayed Outpost records and 15 Amplified families; research graph distinguishes archived evidence from UI coverage. | Individual unverified in-game requirements not filled in. |
 | D-7 | Original titles, credits, and tracks retained; local WebP, permission guidance, contest manifest and community test. | Existing per-work rights lacking records remain for the owner; no authorization inferred from copyright notices or attribution. |
 | D-8 | Provider/date/verification status carried in catalog metadata and new Stash sources; data validators guard schema, ID uniqueness and shape. | Do not bulk-delete unidentified files or normalize persisted IDs blindly. |

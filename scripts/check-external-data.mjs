@@ -1,3 +1,4 @@
+import {validateEventHorizon} from './check-event-freshness.mjs';
 const checks=[];
 
 async function json(url,label,validate){
@@ -38,10 +39,7 @@ await json('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/que
   if(!Array.isArray(data)||data.length<1) throw new Error('empty quest index');
   return `${data.length} files`;
 });
-await json('https://arcraiders.com/external-api/map-conditions','Official live-event feed',data=>{
-  if(!Array.isArray(data?.conditions)||data.conditions.length<1) throw new Error('missing conditions');
-  return `${data.conditions.length} conditions`;
-});
+await json('https://arcraiders.com/external-api/map-conditions','Official live-event feed',data=>validateEventHorizon(data));
 
 const failed=checks.filter(check=>!check.ok);
 if(failed.length){

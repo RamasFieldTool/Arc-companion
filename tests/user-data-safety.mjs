@@ -141,6 +141,24 @@ try{
   const invalidObjectives=structuredClone(backup);invalidObjectives.data.arcQuestObjectiveProgress={quality_gate_user_data:['not-a-valid-objective-key']};
   await page.locator('#backupFile').setInputFiles({name:'invalid-objective-progress.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalidObjectives))});
   await page.waitForFunction(()=>document.querySelector('#backupStatus')?.classList.contains('is-error'));equal(await snapshot(page),beforeReject,'Invalid quest objective progress changed data');
+  const failsOnWrite=structuredClone(backup);
+  failsOnWrite.data.arcOutpostBuildTasksV1={photo:false,bully:true};
+  failsOnWrite.data.arcOwned={[firstItem.id]:999};
+  await page.evaluate(()=>{
+    const native=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==='arcOwned'){Storage.prototype.setItem=native;throw new DOMException('Test quota','QuotaExceededError')}
+      return native.call(this,key,value);
+    };
+  });
+  await page.locator('#backupStatus').evaluate(el=>el.classList.remove('is-error'));
+  const quotaDialog=new Promise(resolve=>page.once('dialog',async dialog=>{await dialog.accept();resolve()}));
+  await page.locator('#backupFile').setInputFiles({name:'quota-check.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(failsOnWrite))});
+  await quotaDialog;
+  await page.waitForFunction(()=>document.querySelector('#backupStatus')?.classList.contains('is-error'));
+  equal(await snapshot(page),beforeReject,'Partially written backup did not roll back to the original state');
+  console.log('PASS simulated quota failure rolls back a partial backup without data loss');
+
   console.log('PASS invalid and unsafe backups are rejected without data loss');
 
   if(pageErrors.length)throw new Error(`Uncaught browser errors: ${pageErrors.join(' | ')}`);

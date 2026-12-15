@@ -17,7 +17,7 @@ try{
       if(/\.(?:js|css|html|svg|woff|webp|png|jpg)$/i.test(src))exists(src);
     }
   }
-  for(const name of ['quests-full-snapshot','amplified-variants','pendola-pass-location-evidence','souls-offering-items-2-3-0','weapon-upgrades'])exists('catalog-data/'+name+'.json');
+  for(const name of ['quests-full-snapshot','amplified-variants','pendola-pass-location-evidence','souls-offering-items-2-3-0','catalog-coverage-2-9-0','weapon-upgrades'])exists('catalog-data/'+name+'.json');
   exists('assets/fonts/caveat/OFL.txt');
   exists('assets/fonts/pacifico/OFL.txt');
   for(const name of ['ugly','the-arcs-are-the-enemy','loot-and-shoot','what-was-it-for']){

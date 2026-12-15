@@ -167,16 +167,19 @@
     else data.arcPlanningMigrationV1=null;
     const keys=Object.keys(RULES).filter(key=>!preserveOutpost||key!=='arcOutpostBuildTasksV1');
     const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
+    const changed=[];
     try{
-      keys.forEach(key=>{
+      for(const key of keys){
         const value=data[key];
-        if(value===null){localStorage.removeItem(key);return}
-        localStorage.setItem(key,RULES[key].type==='json'?JSON.stringify(value):value);
-      });
+        const raw=value===null?null:(RULES[key].type==='json'?JSON.stringify(value):value);
+        if(raw===previous[key])continue;
+        if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw);
+        changed.push(key);
+      }
     }catch(error){
-      keys.forEach(key=>{
-        if(previous[key]===null)localStorage.removeItem(key);else localStorage.setItem(key,previous[key]);
-      });
+      // Clear the successfully applied values first to free quota before restoring the original state.
+      for(const key of changed)localStorage.removeItem(key);
+      for(const key of changed)if(previous[key]!==null)localStorage.setItem(key,previous[key]);
       throw error;
     }
   }

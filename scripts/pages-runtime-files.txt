@@ -50,6 +50,7 @@ buried-city-v2.json
 buried-city-weapon-cases.json
 catalog-cosmetics-v1500.js
 catalog-data/amplified-variants.json
+catalog-data/catalog-coverage-2-9-0.json
 catalog-data/pendola-pass-location-evidence.json
 catalog-data/quests-full-snapshot.json
 catalog-data/souls-offering-items-2-3-0.json
