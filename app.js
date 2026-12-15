@@ -20,9 +20,22 @@ let lang=localStorage.getItem('arcLang')||'de';
 
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const owned=JSON.parse(localStorage.getItem('arcOwned')||'{}');
-const active=JSON.parse(localStorage.getItem('arcActiveGoals')||'{}');
-const questStates=JSON.parse(localStorage.getItem('arcQuestStatus')||'{}');
+function readProgressRecord(key){
+  try{
+    const raw=localStorage.getItem(key);
+    if(raw===null)return {};
+    const value=JSON.parse(raw);
+    if(value&&typeof value==='object'&&!Array.isArray(value))return value;
+    throw new Error('Invalid progress record');
+  }catch(error){
+    try{const raw=localStorage.getItem(key);if(raw!==null&&localStorage.getItem(key+'.recovery')===null)localStorage.setItem(key+'.recovery',raw)}catch{}
+    console.warn('Unable to read progress record',key,error);
+    return {};
+  }
+}
+const owned=readProgressRecord('arcOwned');
+const active=readProgressRecord('arcActiveGoals');
+const questStates=readProgressRecord('arcQuestStatus');
 
 const T={
   de:{
