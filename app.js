@@ -97,7 +97,15 @@ function itemName(i){
 function itemDesc(i){return i?.description?text(i.description):(i?.use||'')}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
-function itemById(id){return items.find(x=>x.id===id)}
+let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
+function itemById(id){
+  if(itemIndexSource!==items||itemIndexLength!==items.length){
+    itemIndex=new Map();
+    for(const item of items)if(!itemIndex.has(item.id))itemIndex.set(item.id,item);
+    itemIndexSource=items;itemIndexLength=items.length;
+  }
+  return itemIndex.get(id);
+}
 function key(goalId,level){return `${goalId}:${level}`}
 function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
 function getQuestState(id){return questStates[id]||'open'}
