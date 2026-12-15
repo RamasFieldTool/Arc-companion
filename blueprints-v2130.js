@@ -81,7 +81,7 @@
 
   function info(x){
     const a=x.acquisition||{};
-    return `<details class="blueprint-info" data-id="${x.id}"><summary>${tr('info')}</summary><div class="blueprint-info-grid">${field(x,'map')}${field(x,'condition')}${field(x,'container')}${field(x,'scavengable')}${field(x,'quest')}${field(x,'trials')}${a.source?field(x,'source'):''}</div>${a.trials===true||typeof a.trials==='string'?`<p class="blueprint-caution">${tr('trialRandom')}</p>`:''}<p class="blueprint-caution">${tr('lootWarning')} ${tr('sourceNote')}</p></details>`;
+    return `<details class="blueprint-info" data-id="${esc(x.id)}"><summary>${tr('info')}</summary><div class="blueprint-info-grid">${field(x,'map')}${field(x,'condition')}${field(x,'container')}${field(x,'scavengable')}${field(x,'quest')}${field(x,'trials')}${a.source?field(x,'source'):''}</div>${a.trials===true||typeof a.trials==='string'?`<p class="blueprint-caution">${tr('trialRandom')}</p>`:''}<p class="blueprint-caution">${tr('lootWarning')} ${tr('sourceNote')}</p></details>`;
   }
 
   function render(){
