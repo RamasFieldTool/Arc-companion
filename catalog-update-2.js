@@ -17,7 +17,7 @@
       if(copy.recyclesInto?.mod_components!==undefined||copy.recyclesInto?.processor!==undefined){delete copy.recyclesInto;delete copy.recycle;copy.recyclingPending=true;}
       copy.rftConfirmedUpdate=true;copy.description={...text.anvil_splitter};
     }
-    if(copy.id==='crash_pad'){
+    if(['crash_pad','crash_mat'].includes(copy.id)){
       copy.description={"de":"Schützt bei einem Sturz auf das Crash Pad aus bis zu 24 m Höhe vollständig vor Fallschaden. Aus grösserer Höhe gilt der normale Fallschaden.","en":"Landing on a Crash Pad prevents all fall damage from heights up to 24 m. Falls from greater heights deal normal fall damage.","fr":"Atterrir sur un Crash Pad annule les dégâts de chute jusqu’à 24 m. Au-delà, les dégâts de chute habituels s’appliquent.","es":"Aterrizar sobre un Crash Pad evita todo el daño por caída desde alturas de hasta 24 m. Desde más altura se aplica el daño normal.","it":"Atterrare su un Crash Pad annulla i danni da caduta fino a 24 m. Da altezze maggiori si applicano i danni normali."};
     }
     if(copy.id==='snap_hook'){
