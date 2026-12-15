@@ -134,6 +134,10 @@
       const ref=weaponRecipeReferences[item.id]||Object.values(weaponRecipeReferences).find(r=>r.name===String(item.name?.en||item.en||''));
       if(!ref)continue;
       if(!item.recipe){item.recipe=structuredClone(ref.recipe);item.rftRecipeEvidence=ref.evidence;}
+      else if(JSON.stringify(Object.entries(item.recipe).sort())!==JSON.stringify(Object.entries(ref.recipe).sort())){
+        // Preserve upstream values until the conflicting reference is verified.
+        item.rftRecipeConflict={reference:structuredClone(ref.recipe),evidence:structuredClone(ref.evidence)};
+      }
       item.rftRecipeMaterialNames=ref.materialNames;
       if(item.craftBench===undefined)item.craftBench=ref.craftBench;
       if(item.blueprintLocked===undefined)item.blueprintLocked=ref.blueprintLocked;
