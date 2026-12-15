@@ -1,14 +1,3 @@
-// Cloudflare Web Analytics. This script is loaded site-wide by index.html.
-(()=>{
-  if(location.hostname!=='ramasfieldtool.github.io'||location.pathname.includes('/pr-preview/'))return;
-  if(document.querySelector('script[data-cf-beacon]'))return;
-  const beacon=document.createElement('script');
-  beacon.type='module';
-  beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
-  beacon.setAttribute('data-cf-beacon',JSON.stringify({token:'0bdfe94cf6904a8a9835591732c6ce16'}));
-  document.head.append(beacon);
-})();
-
 // Fan Creations hub, music and author-approved community stories.
 (()=>{
   const songs=[
