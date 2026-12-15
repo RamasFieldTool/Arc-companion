@@ -1,7 +1,16 @@
 (()=>{
   const KEY='arc_blueprints_learned_v1';
   let data=[],filter='all';
-  const learned=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+  const learned=new Set();
+  try{
+    const raw=localStorage.getItem(KEY);
+    const saved=JSON.parse(raw||'[]');
+    if(!Array.isArray(saved)||saved.some(id=>typeof id!=='string'))throw new Error('Invalid blueprint progress');
+    saved.forEach(id=>learned.add(id));
+  }catch(error){
+    try{const raw=localStorage.getItem(KEY);if(raw!==null&&localStorage.getItem(KEY+'.recovery')===null)localStorage.setItem(KEY+'.recovery',raw)}catch{}
+    console.warn('Unable to read blueprint progress',error);
+  }
   const $=id=>document.getElementById(id);
   const lang=()=>localStorage.getItem('arcUiLanguage')||localStorage.getItem('arcLang')||'en';
 
