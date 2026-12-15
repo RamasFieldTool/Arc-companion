@@ -30,6 +30,7 @@
 
   const validAmplifiedPlans=value=>safeKeys(value)&&Object.entries(value).length<=30&&Object.entries(value).every(([id,nodes])=>/^[a-z_]{2,40}$/.test(id)&&Array.isArray(nodes)&&nodes.length<=12&&nodes.every(n=>typeof n==='string'&&/^[a-z_]+:[a-z0-9_]+$/.test(n)));
   const RULES={
+    arcOutpostBuildTasksV1:{type:'json',valid:value=>safeKeys(value)&&Object.entries(value).every(([key,done])=>['photo','materials','flying','bully'].includes(key)&&typeof done==='boolean')},
     rftWeaponPlansV1:{type:'json',valid:value=>safeKeys(value)&&Object.keys(value).length<=100&&Object.values(value).every(p=>isRecord(p)&&(p.research===undefined||(Array.isArray(p.research)&&p.research.length<=50&&p.research.every(r=>isRecord(r)&&typeof r.id==='string'&&/^[a-z0-9_]{1,180}$/.test(r.id)&&!blockedKeys.has(r.id)&&Array.isArray(r.materials)&&r.materials.length<=100&&r.materials.every(m=>isRecord(m)&&typeof m.itemId==='string'&&/^[a-z0-9_]{1,180}$/.test(m.itemId)&&!blockedKeys.has(m.itemId)&&Number.isSafeInteger(m.quantity)&&m.quantity>0&&m.quantity<=999999))))&&typeof p.active==='boolean'&&typeof p.from==='string'&&typeof p.to==='string'&&typeof p.label==='string'&&p.label.length<300&&Array.isArray(p.materials)&&p.materials.length<=100&&p.materials.every(m=>isRecord(m)&&typeof m.itemId==='string'&&/^[a-z0-9_]{1,180}$/.test(m.itemId)&&!blockedKeys.has(m.itemId)&&Number.isSafeInteger(m.quantity)&&m.quantity>0&&m.quantity<=999999))},
     rftAmplifiedPlansV1:{type:'json',valid:validAmplifiedPlans},
     rftAmplifiedResearchV1:{type:'json',valid:value=>safeKeys(value)&&Object.keys(value).length<=100&&Object.entries(value).every(([id,done])=>/^[a-z0-9_]{2,100}$/.test(id)&&typeof done==='boolean')},
@@ -158,11 +159,12 @@
 
   function applyBackup(data,keys){
     // Replace the complete supported state, including fields absent from older backups.
+    const preserveOutpost=!Object.prototype.hasOwnProperty.call(data,'arcOutpostBuildTasksV1');
     data={...Object.fromEntries(Object.keys(RULES).map(key=>[key,null])),...data};
     if(!data.arcUiLanguage)data.arcUiLanguage=data.arcLang||'en';
     if(data.arcPlanningPersonal!==null)data.arcPlanningMigrationV1='1';
     else data.arcPlanningMigrationV1=null;
-    keys=Object.keys(RULES);
+    keys=Object.keys(RULES).filter(key=>!preserveOutpost||key!=='arcOutpostBuildTasksV1');
     const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
     try{
       keys.forEach(key=>{
