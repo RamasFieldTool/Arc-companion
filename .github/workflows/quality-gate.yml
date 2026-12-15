@@ -1,6 +1,8 @@
 name: ARC Companion Quality Gate
 
 on:
+  push:
+    branches: [v16-quality]
   pull_request:
     branches: [main]
   workflow_dispatch:
