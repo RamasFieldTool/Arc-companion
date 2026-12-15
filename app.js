@@ -16,7 +16,8 @@ const questToggleLabel=document.querySelector('#questToggleLabel');
 let items=[],goals=[],quests=[],usingFallback=false,questLoadError=false;
 let questLoadState='loading',questLoadCounts={loaded:0,total:0},questLoadGeneration=0;
 let questFilter='all';
-let lang=localStorage.getItem('arcLang')||'de';
+let lang='de';
+try{lang=localStorage.getItem('arcLang')==='en'?'en':'de'}catch{}
 
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -25,7 +26,7 @@ function readProgressRecord(key){
     const raw=localStorage.getItem(key);
     if(raw===null)return {};
     const value=JSON.parse(raw);
-    if(value&&typeof value==='object'&&!Array.isArray(value))return value;
+    if(value&&typeof value==='object'&&!Array.isArray(value)&&!Object.keys(value).some(k=>['__proto__','constructor','prototype'].includes(k)))return value;
     throw new Error('Invalid progress record');
   }catch(error){
     try{const raw=localStorage.getItem(key);if(raw!==null&&localStorage.getItem(key+'.recovery')===null)localStorage.setItem(key+'.recovery',raw)}catch{}
@@ -164,7 +165,7 @@ const OUTPOST_TASKS=[
   ['flying','800 Schaden an fliegenden ARC verursacht','Dealt 800 damage to flying ARC'],
   ['bully','300 Schaden an einem Bully verursacht','Dealt 300 damage to a Bully']
 ];
-function outpostTasks(){try{const x=JSON.parse(localStorage.getItem(OUTPOST_TASK_KEY)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
+function outpostTasks(){return readProgressRecord(OUTPOST_TASK_KEY)}
 function outpostChecklist(){
  const state=outpostTasks(),done=OUTPOST_TASKS.filter(([id])=>state[id]).length;
  return `<fieldset class="outpost-checklist" style="margin-top:12px;border:1px solid var(--ui-line,#666);border-radius:10px;padding:12px"><legend>${lang==='de'?'Baufortschritt':'Construction progress'} · ${done}/4</legend>
