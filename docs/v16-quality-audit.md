@@ -6,11 +6,11 @@ No production merge until independent review, regression tests and owner approva
 
 | ID | Finding | Phase | Status |
 |---|---|---|---|
-| C-1 | Preview origin isolation | 1 | Open – revalidate |
-| C-2 | Unsafe HTML and URL rendering | 1 | Open – revalidate |
-| C-3 | Analytics/privacy mismatch | 1 | Open – revalidate |
-| C-4 | Corrupt local storage handling | 1 | Open – revalidate |
-| C-5 | Backup completeness and migration | 1 | Open – revalidate |
+| C-1 | Preview origin isolation | 1 | Implemented in code – tests pending |
+| C-2 | Unsafe HTML and URL rendering | 1 | Partial implementation – tests pending |
+| C-3 | Analytics/privacy mismatch | 1 | Implemented in code – tests pending |
+| C-4 | Corrupt local storage handling | 1 | Partial implementation – tests pending |
+| C-5 | Backup completeness and migration | 1 | Implemented in code – tests pending |
 | I-1 | Catalog completeness | 2 | Open – revalidate |
 | I-2 | API reliability | 3 | Open – revalidate |
 | I-3 | Stale recipe overrides | 2 | Open – revalidate |
