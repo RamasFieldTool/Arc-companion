@@ -43,12 +43,15 @@ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map
 await p.waitForTimeout(600);
 if(!(await p.locator('#pendolaLayerPicker').isVisible()))throw Error('Missing standard layer picker');
 if(await p.locator('#pendolaLootSources a').count()!==3)throw Error('Missing source links');
+if(!(await p.locator('#pendolaLootSources p').textContent()).includes('grob auf unsere Illustration übertragen'))throw Error('Evidence must distinguish approximate transferred positions from in-game verification');
 if(await p.locator('#spawnBadge').textContent()!=='REKONSTRUKTION')throw Error('Missing draft status');
 await p.waitForSelector('#pendolaLayerPicker');
 if(await p.locator('#pendolaLocationMarkers button').count())throw Error('Pendola must start with no active layers');
 if(await p.locator('#pendolaLayerPicker').getAttribute('open')!==null)throw Error('Picker must start collapsed');
 await p.locator('#pendolaLayerPicker summary').click();
 for(const group of ['cases','arcs','players'])await p.locator(`[data-pendola-layer=${group}]`).click();
+const arcToggle=p.locator('[data-pendola-layer=arcs]');
+await arcToggle.press('Space');if(!await arcToggle.evaluate(el=>el===document.activeElement))throw Error('Toggling a Pendola layer lost keyboard focus');await arcToggle.press('Space');
 await p.waitForFunction(()=>document.querySelectorAll('#pendolaLocationMarkers .pendola-loot-marker').length===102);
 if(await p.locator('.pendola-players').first().textContent()!=='S1'||await p.locator('.pendola-cases').first().textContent()!=='W1')throw Error('Standard marker labels');
 if(!await p.locator('.pendola-players').first().evaluate(e=>e.classList.contains('spaceport-spawn-marker')))throw Error('Shared spawn style');
@@ -74,9 +77,26 @@ if(await p.locator('#pendolaReferenceSelect').count())throw Error('Obsolete phot
 if(!(await p.locator('#spawnMapImage').getAttribute('src')).includes('pendola-pass-rft-base.jpg'))throw Error('Illustration not loaded');
 const styles=await p.locator('#spawnMapImage').evaluate(x=>({fit:getComputedStyle(x).objectFit,filter:getComputedStyle(x).filter}));if(styles.fit!=='contain'||styles.filter!=='none')throw Error('Illustration cropped or filtered');
 await p.locator('#spawnExpand').click();
+await p.getByRole('dialog',{name:'KARTE // GROSSANSICHT'}).waitFor();
+if(!await p.locator('#spawnCloseExpanded').evaluate(el=>document.activeElement===el))throw Error('Missing initial map dialog focus');
+await p.keyboard.press('Shift+Tab');
+if(!await p.locator('#spawnZoomIn').evaluate(el=>document.activeElement===el))throw Error('Reverse Tab escaped the map dialog');
+await p.keyboard.press('Tab');
+if(!await p.locator('#spawnCloseExpanded').evaluate(el=>document.activeElement===el))throw Error('Tab escaped the map dialog');
+for(const selector of ['#spawnCloseExpanded','#spawnZoomIn','#spawnZoomOut','#spawnReset','[data-pendola-layer=cases]']){
+  const box=await p.locator(selector).boundingBox();
+  if(!box||box.width<44||box.height<44)throw Error('Small primary map touch target '+selector+': '+JSON.stringify(box));
+}
 if(await p.locator('#spawnMapStage [data-pendola-layer=cases]').count()!==1)throw Error('Expanded controls not inside stage');
 if(!await p.locator('[data-pendola-layer=cases]').isVisible())throw Error('Expanded layer controls unavailable');
 await p.locator('#spawnZoomIn').click();await p.locator('#spawnZoomIn').click();
+await p.locator('#spawnViewport').focus();
+const keyboardBefore=await p.locator('#spawnCanvas').getAttribute('style');
+await p.keyboard.press('ArrowRight');
+if(await p.locator('#spawnCanvas').getAttribute('style')===keyboardBefore)throw Error('Keyboard pan had no effect');
+const focusOutline=await p.locator('#spawnViewport').evaluate(el=>getComputedStyle(el).outlineStyle);
+if(focusOutline==='none')throw Error('Viewport keyboard focus is not visible');
+await p.locator('#spawnReset').click();await p.locator('#spawnZoomIn').click();await p.locator('#spawnZoomIn').click();
 const before=await p.locator('#spawnCanvas').getAttribute('style');const box=await p.locator('#spawnViewport').boundingBox();
 // Drag blank viewport space rather than the enlarged marker hit targets.
 await p.mouse.move(box.x+12,box.y+12);await p.mouse.down();await p.mouse.move(box.x+57,box.y+52,{steps:8});await p.mouse.up();
@@ -98,7 +118,8 @@ if(mobile){const tap=await context.newCDPSession(p);await tap.send('Input.dispat
 if(!await p.locator('#pendolaLocationDetails').isVisible())throw Error('Marker tap lost after drag');
 await p.screenshot({path:`test-artifacts/pendola/${mobile?'mobile':'desktop'}.png`});
 await p.locator('#spawnReset').click();if(!(await p.locator('#spawnCanvas').getAttribute('style')).includes('scale(1)'))throw Error('Reset failed');
-await p.locator('#spawnCloseExpanded').click();
+await p.keyboard.press('Escape');
+if(!await p.locator('#spawnExpand').evaluate(el=>document.activeElement===el))throw Error('Escape did not restore focus to the map opener');
 await p.locator('#spawnMapSelect').waitFor({state:'visible',timeout:5000});
 for(const map of ['spaceport','buried-city','dam-battlegrounds','the-blue-gate','stella-montis-upper','stella-montis-lower','riven-tides','pendola-pass']){
 await p.locator('#spawnMapSelect').selectOption(map);await p.waitForTimeout(500);
@@ -115,6 +136,8 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await p.locator('[data-app-target="spawnPanel"]').click();
  await p.waitForFunction(([code,title])=>document.documentElement.dataset.uiLanguage===code&&document.querySelector('#pendolaDraftNotice strong')?.textContent===title,[code,title]);
  await p.waitForTimeout(350);if(await p.locator('#pendolaDraftNotice strong').textContent()!==title)throw Error('Draft translation was overwritten');
+ const zoo={en:'Zoom in',fr:'Zoom avant',es:'Acercar',it:'Ingrandisci',de:'Karte vergrößern'};
+ if(await p.locator('#spawnZoomIn').getAttribute('aria-label')!==zoo[code])throw Error('Map controls not localized for '+code);
 }
 await p.screenshot({path:`test-artifacts/pendola/${mobile?'mobile':'desktop'}-panel.png`});
 if(errors.length)throw Error(errors.join('\n'));

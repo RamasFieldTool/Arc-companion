@@ -16,11 +16,12 @@ const firstBlueprint=blueprints[0];
 const firstGoalKey=`${firstGoal.id}:${firstGoal.levels?.[0]?.level}`;
 const questUrl='https://raw.githubusercontent.com/RaidTheory/arcraiders-data/main/quests/quality_gate_user_data.json';
 const quest={id:'quality_gate_user_data',name:{de:'Nutzerdatentest',en:'User data test'},trader:'Test',objectives:[{de:'Test',en:'Test'}],requiredItemIds:[],rewardItemIds:[],grantedItemIds:[]};
-const jsonKeys=new Set(['arcPlanningPersonal','arcPlanningHistory','arcOwned','arcActiveGoals','arcQuestStatus','arcQuestObjectiveProgress','arc_blueprints_learned_v1','arcNextRaid','arcEventReminders']);
-const trackedKeys=['arcUiLanguage','arcPlanningMigrationV1','arcPlanningPersonal','arcPlanningHistory','arcLang','arcTheme','arcPaletteSurface','arcPaletteAccent','arcOwned','arcActiveGoals','arcQuestStatus','arcQuestObjectiveProgress','arc_blueprints_learned_v1','arcNextRaid','arcEventRegion','arcEventLead','arcEventReminders'];
+const jsonKeys=new Set(['arcOutpostBuildTasksV1','arcPlanningPersonal','arcPlanningHistory','arcOwned','arcActiveGoals','arcQuestStatus','arcQuestObjectiveProgress','arc_blueprints_learned_v1','arcNextRaid','arcEventReminders']);
+const trackedKeys=['arcOutpostBuildTasksV1','arcUiLanguage','arcPlanningMigrationV1','arcPlanningPersonal','arcPlanningHistory','arcLang','arcTheme','arcPaletteSurface','arcPaletteAccent','arcOwned','arcActiveGoals','arcQuestStatus','arcQuestObjectiveProgress','arc_blueprints_learned_v1','arcNextRaid','arcEventRegion','arcEventLead','arcEventReminders'];
 const reminderStart=new Date(Date.now()+24*60*60*1000).toISOString();
 const reminderEnd=new Date(Date.now()+25*60*60*1000).toISOString();
 const seed={
+  arcOutpostBuildTasksV1:JSON.stringify({photo:true,materials:false}),
   arcUiLanguage:'en',arcPlanningMigrationV1:'1',arcPlanningPersonal:JSON.stringify({[firstItem.id]:{itemId:firstItem.id,target:100,status:'active'},[fixtureItems[1].id]:{itemId:fixtureItems[1].id,target:7,status:'paused'},[fixtureItems[2].id]:{itemId:fixtureItems[2].id,target:2,status:'done'}}),arcPlanningHistory:'[]',
   arcLang:'en',arcTheme:'dark',arcPaletteSurface:'black',arcPaletteAccent:'cyan',
   arcOwned:JSON.stringify({[firstItem.id]:42}),arcActiveGoals:JSON.stringify({[firstGoalKey]:true}),
@@ -99,7 +100,7 @@ try{
   const downloadPromise=page.waitForEvent('download');await page.locator('#backupExport').click();
   const download=await downloadPromise,backupPath=join(temp,'roundtrip.json');await download.saveAs(backupPath);
   const backup=JSON.parse(await readFile(backupPath,'utf8'));
-  if(backup.schema!=='ramas-field-tool-backup'||backup.formatVersion!==1||!/^V?\d+\.\d+\.\d+$/.test(String(backup.appVersion||'')))throw new Error('Export metadata invalid');
+  if(backup.schema!=='ramas-field-tool-backup'||backup.formatVersion!==2||!/^V?\d+\.\d+\.\d+$/.test(String(backup.appVersion||'')))throw new Error('Export metadata invalid');
   for(const key of trackedKeys)equal(backup.data[key],initial[key],`Export mismatch for ${key}`);
   await page.evaluate(()=>localStorage.clear());await importBackup(page,backupPath);
   equal(await snapshot(page),initial,'Backup round trip did not restore tracked data');
@@ -110,10 +111,11 @@ try{
   console.log('PASS fresh browser context restores all tracked backup data');
 
   const legacyRaid={[firstItem.id]:{target:3,done:false}};
-  const old={...backup,appVersion:'V12.9.0',exportedAt:'2026-01-01T00:00:00.000Z',data:{...backup.data,arcOwned:{[firstItem.id]:7},arcNextRaid:legacyRaid}};
-  for(const key of ['arcPlanningPersonal','arcPlanningHistory','arcPlanningMigrationV1','arcUiLanguage'])delete old.data[key];
+  const old={...backup,formatVersion:1,appVersion:'V12.9.0',exportedAt:'2026-01-01T00:00:00.000Z',data:{...backup.data,arcOwned:{[firstItem.id]:7},arcNextRaid:legacyRaid}};
+  for(const key of ['arcPlanningPersonal','arcPlanningHistory','arcPlanningMigrationV1','arcUiLanguage','arcOutpostBuildTasksV1'])delete old.data[key];
   const oldPath=join(temp,'older-version.json');await writeFile(oldPath,JSON.stringify(old));
   await openBackup(page);await importBackup(page,oldPath);
+  equal((await snapshot(page)).arcOutpostBuildTasksV1,initial.arcOutpostBuildTasksV1,'V1 backup without Outpost changed local Outpost progress');
   equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('arcOwned')||'{}')),old.data.arcOwned,'Older app-version backup was not restored');
   equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('arcNextRaid')||'{}')),legacyRaid,'Legacy raid entry was not restored');
   equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('arcPlanningPersonal')||'{}')),{},'Old nonpersonal raid entries became personal goals or retained unrelated current goals');
@@ -121,6 +123,11 @@ try{
   const personalOld={...old,data:{...old.data,arcNextRaid:{[firstItem.id]:{target:10,done:true,personal:true,found:9}},arcOwned:{[firstItem.id]:2}}};const personalOldPath=join(temp,'old-personal.json');await writeFile(personalOldPath,JSON.stringify(personalOld));await openBackup(page);await importBackup(page,personalOldPath);
   equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('arcOwned')||'{}')),personalOld.data.arcOwned,'Legacy progress changed stock');
   const migrated=await page.evaluate(()=>JSON.parse(localStorage.getItem('arcPlanningPersonal')||'{}'));equal(migrated[firstItem.id],{itemId:firstItem.id,target:10,status:'active',source:'legacy-raid'},'Legacy personal migration differs');await page.reload();await waitReady(page);equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('arcPlanningPersonal')||'{}')),migrated,'Reload duplicated legacy migration');console.log('PASS old personal backup migrates once without interpreting found/done as stock or completion');
+
+  const absentOutpost={...backup,data:{...backup.data,arcOutpostBuildTasksV1:null}};
+  const absentOutpostPath=join(temp,'outpost-clear.json');await writeFile(absentOutpostPath,JSON.stringify(absentOutpost));
+  await openBackup(page);await importBackup(page,absentOutpostPath);
+  equal((await snapshot(page)).arcOutpostBuildTasksV1,null,'Explicit Outpost null did not clear the covered field');
 
   const beforeReject=await snapshot(page);await openBackup(page);
   await page.locator('#backupFile').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{ broken')});
@@ -138,5 +145,14 @@ try{
 
   if(pageErrors.length)throw new Error(`Uncaught browser errors: ${pageErrors.join(' | ')}`);
   if(consoleErrors.length)throw new Error(`Unexpected console errors: ${consoleErrors.join(' | ')}`);
+  const recovery=await browser.newContext();
+  const recoveryPage=await recovery.newPage();
+  await recoveryPage.addInitScript(()=>{localStorage.setItem('arcOwned','{unterminated');localStorage.setItem('arcUiLanguage','en')});
+  await installRoutes(recoveryPage);
+  await recoveryPage.goto(BASE_URL,{waitUntil:'domcontentloaded'});await waitReady(recoveryPage);
+  equal(await recoveryPage.evaluate(()=>[localStorage.getItem('arcOwned'),localStorage.getItem('arcOwned.recovery')]),['{unterminated','{unterminated'],'Malformed local stock was altered or not retained for recovery');
+  await recovery.close();
+  console.log('PASS malformed local stock does not stop startup and remains recoverable');
+
   await context.close();console.log('All user-data safety scenarios passed.');
 }finally{await browser.close();await rm(temp,{recursive:true,force:true});}

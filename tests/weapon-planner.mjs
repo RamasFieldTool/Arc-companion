@@ -23,7 +23,7 @@ console.log('PASS: shared research deduplicated across saved weapons; completed 
 
 // Existing installations must fetch the complete new loader chain and backup schema.
 assert(fs.readFileSync('index.html','utf8').includes('collapsible-core-v1306.js?v=audit-quests-20261205-1'));
-assert(fs.readFileSync('index.html','utf8').includes('backup-v1304.js?v=weapon-goals-1'));
+assert(fs.readFileSync('index.html','utf8').includes('backup-v1304.js?v=backup-format-2'));
 assert(fs.readFileSync('collapsible-core-v1306.js','utf8').includes('planning-bootstrap.js?v=quests-shortcut-1'));
 assert(fs.readFileSync('planning-bootstrap.js','utf8').includes('planning-core.js?v=weapon-goals-1'));
 assert(fs.readFileSync('planning-bootstrap.js','utf8').includes('planning-ui.js?v=quests-shortcut-1'));

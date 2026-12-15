@@ -232,6 +232,7 @@ function goalDecision(i){
 function recyclingText(i){
   if(i.recyclingPending)return text(i.description);
   const rec=i.recyclesInto;
+  if(i.recyclable===false)return ({de:'Nicht recycelbar',en:'Not recyclable',fr:'Non recyclable',es:'No reciclable',it:'Non riciclabile'})[window.RFTDataLabels?.language()||lang]||'Not recyclable';
   if(rec && typeof rec==='object' && Object.keys(rec).length){
     return Object.entries(rec).map(([id,n])=>{
       const target=itemById(id);
@@ -332,7 +333,7 @@ function questItemsHtml(arr){
   }).join(' · ');
 }
 function recyclingHtml(item){
-  if(item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
+  if(!item.recyclingPending&&item.recyclable!==false&&item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
     return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${itemById(id)?itemName(itemById(id)):id.replaceAll('_',' ')}`)).join(' · ');
   }
   return escapeHtml(recyclingText(item));
@@ -589,7 +590,7 @@ async function loadFullCatalog(){
     try{
       while(true){
         const url=`https://arcdata.mahcks.com/v1/items?full=true&offset=${offset}&limit=${limit}`;
-        const r=await fetch(url,{cache:'no-store'});
+        const r=await (globalThis.window?.RFTCatalogFetch||fetch)(url,{cache:'no-store'});
         if(!r.ok) throw new Error(`API ${r.status}`);
         // The resilience layer marks its synthetic backup responses. If a backup is
         // selected mid-pagination, discard the mixed pages and restart at offset 0.
@@ -665,11 +666,13 @@ async function mergeManualCatalogItems(catalog){
     const current=merged.get(addition.id);
     if(!current){merged.set(addition.id,structuredClone(addition));changed++;continue}
     const item={...addition,...current};
-    if(addition.name&&current.name)item.name={...addition.name,...current.name};
-    if(!current.imageFilename&&addition.imageFilename)item.imageFilename=addition.imageFilename;
-    if(!current.description&&addition.description)item.description=addition.description;
-    if(!current.rftEvidence&&addition.rftEvidence)item.rftEvidence=addition.rftEvidence;
-    if(!current.rftImageEvidence&&addition.rftImageEvidence)item.rftImageEvidence=addition.rftImageEvidence;
+    for(const key of ['name','description']){
+      if(addition[key]&&typeof addition[key]==='object'&&current[key]&&typeof current[key]==='object'&&!Array.isArray(current[key])){
+        item[key]={...addition[key],...current[key]};
+      }
+    }
+    // Explicit empty/null fields belong to the selected source. Do not revive stale media or claim verified current values.
+    if(Object.hasOwn(current,'imageFilename')&&!Object.hasOwn(current,'rftImageEvidence'))delete item.rftImageEvidence;
     merged.set(addition.id,item);
   }
   if(window.__arcCatalogMeta){
@@ -747,7 +750,7 @@ async function boot(){
     restoreCatalogMetadata(cached);
   }
   try{
-    goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
+    goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
     if(cached){
       items=items.map(window.RFTCatalogUpdate.correct);
       items=await mergeManualCatalogItems(items);
@@ -785,7 +788,7 @@ async function boot(){
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       items=await fetch('items.json?v=294',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
-      if(!goals.length)goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
+      if(!goals.length)goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
       usingFallback=true;
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       saveCatalogCache(items,'local-fallback',checkedAt);

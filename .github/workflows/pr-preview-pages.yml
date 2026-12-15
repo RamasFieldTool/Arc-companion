@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,10 +26,8 @@ jobs:
           ref: main
           path: site
 
-      - name: Remove development-only files
-        run: |
-          rm -rf site/.git site/.github site/docs site/tests site/tools site/scripts
-          find site -maxdepth 1 -type f -name '*.zip' -delete
+      - name: Assemble runtime-only Pages artifact
+        run: node site/scripts/build-pages.mjs site site-dist
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -37,7 +35,7 @@ jobs:
       - name: Upload production
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site-dist
 
       - name: Deploy Pages
         id: deployment

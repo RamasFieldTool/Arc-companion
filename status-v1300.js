@@ -1,5 +1,5 @@
 // V15.00.00 – persistent catalog-source and cache-age status.
-const APP_VERSION='15.00.00';
+const APP_VERSION='16.00.00';
 const STATUS_COPY={
   de:{
     loading:'DATEN // LADEN…',live:'DATEN // LIVE',cached:'DATEN // MAHCKS-CACHE',snapshot:'DATEN // SNAPSHOT',github:'DATEN // GITHUB',fallback:'DATEN // BASISDATEN',partial:'DATEN // TEILWEISE',error:'DATEN // FEHLER',

@@ -88,7 +88,7 @@
       ],
       [
         "Aufgaben (Stufen 6–8)",
-        "Laut Community-Quellen: an einer Schneeballschlacht teilnehmen und der Queen auf Pendola Pass Schaden zufügen. Für Vaulto: Zweimal mit Raidern ausserhalb deines eigenen Trupps sicher zurückkehren. Weitere Zielwerte und Belohnungsmengen sind hier nicht erfasst.",
+        "Laut Community-Quellen: Schneebälle auf 10 andere Raider oder ARC werfen. Für Murteta: Der Queen auf Pendola Pass 1’500 Schaden zufügen. Für Vaulto: Zweimal mit Raidern ausserhalb deines eigenen Trupps sicher zurückkehren. Belohnungsmengen sind hier nicht erfasst.",
         "https://arcraidershub.com/blog/flickering-flames-2026"
       ]
     ]
@@ -113,7 +113,7 @@
       ],
       [
         "Objectives (stages 6–8)",
-        "Community sources describe a snowball fight and damaging the Queen on Pendola Pass. For Vaulto: return safely twice with Raiders outside your own squad. Other exact targets and reward quantities are not listed here.",
+        "Community sources: throw snowballs at 10 other Raiders or ARC. For Murteta: deal 1,500 damage to the Queen on Pendola Pass. For Vaulto: return safely twice with Raiders outside your own squad. Reward quantities are not listed here.",
         "https://arcraidershub.com/blog/flickering-flames-2026"
       ]
     ]

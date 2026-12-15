@@ -11,7 +11,9 @@ async function getJson(url,label,attempts=3){
   let last;
   for(let attempt=1;attempt<=attempts;attempt++){
     try{
-      const response=await fetch(url,{headers:{'User-Agent':'RamasFieldTool-catalog-snapshot'},signal:AbortSignal.timeout(TIMEOUT)});
+      const headers={'User-Agent':'RamasFieldTool-catalog-snapshot'};
+      if(new URL(url).origin==='https://api.github.com'&&process.env.GITHUB_TOKEN)headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;
+      const response=await fetch(url,{headers,signal:AbortSignal.timeout(TIMEOUT),redirect:headers.Authorization?'error':'follow'});
       if(!response.ok) throw new Error(`${label}: HTTP ${response.status}`);
       return await response.json();
     }catch(error){
@@ -26,7 +28,7 @@ const index=await getJson(INDEX,'RaidTheory item index');
 const files=(Array.isArray(index)?index:[])
   .filter(file=>file?.type==='file'&&file?.name?.endsWith('.json')&&!file.name.startsWith('_')&&file?.download_url)
   .sort((a,b)=>a.name.localeCompare(b.name));
-if(files.length<100) throw new Error(`Suspiciously small RaidTheory item index: ${files.length}`);
+if(files.length<500) throw new Error(`Suspiciously small RaidTheory item index: ${files.length}`);
 
 const loaded=[];
 for(let i=0;i<files.length;i+=BATCH){
@@ -56,11 +58,12 @@ for(const item of manualData.items){
   const current=byId.get(item.id);
   if(!current){byId.set(item.id,item);continue}
   const merged={...item,...current};
-  if(item.name&&current.name)merged.name={...item.name,...current.name};
-  if(!current.imageFilename&&item.imageFilename)merged.imageFilename=item.imageFilename;
-  if(!current.description&&item.description)merged.description=item.description;
-  if(!current.rftEvidence&&item.rftEvidence)merged.rftEvidence=item.rftEvidence;
-  if(!current.rftImageEvidence&&item.rftImageEvidence)merged.rftImageEvidence=item.rftImageEvidence;
+  for(const key of ['name','description']){
+    if(item[key]&&typeof item[key]==='object'&&current[key]&&typeof current[key]==='object'&&!Array.isArray(current[key])){
+      merged[key]={...item[key],...current[key]};
+    }
+  }
+  if(Object.hasOwn(current,'imageFilename')&&!Object.hasOwn(current,'rftImageEvidence'))delete merged.rftImageEvidence;
   byId.set(item.id,merged);
 }
 const items=[...byId.values()].sort((a,b)=>a.id.localeCompare(b.id));

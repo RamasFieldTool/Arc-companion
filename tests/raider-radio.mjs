@@ -150,8 +150,9 @@ for(const width of [320,412,1280])for(const surface of ['light','black'])for(con
   assert.deepEqual(await cards.locator('a').evaluateAll(a=>a.map(x=>x.href)),expected);
   assert.deepEqual(await cards.locator('a').allTextContents(),[labels[language],labels[language],labels[language],labels[language]]);
   await page.waitForFunction(()=>[...document.querySelectorAll('#raiderRadioSongs .radio-song img')].every(i=>i.complete&&i.naturalWidth>0));
-  assert.deepEqual(await cards.locator('img').evaluateAll(a=>a.map(x=>x.dataset.coverSource)),['assets/music/ugly-cover.png','assets/music/the-arcs-are-the-enemy-cover.png','assets/music/loot-and-shoot-cover.png','assets/music/what-was-it-for-cover']);
-  assert.ok((await cards.locator('img').nth(3).getAttribute('src')).startsWith('data:image/webp;base64,'));
+  assert.deepEqual(await cards.locator('img').evaluateAll(a=>a.map(x=>x.dataset.coverSource)),['assets/music/ugly-cover.webp','assets/music/the-arcs-are-the-enemy-cover.webp','assets/music/loot-and-shoot-cover.webp','assets/music/what-was-it-for-cover.webp']);
+  assert.equal(await cards.locator('img').nth(3).getAttribute('src'),'assets/music/what-was-it-for-cover.webp');
+  assert.ok(await cards.locator('img').evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>0&&img.naturalWidth<=768&&img.decoding==='async')));
   const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,cardOverflow:[...document.querySelectorAll('#raiderRadioSongs .radio-song')].some(c=>c.scrollWidth>c.clientWidth),download:document.querySelectorAll('#raiderRadio [download],#raiderRadio iframe').length}));
   assert.ok(metrics.overflow<=4,JSON.stringify(metrics));assert.equal(metrics.cardOverflow,false);assert.equal(metrics.download,0);
   if(width===412)assert.equal(await page.locator('#raiderRadioSongs').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);

@@ -406,71 +406,115 @@
       {
         "level": 1,
         "requirements": [],
-        "other": []
+        "other": [],
+        "coins": 0,
+        "slots": 64
       },
       {
         "level": 2,
         "requirements": [],
         "other": [
           "5000 Coins"
-        ]
+        ],
+        "coins": 5000,
+        "slots": 88
       },
       {
         "level": 3,
         "requirements": [],
         "other": [
           "10000 Coins"
-        ]
+        ],
+        "coins": 10000,
+        "slots": 112
       },
       {
         "level": 4,
         "requirements": [],
         "other": [
           "15000 Coins"
-        ]
+        ],
+        "coins": 15000,
+        "slots": 136
       },
       {
         "level": 5,
         "requirements": [],
         "other": [
           "25000 Coins"
-        ]
+        ],
+        "coins": 25000,
+        "slots": 160
       },
       {
         "level": 6,
         "requirements": [],
         "other": [
           "40000 Coins"
-        ]
+        ],
+        "coins": 40000,
+        "slots": 184
       },
       {
         "level": 7,
         "requirements": [],
         "other": [
           "60000 Coins"
-        ]
+        ],
+        "coins": 60000,
+        "slots": 208
       },
       {
         "level": 8,
         "requirements": [],
         "other": [
           "90000 Coins"
-        ]
+        ],
+        "coins": 90000,
+        "slots": 232
       },
       {
         "level": 9,
         "requirements": [],
         "other": [
           "130000 Coins"
-        ]
+        ],
+        "coins": 130000,
+        "slots": 256
       },
       {
         "level": 10,
         "requirements": [],
         "other": [
-          "200000 Coins"
-        ]
+          "300000 Coins"
+        ],
+        "coins": 300000,
+        "slots": 280
+      },
+      {
+        "level": 11,
+        "requirements": [],
+        "other": [
+          "750000 Coins"
+        ],
+        "coins": 750000,
+        "slots": 304
+      },
+      {
+        "level": 12,
+        "requirements": [],
+        "other": [
+          "1500000 Coins"
+        ],
+        "coins": 1500000,
+        "slots": 328
       }
-    ]
+    ],
+    "sources": {
+      "slots": "https://arcraiders.com/news/frozen-trail-2-0-update",
+      "costs": "https://checkpointguides.com/arc-raiders-stash-space/",
+      "costStatus": "community-reported",
+      "reviewed": "2026-12-15"
+    }
   }
 ]

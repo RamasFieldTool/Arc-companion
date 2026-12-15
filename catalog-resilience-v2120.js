@@ -52,11 +52,16 @@
 
   async function fetchWithTimeout(input,init,timeoutMs){
     const controller=new AbortController();
+    const callerSignal=init?.signal||input?.signal;
+    const cancel=()=>controller.abort(callerSignal.reason);
+    if(callerSignal?.aborted)cancel();
+    else callerSignal?.addEventListener('abort',cancel,{once:true});
     const timer=setTimeout(()=>controller.abort(),timeoutMs);
     try{
       return await nativeFetch(input,{...(init||{}),signal:controller.signal});
     }finally{
       clearTimeout(timer);
+      callerSignal?.removeEventListener('abort',cancel);
     }
   }
 
@@ -241,7 +246,9 @@
   // Permit a controlled recheck on a later catalog refresh; existing snapshot remains available on failure.
   window.RFTCatalogRetryLive=()=>{preferredBackup=null;snapshotCatalogPromise=null;githubCatalogPromise=null;record('selection','retry-upstream');};
 
-  window.fetch=async function(input,init){
+  window.RFTCatalogFetch=async function(input,init){
+    const signal=init?.signal||input?.signal;
+    signal?.throwIfAborted();
     if(!isMahcksItems(input)) return nativeFetch(input,init);
     if(preferredBackup==='snapshot') return snapshotResponseFor(input);
     if(preferredBackup==='github') return githubResponseFor(input);
@@ -250,6 +257,7 @@
     let mahcksError;
     for(let attempt=0;attempt<delays.length;attempt++){
       if(delays[attempt]) await wait(delays[attempt]);
+      signal?.throwIfAborted();
       try{
         const response=await fetchWithTimeout(input,init,MAHCKS_TIMEOUT_MS);
         if(response.ok){
@@ -266,6 +274,7 @@
         mahcksError=new Error(`Mahcks items API ${response.status}`);
         if(!retryable(response.status)) break;
       }catch(error){
+        signal?.throwIfAborted();
         record('mahcks','network-or-cors-or-timeout',{reason:error?.name==='AbortError'?'timeout':(error?.name||'unknown')});
         mahcksError=error;
       }

@@ -9,7 +9,9 @@
   if(!panel||!exportButton||!importButton||!fileInput||!closeButton||!status)return;
 
   const SCHEMA='ramas-field-tool-backup';
-  const FORMAT_VERSION=1;
+  const FORMAT_VERSION=2;
+  // V1 predates the Outpost field. Also accept pre-release V16 V1 exports.
+  const SUPPORTED_FORMAT_VERSIONS=new Set([1,FORMAT_VERSION]);
   const MAX_FILE_SIZE=500000;
   const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
   const blockedKeys=new Set(['__proto__','prototype','constructor']);
@@ -146,7 +148,7 @@
   function validateBackup(backup){
     const c=copy();
     if(!isRecord(backup)||backup.schema!==SCHEMA||backup.app!=='Ramas Field Tool'||!isRecord(backup.data))throw new Error(c.invalid);
-    if(backup.formatVersion!==FORMAT_VERSION)throw new Error(c.version);
+    if(!SUPPORTED_FORMAT_VERSIONS.has(backup.formatVersion))throw new Error(c.version);
     const supplied=Object.keys(backup.data);
     const allowed=Object.keys(RULES);
     if(!supplied.length||supplied.some(key=>!allowed.includes(key)))throw new Error(c.invalid);
@@ -154,17 +156,16 @@
       const value=backup.data[key];
       if(value!==null&&!RULES[key].valid(value))throw new Error(c.invalid);
     });
-    return supplied;
   }
 
-  function applyBackup(data,keys){
-    // Replace the complete supported state, including fields absent from older backups.
+  function applyBackup(data){
+    // Replace supported data, but preserve Outpost when a legacy file omits it.
     const preserveOutpost=!Object.prototype.hasOwnProperty.call(data,'arcOutpostBuildTasksV1');
     data={...Object.fromEntries(Object.keys(RULES).map(key=>[key,null])),...data};
     if(!data.arcUiLanguage)data.arcUiLanguage=data.arcLang||'en';
     if(data.arcPlanningPersonal!==null)data.arcPlanningMigrationV1='1';
     else data.arcPlanningMigrationV1=null;
-    keys=Object.keys(RULES).filter(key=>!preserveOutpost||key!=='arcOutpostBuildTasksV1');
+    const keys=Object.keys(RULES).filter(key=>!preserveOutpost||key!=='arcOutpostBuildTasksV1');
     const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
     try{
       keys.forEach(key=>{
@@ -186,9 +187,9 @@
     if(file.size>MAX_FILE_SIZE){setStatus(c.tooLarge,'error');return}
     try{
       const backup=JSON.parse(await file.text());
-      const keys=validateBackup(backup);
+      validateBackup(backup);
       if(!window.confirm(c.importConfirm))return;
-      applyBackup(backup.data,keys);
+      applyBackup(backup.data);
       setStatus(c.imported,'success');
       setTimeout(()=>location.reload(),900);
     }catch(error){
