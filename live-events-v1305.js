@@ -263,7 +263,7 @@
       const payload=await fetchPayload();
       state.events=normalizePayload(payload);
       const latestEnd=Math.max(...state.events.map(event=>event.end.getTime()));
-      if(latestEnd<trustedNow()+3600000)setNotice(['stale'],'error');
+      if(!state.events.length||latestEnd<trustedNow()+3600000||(state.syncedAt&&(!Number.isFinite(state.syncedAt.getTime())||trustedNow()-state.syncedAt.getTime()>24*3600000)))setNotice(['stale'],'error');
       render();
     }catch(error){
       console.error('Live event feed unavailable',error);
