@@ -1,10 +1,8 @@
-name: ARC Companion Pages + PR Preview
+name: ARC Companion Pages
 
 on:
   push:
     branches: [main]
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, closed]
 
 permissions:
   contents: read
@@ -17,7 +15,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,26 +26,10 @@ jobs:
           ref: main
           path: site
 
-      - name: Checkout PR head
-        if: ${{ github.event_name == 'pull_request_target' && github.event.action != 'closed' }}
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: preview
-
-      - name: Add isolated PR preview
-        if: ${{ github.event_name == 'pull_request_target' && github.event.action != 'closed' }}
-        shell: bash
-        run: |
-          PREVIEW_DIR="site/pr-preview/pr-${{ github.event.number }}"
-          mkdir -p "$PREVIEW_DIR"
-          rsync -a --delete --exclude='.git' --exclude='.github' preview/ "$PREVIEW_DIR"/
-          printf '<meta name="robots" content="noindex,nofollow">\n' > "$PREVIEW_DIR/preview-meta.html"
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload production + preview
+      - name: Upload production
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
