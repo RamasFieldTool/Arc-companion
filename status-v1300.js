@@ -189,12 +189,15 @@ function renderSearchCatalogStatus(c){
   const sourceNames={mahcks:'Mahcks',snapshot:c.snapshotTitle,github:c.githubTitle,'github-partial':'RaidTheory GitHub','local-fallback':c.fallbackTitle};
   const dataDate=format(meta.generatedAt),checked=format(meta.checkedAt);
   const isBase=meta.source==='local-fallback'||meta.partial===true;
+  const stale=Number.isFinite(Date.parse(meta.generatedAt))&&Date.now()-Date.parse(meta.generatedAt)>7*86400000;
+  const staleHint=({de:'Datenstand älter als 7 Tage',en:'Data older than 7 days',fr:'Données de plus de 7 jours',es:'Datos de hace más de 7 días',it:'Dati di oltre 7 giorni'})[locale];
   const rebuilding=Boolean(window.RFTCatalogUpdating);
   const failed=!sourceNames[meta.source]&&!window.RFTCatalogBooting;
   const sourceLine=sourceNames[meta.source]?`${sourceLabel}: ${sourceNames[meta.source]} · ${dataDate?`${dataDateLabel}: ${dataDate}`:unknownDate}${checked?` · ${checkedLabel}: ${checked}`:''}${isBase?` · ${baseHint}`:''}`:failed?unavailable:loading;
   const line=panel.querySelector('small');
   const detail=window.RFTCatalogRefreshFailed&&sourceNames[meta.source]?`${sourceLine} · ${failedCheck}`:sourceLine;
-  if(line.textContent!==detail)line.textContent=detail;
+  const displayed=stale&&staleHint?`${detail} · ${staleHint}`:detail;
+  if(line.textContent!==displayed)line.textContent=displayed;
   const button=panel.querySelector('button');
   if(button.textContent!==(rebuilding?busy:retry))button.textContent=rebuilding?busy:retry;
   button.disabled=rebuilding||Boolean(window.RFTCatalogBooting);
