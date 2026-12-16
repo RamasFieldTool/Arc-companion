@@ -14,3 +14,7 @@ This changes display text only. It does not change game mechanics, sources, stab
 
 ## Still to audit
 The screenshots and regressions cover only the named flows, not all runtime content. Coverage of missing upstream quest objectives is a separate data issue. Map labels, community catalog rows and timed feeds need separate audits. A missing localised field or identical spelling is a review flag, not proof of an error (for example, proper names can match across languages). Do not replace missing gameplay facts or claim a descriptive translation is the official game term.
+
+### Live map conditions
+
+The local schedule and the 16 December 2026 live schedule had 18 distinct condition names between them. All have localized display names; these are editorial translations, not claims about strings in the game client. New names not in the glossary get a localized missing-translation label in non-English views rather than silently displaying English. Reminder identity, feed records and schedules still use their original identifiers and timestamps. Stella Montis and Riven Tides are shown as proper names. Sources: bundled `live-events.json`, the published `live-events-data` branch, and [Embark's map conditions page](https://arcraiders.com/map-conditions).

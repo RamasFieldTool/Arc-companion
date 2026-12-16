@@ -93,6 +93,19 @@
     'Hidden Bunker':['Versteckter Bunker','Bunker caché','Búnker oculto','Bunker nascosto'],
     'Hurricane':['Hurrikan','Ouragan','Huracán','Uragano'],
     'Cold Snap':['Kälteeinbruch','Vague de froid','Ola de frío','Ondata di freddo'],
+    'ARC Frigate':['ARC-Fregatte', 'Frégate ARC', 'Fragata ARC', 'Fregata ARC'],
+    'Beachcombing':['Strandsuche', 'Fouille de plage', 'Búsqueda en la playa', 'Ricerca sulla spiaggia'],
+    'Bird City':['Vogelstadt', 'Ville des oiseaux', 'Ciudad de las aves', 'Città degli uccelli'],
+    'Ceasefire':['Waffenruhe', 'Cessez-le-feu', 'Alto el fuego', 'Cessate il fuoco'],
+    'Close Scrutiny':['Unter genauer Beobachtung', 'Sous haute surveillance', 'Bajo estrecha vigilancia', 'Sotto stretta sorveglianza'],
+    'Harvester':['Ernter', 'Moissonneur', 'Cosechador', 'Mietitore'],
+    'Launch Tower Loot':['Beute am Startturm', 'Butin de la tour de lancement', 'Botín de la torre de lanzamiento', 'Bottino della torre di lancio'],
+    'Matriarch':['Matriarchin', 'Matriarche', 'Matriarca', 'Matriarca'],
+    'Prospecting Probes':['Erkundungssonden', 'Sondes de prospection', 'Sondas de prospección', 'Sonde di prospezione'],
+    'Redirection':['Umleitung', 'Redirection', 'Redirección', 'Reindirizzamento'],
+    'Snowblind':['Schneeblindheit', 'Cécité des neiges', 'Ceguera de la nieve', 'Cecità da neve'],
+    'Uncovered Caches':['Freigelegte Verstecke', 'Caches découvertes', 'Alijos descubiertos', 'Nascondigli scoperti'],
+    'Pendola Pass':['Pendola-Pass', 'Col de Pendola', 'Paso de Pendola', 'Passo di Pendola'],
     'Dam Battlegrounds':['Damm-Schlachtfelder','Champ de bataille du barrage','Campos de batalla de la presa','Campi di battaglia della diga'],
     'Spaceport':['Raumhafen','Spatioport','Espaciopuerto','Spazioporto'],
     'The Spaceport':['Raumhafen','Spatioport','Espaciopuerto','Spazioporto'],
@@ -104,9 +117,10 @@
   const index={de:0,fr:1,es:2,it:3};
   const pending=new Set();
   function language(){return localStorage.getItem('arcUiLanguage')||localStorage.getItem('arcLang')||'en'}
+  const translation=(raw,locale=language())=>Object.hasOwn(rows,raw)?rows[raw][index[locale]]:undefined;
   function value(raw,field='',locale=language()){
     if(typeof raw!=='string'||locale==='en')return raw;
-    const direct=Object.hasOwn(rows,raw)?rows[raw][index[locale]]:null;
+    const direct=translation(raw,locale);
     if(direct)return direct;
     if(raw.includes(' / '))return raw.split(' / ').map(part=>value(part,field,locale)).join(' / ');
     if(raw==='Any'){
@@ -117,5 +131,5 @@
     if(raw==='Stella Montis'||raw==='Riven Tides'||raw==='Exodus')return raw;
     pending.add(`${locale}:${field}:${raw}`);return raw;
   }
-  window.RFTDataLabels={value,language,untranslated:()=>[...pending].sort()};
+  window.RFTDataLabels={value,translation,language,untranslated:()=>[...pending].sort()};
 })();

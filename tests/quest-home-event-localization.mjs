@@ -16,6 +16,13 @@ const labels = {
   es:['Misiones','Estado de la misión','CONDICIÓN PRINCIPAL','Norteamérica','10 min antes','ID de origen'],
   it:['Missioni','Stato della missione','CONDIZIONE PRINCIPALE','Nord America','10 min prima','ID di origine']
 };
+const eventNames={
+  de:['Waffenruhe','Pendola-Pass','Kartenbedingung ohne Übersetzung','Karte ohne Übersetzung'],
+  en:['Ceasefire','Pendola Pass','Test Original Event','Test Original Map'],
+  fr:['Cessez-le-feu','Col de Pendola','Condition sans traduction','Carte sans traduction'],
+  es:['Alto el fuego','Paso de Pendola','Condición sin traducción','Mapa sin traducción'],
+  it:['Cessate il fuoco','Passo di Pendola','Condizione senza traduzione','Mappa senza traduzione']
+};
 const browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 try {
   const context = await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
@@ -31,7 +38,8 @@ try {
   const liveFeed='https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/live-events-data/live-events.json';
   const recently=new Date(Date.now()-60000).toISOString();
   const later=new Date(Date.now()+7200000).toISOString();
-  await page.route(liveFeed,route=>route.fulfill({json:{syncedAt:recently,conditions:[{conditionName:'Test Original Event',mapDisplayName:'Spaceport',type:'major',regions:{europe:{start:recently,end:later}}}]}}));
+  const tomorrow=new Date(Date.now()+86400000).toISOString();
+  await page.route(liveFeed,route=>route.fulfill({json:{syncedAt:recently,conditions:[{conditionName:'Ceasefire',mapDisplayName:'Pendola Pass',type:'major',regions:{europe:{start:recently,end:later}}},{conditionName:'Test Original Event',mapDisplayName:'Test Original Map',type:'minor',regions:{europe:{start:later,end:tomorrow}}}]}}));
 
   await page.goto(base+'?firstlang=1');
   const dialog=page.getByRole('dialog',{name:'Choose your language'});
@@ -74,9 +82,14 @@ try {
     assert.equal(await page.locator('#liveEventsActive .live-event-card small').innerText(),event);
     assert.equal(await page.locator('#liveEventsRegion option[value="north-america"]').textContent(),region);
     assert.equal(await page.locator('#liveEventsLead option[value="10"]').textContent(),lead);
-    const original=page.locator('#liveEventsActive .live-event-card strong');
-    assert.equal(await original.innerText(),'Test Original Event');
-    if(code!=='en')assert.equal(await original.getAttribute('lang'),'en');
+    const activeCard=page.locator('#liveEventsActive .live-event-card');
+    const upcomingCard=page.locator('#liveEventsUpcoming .live-event-card');
+    const [condition,map,unknownCondition,unknownMap]=eventNames[code];
+    assert.equal(await activeCard.locator('strong').innerText(),condition);
+    assert.equal(await activeCard.locator('.live-event-copy > span').innerText(),map);
+    assert.equal(await upcomingCard.locator('strong').innerText(),unknownCondition);
+    assert.equal(await upcomingCard.locator('.live-event-copy > span').innerText(),unknownMap);
+    assert.equal(await upcomingCard.locator('button').getAttribute('data-event-key'),`europe|Test Original Event|Test Original Map|${later}`);
     await home();
   }
   await page.goto(new URL('#planningQuests',base).href);
