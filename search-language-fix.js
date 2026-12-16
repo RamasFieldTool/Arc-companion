@@ -137,6 +137,22 @@ drawItems=function(){
   `;
 };
 
+// A background name refresh must not close a recipe or upgrade the reader
+// just opened. Keep the state per result group and stable item ID.
+window.RFTRefreshSearchNames=()=>{
+  const open=new Set();
+  const pair=node=>{
+    const card=node.closest('.card[data-item-id]');
+    if(!card)return '';
+    const kind=node.hasAttribute('data-amplified-use')?'amplified:'+node.dataset.amplifiedUse:
+      node.hasAttribute('data-item-recipe')?'recipe':'';
+    return kind?JSON.stringify([card.dataset.itemId,Boolean(card.closest('.recycle-source-card')),kind]):'';
+  };
+  out.querySelectorAll('details[open]').forEach(node=>{const id=pair(node);if(id)open.add(id)});
+  drawItems();
+  out.querySelectorAll('details').forEach(node=>{if(open.has(pair(node)))node.open=true});
+};
+
 // Replace the listener captured by app.js instead of rendering every keystroke twice.
 q.removeEventListener('input',legacyDrawItemsListener);
 q.addEventListener('input',drawItems);

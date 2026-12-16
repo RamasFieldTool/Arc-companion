@@ -6,7 +6,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:4173/';
 const upstream='https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json';
 const item=(id,name)=>({id,name,type:'Topside Material',value:123,weightKg:0.25,stackSize:9});
 const live=[
-  item('translation_probe',{en:'Translation Probe'}),
+  {...item('translation_probe',{en:'Translation Probe'}),recipe:{translation_priority:2}},
   item('translation_conflict',{en:'New Item Identity'}),
   item('translation_priority',{en:'Priority Probe',it:'Nome dal catalogo attivo'})
 ];
@@ -46,11 +46,15 @@ try {
     await expect(card.locator('h3')).toHaveText('Translation Probe');
     await expect(card).toContainText('Nome originale · traduzione mancante');
     await expect.poll(()=>requests).toBe(1);
+    await card.locator('[data-item-recipe] summary').click();
+    await expect(card.locator('[data-item-recipe]')).toHaveAttribute('open','');
     const response=page.waitForResponse(upstream);
     release();
     await response;
     if(succeeds){
       await expect(card.locator('h3')).toHaveText('Nome di prova italiano');
+      await expect(card.locator('[data-item-recipe]')).toHaveAttribute('open','');
+      await expect(card.locator('[data-item-recipe] li')).toContainText('2× Nome dal catalogo attivo');
       await query.fill('nome di prova italiano');
       await expect(card).toBeVisible();
       await query.fill('Translation Probe');

@@ -148,7 +148,7 @@ function requestCatalogNameTranslations(){
   catalogNameAttempt=Date.now();
   catalogNameRequest=window.RFTReadSnapshotItemNames().then(index=>{
     catalogNameSnapshot=index;
-    if(q.value.trim())drawItems();
+    if(q.value.trim())window.RFTRefreshSearchNames?.();
   }).catch(()=>{}).finally(()=>{catalogNameRequest=null});
 }
 function itemName(i){

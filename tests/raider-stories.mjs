@@ -82,7 +82,7 @@ const labels={
   es:['Leer historia','← Volver a Raider Stories','← Volver a Fan Creations']
 };
 const storyExpected={
-  de:{title:'Versteckspiel',summary:'Drei gegen einen. Geduldig warten sie im Dunkeln auf ihr Opfer.',first:'Ich warte. Warte bis endlich jemand kommt.',last:'Sie machen es uns so einfach…',credit:'Community Story von Chris Fenzelino'},
+  de:{title:'Versteckspiel',summary:'Drei gegen einen. Geduldig warten sie im Dunkeln auf ihr Opfer.',first:'Ich warte. Warte bis endlich jemand kommt.',last:'Sie machen es uns so einfach…',credit:'Geschichte von Chris Fenzelino'},
   en:{title:'Hide and Seek',summary:'Three against one. They wait patiently in the darkness for their victim.',first:'I wait. I wait for someone to finally come.',last:'They make it so easy for us…',credit:'Community Story by Chris Fenzelino'},
   fr:{title:'Cache-cache',summary:'Trois contre un. Ils attendent patiemment leur victime dans l’obscurité.',first:'J’attends. J’attends que quelqu’un finisse enfin par arriver.',last:'Ils nous rendent les choses tellement faciles…',credit:'Histoire de la communauté par Chris Fenzelino'},
   es:{title:'El escondite',summary:'Tres contra uno. Esperan pacientemente a su víctima en la oscuridad.',first:'Espero. Espero hasta que por fin aparezca alguien.',last:'Nos lo ponen demasiado fácil…',credit:'Historia de la comunidad de Chris Fenzelino'}
@@ -396,6 +396,18 @@ try{
         })).jsonValue();
         assert.equal(detail.title,expected.title);
         assert.equal(detail.prose,expected.content);
+        const originalNotice=page.locator('.fan-story-detail .fan-story-language-note');
+        if(language==='it'&&expectedLanguage!=='it'){
+          await originalNotice.waitFor({state:'visible'});
+          assert.equal(await originalNotice.textContent(),'Versione originale · traduzione italiana non disponibile');
+          assert.equal(await originalNotice.getAttribute('lang'),'it');
+          if(story.id==='spitzhacken-therapie'){
+            assert.equal(await page.locator('.fan-story-editorial-note').textContent(),'Titolo redazionale – titolo originale non indicato');
+          }
+        }else if(expectedLanguage===language){
+          assert.equal(await originalNotice.count(),0,'A translated story must not be marked untranslated');
+        }
+
         if(language==='it'){
           assert.equal(detail.back,'← Torna a Raider Stories');
           assert.equal(detail.credit,`Racconto della community di ${story.author}`);
