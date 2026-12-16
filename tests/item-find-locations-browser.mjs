@@ -72,6 +72,7 @@ try {
     const partial=page.locator('.card[data-item-id="locale_partial_probe"]');
     await expect(partial.locator('.desc')).toContainText(language==='de'?'Nur deutscher Ausgangstext':unavailable);
     if(language!=='de')await expect(partial.locator('.desc')).not.toContainText('Nur deutscher Ausgangstext');
+    await q.fill(query);await expect(card).toBeVisible();
    }
 
   }
