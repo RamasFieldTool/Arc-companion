@@ -68,6 +68,7 @@
     quests.forEach(q=>{if(nextQuests[q.id]==='active')requirements(q.requiredItemIds).forEach(r=>remaining[r.itemId]=(remaining[r.itemId]||0)+r.quantity)});
     Object.entries(nextRaid).forEach(([itemId,e])=>{if(e?.personal!==true&&(!remaining[itemId]||amount(nextOwned[itemId])>=remaining[itemId]))delete nextRaid[itemId]});
     const writes={arcOwned:nextOwned,arcActiveGoals:nextActive,arcQuestStatus:nextQuests,arcNextRaid:nextRaid};
+    try{assertProgressWritable(...Object.keys(writes))}catch{notice.textContent=copy.error;return}
     const before=Object.fromEntries(Object.keys(writes).map(k=>[k,localStorage.getItem(k)]));
     try{Object.entries(writes).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))}catch{
       try{Object.entries(before).forEach(([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v))}catch{}

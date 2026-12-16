@@ -68,6 +68,7 @@
 
   // Stock and reached collection goals must persist together. Completion never consumes stock.
   function commitStock(next){
+    if(typeof assertProgressWritable==='function')assertProgressWritable('arcOwned');
     if(!record(next)||Object.values(next).some(value=>!Number.isSafeInteger(value)||value<0||value>1000000000))throw new Error('Invalid stock');
     const personal=personalGoals(),completed=[];
     for(const goal of Object.values(personal)){

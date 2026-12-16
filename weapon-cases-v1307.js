@@ -58,7 +58,7 @@ function wcCard(point){
   const possible=language==='de'
     ?'Möglicher Spawn · nicht in jedem Raid garantiert.'
     :'Possible spawn · not guaranteed in every raid.';
-  return `<b>${title} // ${point.id}</b><br>${possible}${poi?`<br>📍 ${poi}`:''}${location?`<br>${location}`:''}${access?`<br>🔑 ${language==='de'?'Zugang':'Access'}: ${access}`:''}<br>◈ ${language==='de'?'Status':'Status'}: ${wcConfidence(point.confidence,language)}${note?`<br>⚠️ ${note}`:''}`;
+  return `<b>${title} // ${escapeHtml(point.id)}</b><br>${possible}${poi?`<br>📍 ${escapeHtml(poi)}`:''}${location?`<br>${escapeHtml(location)}`:''}${access?`<br>🔑 ${language==='de'?'Zugang':'Access'}: ${escapeHtml(access)}`:''}<br>◈ ${language==='de'?'Status':'Status'}: ${wcConfidence(point.confidence,language)}${note?`<br>⚠️ ${escapeHtml(note)}`:''}`;
 }
 
 function renderWeaponCaseSources(){
@@ -66,7 +66,7 @@ function renderWeaponCaseSources(){
   if(!row)return;
   row.querySelectorAll('[data-weapon-case-source]').forEach(link=>link.remove());
   (weaponCaseData?.sources||[]).forEach(source=>{
-    if(!source.url)return;
+    try{if(!['https:','http:'].includes(new URL(source.url).protocol))return}catch{return;}
     const link=document.createElement('a');
     link.href=source.url;
     link.target='_blank';
@@ -96,7 +96,7 @@ async function renderWeaponCases(){
   const points=(weaponCaseData.points||[]).filter(point=>Number.isFinite(point.x)&&Number.isFinite(point.y));
   const language=wcLang();
   const markerLabel=language==='de'?'Mögliche Waffenkiste':'Possible Weapon Case';
-  layer.innerHTML=points.map((point,index)=>`<button class="weapon-case-marker" type="button" style="left:${point.x}%;top:${point.y}%" data-wc="${index}" aria-label="${markerLabel} ${point.id}" title="${markerLabel} ${point.id}"><span>◆</span></button>`).join('');
+  layer.innerHTML=points.map((point,index)=>`<button class="weapon-case-marker" type="button" style="left:${point.x}%;top:${point.y}%" data-wc="${index}" aria-label="${markerLabel} ${escapeHtml(point.id)}" title="${markerLabel} ${escapeHtml(point.id)}"><span>◆</span></button>`).join('');
   layer.hidden=false;
   layer.querySelectorAll('.weapon-case-marker').forEach((marker,index)=>marker.addEventListener('click',event=>{
     event.stopPropagation();

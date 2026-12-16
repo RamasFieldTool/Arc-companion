@@ -7,6 +7,9 @@ const catalog=JSON.parse(await readFile(new URL('../items.json',import.meta.url)
 const supplement=JSON.parse(await readFile(new URL('../catalog-data/souls-offering-items-2-3-0.json',import.meta.url),'utf8')).items;
 const baseItems=catalog.filter(item=>!supplement.some(addition=>addition.id===item.id)).slice(0,8);
 const ids=supplement.map(item=>item.id);
+const coverage=JSON.parse(await readFile(new URL('../catalog-data/catalog-coverage-2-9-0.json',import.meta.url),'utf8')).items;
+const coverageIds=coverage.map(item=>item.id);
+assert.equal(new Set(coverageIds).size,11);
 const browser=await chromium.launch({headless:true});
 try{
  const context=await browser.newContext();
@@ -26,6 +29,8 @@ try{
    manualSupplemental:window.__arcCatalogMeta?.manualSupplemental,
    items:ids.map(id=>{const item=window.itemById(id);return {id,name:item.name?.de||item.name?.en,image:window.RFTItemImages?.source(item)||'',recipe:item.recipe,recyclesInto:item.recyclesInto}})
  }),ids);
+ assert.equal(await page.evaluate(ids=>ids.filter(id=>window.itemById(id)).length,coverageIds),11);
+ assert.equal(await page.evaluate(()=>window.__arcCatalogMeta?.coverageSupplemental),11);
  assert.equal(result.source,'mahcks');
  assert.equal(result.manualSupplemental,7);
  assert.deepEqual(result.items.map(item=>item.id),ids);
@@ -49,6 +54,7 @@ try{
  const fallback=await offline.evaluate(ids=>ids.map(id=>({id,source:window.RFTItemImages?.source(window.itemById(id))||''})),ids);
  assert.deepEqual(fallback.map(item=>item.id),ids);
  assert.ok(fallback.every(item=>item.source===''));
+ assert.ok(await offline.evaluate(ids=>ids.every(id=>{const item=window.itemById(id);return item&&item.recipe===undefined&&item.value===undefined&&item.imageFilename===undefined&&item.recyclesInto===undefined}),coverageIds));
  console.log('PASS Souls Offering live merge and offline fallback retain all seven records without unverified images or recipes');
  await offlineContext.close();
 }finally{await browser.close()}

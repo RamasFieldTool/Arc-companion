@@ -53,7 +53,7 @@ console.log('PASS pinned IDs: local→upstream→fallback, upstream→fallback�
 
 const failing={window:{localStorage:{getItem:k=>values.get(k)??null,setItem:()=>{throw new Error('storage unavailable')}}},structuredClone};
 vm.runInNewContext(await readFile(new URL('../frozen-trail-data.js',import.meta.url),'utf8'),failing);
-values.delete('arcFrozenTrailIdentities');assert.throws(()=>failing.window.RFTFrozenTrailData.extend(sourceItems,sourceGoals),/storage unavailable/);
+values.delete('arcFrozenTrailIdentities');assert.ok(failing.window.RFTFrozenTrailData.extend(sourceItems,sourceGoals).items.length>0);
 assert.deepEqual([values.get('arcOwned'),values.get('arcPlanningPersonal')],storedBefore);
 console.log('PASS identity storage failure leaves saved stock/goals untouched');
 

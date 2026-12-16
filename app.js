@@ -16,13 +16,65 @@ const questToggleLabel=document.querySelector('#questToggleLabel');
 let items=[],goals=[],quests=[],usingFallback=false,questLoadError=false;
 let questLoadState='loading',questLoadCounts={loaded:0,total:0},questLoadGeneration=0;
 let questFilter='all';
-let lang=localStorage.getItem('arcLang')||'de';
+let lang='de';
+try{lang=localStorage.getItem('arcLang')==='en'?'en':'de'}catch{}
 
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const owned=JSON.parse(localStorage.getItem('arcOwned')||'{}');
-const active=JSON.parse(localStorage.getItem('arcActiveGoals')||'{}');
-const questStates=JSON.parse(localStorage.getItem('arcQuestStatus')||'{}');
+const damagedProgress=new Set();
+const progressCopy={
+  de:'Ein Teil deines gespeicherten Fortschritts ist nicht lesbar. Betroffene Daten lassen sich nicht überschreiben. Stelle sie unter „Daten & Backup“ aus einer intakten Datei wieder her.',
+  en:'Some saved progress could not be read. Affected data cannot be overwritten. Use Data & Backup to restore it from a valid file.',
+  fr:'Une partie de la progression enregistrée est illisible. Les données concernées sont protégées. Restaurez-les depuis un fichier valide dans Données et sauvegarde.',
+  es:'Parte del progreso guardado no se puede leer. Los datos afectados están protegidos. Restáuralos desde un archivo válido en Datos y copia de seguridad.',
+  it:'Parte dei progressi salvati non è leggibile. I dati interessati sono protetti. Ripristinali da un file valido in Dati e backup.'
+};
+function showProgressWarning(text){
+  let notice=document.getElementById('progressStorageWarning');
+  if(!notice){
+    notice=document.createElement('p');notice.id='progressStorageWarning';
+    notice.setAttribute('role','alert');notice.className='status warn';
+    document.querySelector('main').prepend(notice);
+  }
+  notice.textContent=text;
+}
+function renderProgressWarning(){
+  if(!damagedProgress.size)return;
+  let locale=lang;
+  try{locale=localStorage.getItem('arcUiLanguage')||lang}catch{}
+  showProgressWarning(progressCopy[locale]||progressCopy.en);
+}
+window.addEventListener('arc-language-change',renderProgressWarning);
+function readProgressRecord(key){
+  let raw=null;
+  try{
+    raw=localStorage.getItem(key);
+    if(raw===null)return {};
+    const value=JSON.parse(raw);
+    const valid=(k,v)=>key==='arcOwned'?typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=1000000000:
+      key==='arcQuestStatus'?['open','active','done'].includes(v):
+      key==='arcActiveGoals'?v===true:
+      ['photo','materials','flying','bully'].includes(k)&&typeof v==='boolean';
+    if(value&&typeof value==='object'&&!Array.isArray(value)&&Object.entries(value).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&valid(k,v)))return value;
+    throw new Error('Invalid progress record');
+  }catch(error){
+    damagedProgress.add(key);
+    if(raw!==null)try{
+      const saved=localStorage.getItem(key+'.recovery');
+      if(saved===null)localStorage.setItem(key+'.recovery',raw);
+      else if(saved!==raw&&localStorage.getItem(key+'.recovery.latest')!==raw)localStorage.setItem(key+'.recovery.latest',raw);
+    }catch{}
+    renderProgressWarning();
+    console.warn('Unable to read progress record',key,error);
+    return {};
+  }
+}
+function assertProgressWritable(...keys){
+  if(keys.some(key=>damagedProgress.has(key))){renderProgressWarning();throw new Error('Unreadable progress is protected')}
+}
+const owned=readProgressRecord('arcOwned');
+const active=readProgressRecord('arcActiveGoals');
+const questStates=readProgressRecord('arcQuestStatus');
 
 const T={
   de:{
@@ -84,7 +136,15 @@ function itemName(i){
 function itemDesc(i){return i?.description?text(i.description):(i?.use||'')}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
-function itemById(id){return items.find(x=>x.id===id)}
+let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
+function itemById(id){
+  if(itemIndexSource!==items||itemIndexLength!==items.length){
+    itemIndex=new Map();
+    for(const item of items)if(!itemIndex.has(item.id))itemIndex.set(item.id,item);
+    itemIndexSource=items;itemIndexLength=items.length;
+  }
+  return itemIndex.get(id);
+}
 function key(goalId,level){return `${goalId}:${level}`}
 function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
 function getQuestState(id){return questStates[id]||'open'}
@@ -122,16 +182,22 @@ function requirementMap(){
 function saveOwned(id,val){
   const amount=Number(val);if(!Number.isSafeInteger(amount)||amount<0)throw new Error('Invalid stock quantity');
   const next={...owned,[id]:amount};
-  const completed=window.RFTPlanning?window.RFTPlanning.commitStock(next):[];
-  if(!window.RFTPlanning)
-  {localStorage.setItem('arcOwned',JSON.stringify(next));Object.assign(owned,next)}
+  let completed;
+  try{
+    assertProgressWritable('arcOwned');
+    completed=window.RFTPlanning?window.RFTPlanning.commitStock(next):[];
+    if(!window.RFTPlanning){localStorage.setItem('arcOwned',JSON.stringify(next));Object.assign(owned,next)}
+  }catch{drawSummary();drawItems();return []}
   window.dispatchEvent(new Event('planning-changed'));
   drawSummary(); drawItems();return completed;
 }
 
 function toggleGoal(k,checked){
-  if(checked) active[k]=true; else delete active[k];
-  localStorage.setItem('arcActiveGoals',JSON.stringify(active));
+  const next={...active};
+  if(checked) next[k]=true; else delete next[k];
+  try{assertProgressWritable('arcActiveGoals');localStorage.setItem('arcActiveGoals',JSON.stringify(next))}
+  catch{drawGoals();return}
+  if(checked) active[k]=true;else delete active[k];
   drawSummary(); drawItems();
 }
 
@@ -143,7 +209,7 @@ const OUTPOST_TASKS=[
   ['flying','800 Schaden an fliegenden ARC verursacht','Dealt 800 damage to flying ARC'],
   ['bully','300 Schaden an einem Bully verursacht','Dealt 300 damage to a Bully']
 ];
-function outpostTasks(){try{const x=JSON.parse(localStorage.getItem(OUTPOST_TASK_KEY)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
+function outpostTasks(){return readProgressRecord(OUTPOST_TASK_KEY)}
 function outpostChecklist(){
  const state=outpostTasks(),done=OUTPOST_TASKS.filter(([id])=>state[id]).length;
  return `<fieldset class="outpost-checklist" style="margin-top:12px;border:1px solid var(--ui-line,#666);border-radius:10px;padding:12px"><legend>${lang==='de'?'Baufortschritt':'Construction progress'} · ${done}/4</legend>
@@ -165,7 +231,7 @@ function drawGoals(){
     </div>`).join('');
   goalsEl.querySelectorAll('[data-outpost-task]').forEach(el=>el.addEventListener('change',()=>{
     const next={...outpostTasks(),[el.dataset.outpostTask]:el.checked};
-    try{localStorage.setItem(OUTPOST_TASK_KEY,JSON.stringify(next));drawGoals()}catch{el.checked=!el.checked}
+    try{assertProgressWritable(OUTPOST_TASK_KEY);localStorage.setItem(OUTPOST_TASK_KEY,JSON.stringify(next));drawGoals()}catch{el.checked=!el.checked}
   }));
   goalsEl.querySelectorAll('input[data-key][type=checkbox]').forEach(el=>{
     el.addEventListener('change',e=>toggleGoal(e.target.dataset.key,e.target.checked));
@@ -210,6 +276,7 @@ function goalDecision(i){
 function recyclingText(i){
   if(i.recyclingPending)return text(i.description);
   const rec=i.recyclesInto;
+  if(i.recyclable===false)return ({de:'Nicht recycelbar',en:'Not recyclable',fr:'Non recyclable',es:'No reciclable',it:'Non riciclabile'})[window.RFTDataLabels?.language()||lang]||'Not recyclable';
   if(rec && typeof rec==='object' && Object.keys(rec).length){
     return Object.entries(rec).map(([id,n])=>{
       const target=itemById(id);
@@ -310,7 +377,7 @@ function questItemsHtml(arr){
   }).join(' · ');
 }
 function recyclingHtml(item){
-  if(item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
+  if(!item.recyclingPending&&item.recyclable!==false&&item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
     return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${itemById(id)?itemName(itemById(id)):id.replaceAll('_',' ')}`)).join(' · ');
   }
   return escapeHtml(recyclingText(item));
@@ -318,7 +385,9 @@ function recyclingHtml(item){
 
 function setQuestState(id,state){
   if(state==='done'&&window.RFTCompletion){window.RFTCompletion.finish('quest',id,{allowIncomplete:true});return}
-  const next={...questStates,[id]:state};localStorage.setItem('arcQuestStatus',JSON.stringify(next));Object.assign(questStates,next);
+  const next={...questStates,[id]:state};
+  try{assertProgressWritable('arcQuestStatus');localStorage.setItem('arcQuestStatus',JSON.stringify(next))}catch{return}
+  Object.assign(questStates,next);
   window.dispatchEvent(new Event('planning-changed'));
   drawQuestHeader();
   drawQuests();
@@ -567,7 +636,7 @@ async function loadFullCatalog(){
     try{
       while(true){
         const url=`https://arcdata.mahcks.com/v1/items?full=true&offset=${offset}&limit=${limit}`;
-        const r=await fetch(url,{cache:'no-store'});
+        const r=await (globalThis.window?.RFTCatalogFetch||fetch)(url,{cache:'no-store'});
         if(!r.ok) throw new Error(`API ${r.status}`);
         // The resilience layer marks its synthetic backup responses. If a backup is
         // selected mid-pagination, discard the mixed pages and restart at offset 0.
@@ -634,25 +703,60 @@ async function loadManualCatalogSupplement(){
   }
   return manualCatalogSupplementPromise;
 }
+const COVERAGE_CATALOG_SUPPLEMENT_URL='catalog-data/catalog-coverage-2-9-0.json?v=1';
+let coverageCatalogSupplementPromise=null;
+function loadCoverageCatalogSupplement(){
+  if(!coverageCatalogSupplementPromise){
+    coverageCatalogSupplementPromise=(async()=>{
+      const response=await fetch(COVERAGE_CATALOG_SUPPLEMENT_URL,{cache:'no-store'});
+      if(!response.ok)throw new Error(`Catalog coverage supplement ${response.status}`);
+      const data=await response.json();
+      if(data?.schema!=='rft-manual-item-supplement'||data.formatVersion!==1||!Array.isArray(data.items))throw new Error('Invalid coverage supplement');
+      const ids=new Set();
+      for(const item of data.items){
+        if(!/^[a-z0-9_]+$/.test(item?.id||'')||ids.has(item.id)||!item.name?.en||!['Key','Trinket'].includes(item.type))throw new Error('Invalid coverage item');
+        ids.add(item.id);
+      }
+      return data.items;
+    })().catch(error=>{
+      coverageCatalogSupplementPromise=null;
+      console.warn('Catalog coverage supplement unavailable; continuing with selected catalog.',error);
+      return [];
+    });
+  }
+  return coverageCatalogSupplementPromise;
+}
 async function mergeManualCatalogItems(catalog){
-  const additions=await loadManualCatalogSupplement();
-  if(!additions.length)return catalog;
+  const [additions,coverage]=await Promise.all([loadManualCatalogSupplement(),loadCoverageCatalogSupplement()]);
+  if(!additions.length&&!coverage.length)return catalog;
   const merged=new Map(catalog.map(item=>[item.id,item]));
   let changed=0;
   for(const addition of additions){
     const current=merged.get(addition.id);
     if(!current){merged.set(addition.id,structuredClone(addition));changed++;continue}
     const item={...addition,...current};
-    if(addition.name&&current.name)item.name={...addition.name,...current.name};
-    if(!current.imageFilename&&addition.imageFilename)item.imageFilename=addition.imageFilename;
-    if(!current.description&&addition.description)item.description=addition.description;
-    if(!current.rftEvidence&&addition.rftEvidence)item.rftEvidence=addition.rftEvidence;
-    if(!current.rftImageEvidence&&addition.rftImageEvidence)item.rftImageEvidence=addition.rftImageEvidence;
+    for(const key of ['name','description']){
+      if(addition[key]&&typeof addition[key]==='object'&&current[key]&&typeof current[key]==='object'&&!Array.isArray(current[key])){
+        item[key]={...addition[key],...current[key]};
+      }
+    }
+    // Explicit empty/null fields belong to the selected source. Do not revive stale media or claim verified current values.
+    if(Object.hasOwn(current,'imageFilename')&&!Object.hasOwn(current,'rftImageEvidence'))delete item.rftImageEvidence;
     merged.set(addition.id,item);
+  }
+  // Coverage records are only fallbacks. Never replace a provider item or change a saved ID.
+  const nameKey=item=>`${item.type||''}:${String(item.name?.en||item.en||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}`;
+  const names=new Set([...merged.values()].map(nameKey));
+  let coverageAdded=0;
+  for(const item of coverage){
+    const key=nameKey(item);
+    if(merged.has(item.id)||names.has(key))continue;
+    merged.set(item.id,structuredClone(item));names.add(key);coverageAdded++;
   }
   if(window.__arcCatalogMeta){
     window.__arcCatalogMeta.total=merged.size;
     window.__arcCatalogMeta.manualSupplemental=changed;
+    window.__arcCatalogMeta.coverageSupplemental=coverageAdded;
   }
   if(changed)console.info(`Added ${changed} pinned manual item records to the selected catalog.`);
   return [...merged.values()];
@@ -660,7 +764,7 @@ async function mergeManualCatalogItems(catalog){
 
 const CATALOG_CACHE_KEY='rftItemCatalogCacheV1';
 const CATALOG_CHECK_KEY='rftItemCatalogLastCheckV1';
-const CATALOG_REFRESH_INTERVAL=30*24*60*60*1000;
+const CATALOG_REFRESH_INTERVAL=6*60*60*1000;
 const CATALOG_RECOVERY_CHECK_KEY='rftItemCatalogRecoveryCheckV1';
 const CATALOG_RECOVERY_INTERVAL=15*60*1000;
 const CATALOG_BACKUP_INTERVAL=6*60*60*1000;
@@ -669,8 +773,8 @@ function catalogIsDegraded(source){return source==='local-fallback'||source==='g
 function readCatalogCache(){
   try{
     const saved=JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY)||'null');
-    const minimumCount=saved?.source==='local-fallback'?1:100;
-    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','github-partial','local-fallback'].includes(saved.source)||!Number.isFinite(Date.parse(saved.checkedAt)))return null;
+    const minimumCount=['local-fallback','github-partial'].includes(saved?.source)?1:500;
+    if(saved?.version!==1||!Array.isArray(saved.items)||saved.items.length<minimumCount||!['mahcks','snapshot','github','github-partial','local-fallback'].includes(saved.source)||(!Number.isFinite(Date.parse(saved.checkedAt))||Date.parse(saved.checkedAt)>Date.now()+5*60*1000))return null;
     const ids=new Set();
     for(const item of saved.items){if(!item?.id||typeof item.id!=='string'||ids.has(item.id))return null;ids.add(item.id)}
     return saved;
@@ -725,7 +829,7 @@ async function boot(){
     restoreCatalogMetadata(cached);
   }
   try{
-    goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
+    goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
     if(cached){
       items=items.map(window.RFTCatalogUpdate.correct);
       items=await mergeManualCatalogItems(items);
@@ -763,7 +867,7 @@ async function boot(){
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       items=await fetch('items.json?v=294',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
-      if(!goals.length)goals=await fetch('goals.json?v=293',{cache:'no-store'}).then(r=>r.json());
+      if(!goals.length)goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
       usingFallback=true;
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       saveCatalogCache(items,'local-fallback',checkedAt);

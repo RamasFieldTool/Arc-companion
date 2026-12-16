@@ -263,7 +263,11 @@
       const payload=await fetchPayload();
       state.events=normalizePayload(payload);
       const latestEnd=Math.max(...state.events.map(event=>event.end.getTime()));
-      if(latestEnd<trustedNow()+3600000)setNotice(['stale'],'error');
+      const now=trustedNow(),syncTime=state.syncedAt?.getTime();
+      const staleSync=syncTime!==undefined&&(!Number.isFinite(syncTime)||now-syncTime>24*3600000);
+      // Do not show or offer reminders for records from an expired/stale timing feed.
+      if(staleSync||latestEnd<=now)state.events=[];
+      if(!state.events.length||latestEnd<now+3600000)setNotice(['stale'],'error');
       render();
     }catch(error){
       console.error('Live event feed unavailable',error);

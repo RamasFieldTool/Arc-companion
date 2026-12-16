@@ -1,25 +1,41 @@
 // V13.0.8 – map presentation and full-screen map mode.
 (()=>{
   const copy={
-    de:{details:'DATEN & QUELLEN',gestureTitle:'KARTE BEDIENEN',hint:'In der Großansicht bis zu 3× zoomen und die Karte verschieben',expand:'KARTE GROSS ÖFFNEN',expandedTitle:'KARTE // GROSSANSICHT',close:'SCHLIESSEN ×'},
-    en:{details:'DATA & SOURCES',gestureTitle:'MAP CONTROLS',hint:'Open the large view to zoom up to 3× and move around the map',expand:'OPEN LARGE MAP',expandedTitle:'MAP // LARGE VIEW',close:'CLOSE ×'}
+    de:{details:'DATEN & QUELLEN',gestureTitle:'KARTE BEDIENEN',hint:'In der Großansicht bis zu 3× zoomen. Die vergrößerte Karte ziehen oder mit den Pfeiltasten verschieben.',expand:'KARTE GROSS ÖFFNEN',expandedTitle:'KARTE // GROSSANSICHT',close:'SCHLIESSEN ×',map:'Taktische Karte',zoomIn:'Karte vergrößern',zoomOut:'Karte verkleinern',zoom:'Karten-Zoom',reset:'Ansicht zurücksetzen',resetShort:'Zurücksetzen'},
+    en:{details:'DATA & SOURCES',gestureTitle:'MAP CONTROLS',hint:'Zoom up to 3× in the large view. Drag the zoomed map or move it with the arrow keys.',expand:'OPEN LARGE MAP',expandedTitle:'MAP // LARGE VIEW',close:'CLOSE ×',map:'Tactical map',zoomIn:'Zoom in',zoomOut:'Zoom out',zoom:'Map zoom',reset:'Reset view',resetShort:'Reset'},
+    fr:{details:'DONNÉES & SOURCES',gestureTitle:'UTILISER LA CARTE',hint:'Zoomez jusqu’à 3× dans la vue agrandie. Faites glisser la carte ou utilisez les touches fléchées.',expand:'OUVRIR LA GRANDE CARTE',expandedTitle:'CARTE // GRANDE VUE',close:'FERMER ×',map:'Carte tactique',zoomIn:'Zoom avant',zoomOut:'Zoom arrière',zoom:'Zoom de la carte',reset:'Réinitialiser la vue',resetShort:'Réinitialiser'},
+    es:{details:'DATOS Y FUENTES',gestureTitle:'USAR MAPA',hint:'Amplía hasta 3× en la vista grande. Arrastra el mapa ampliado o muévelo con las teclas de flecha.',expand:'ABRIR MAPA GRANDE',expandedTitle:'MAPA // VISTA GRANDE',close:'CERRAR ×',map:'Mapa táctico',zoomIn:'Acercar',zoomOut:'Alejar',zoom:'Zoom del mapa',reset:'Restablecer la vista',resetShort:'Restablecer'},
+    it:{details:'DATI E FONTI',gestureTitle:'USA MAPPA',hint:'Ingrandisci fino a 3× nella vista grande. Trascina la mappa ingrandita o spostala con i tasti freccia.',expand:'APRI MAPPA GRANDE',expandedTitle:'MAPPA // VISTA GRANDE',close:'CHIUDI ×',map:'Mappa tattica',zoomIn:'Ingrandisci',zoomOut:'Riduci',zoom:'Zoom della mappa',reset:'Ripristina la vista',resetShort:'Ripristina'}
   };
   const stage=document.getElementById('spawnMapStage');
   const expand=document.getElementById('spawnExpand');
   const close=document.getElementById('spawnCloseExpanded');
+  const viewport=document.getElementById('spawnViewport');
+  const mapTitle=document.getElementById('spawnMapTitle');
   const layerControls=document.querySelector('.map-layer-controls');
   const layerHome=layerControls?.parentNode;
   const layerNext=layerControls?.nextSibling;
   let returnFocus=null;
-  function language(){return(typeof lang!=='undefined'&&lang==='en')?'en':'de'}
+  function language(){return window.RFTDataLabels?.language()||document.documentElement.lang||'en'}
+  const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value};
+  const setAttr=(node,name,value)=>{if(node&&node.getAttribute(name)!==value)node.setAttribute(name,value)};
   function applyMapUxCopy(){
-    const c=copy[language()];
-    const details=document.getElementById('spawnDataDetailsLabel');if(details)details.textContent=c.details;
-    const title=document.getElementById('spawnGestureTitle');if(title)title.textContent=c.gestureTitle;
-    const hint=document.getElementById('spawnGestureHint');if(hint)hint.textContent=c.hint;
-    const expandLabel=expand?.querySelector('span');if(expandLabel)expandLabel.textContent=c.expand;
-    const expandedTitle=document.getElementById('spawnExpandedTitle');if(expandedTitle)expandedTitle.textContent=c.expandedTitle;
-    if(close)close.textContent=c.close;
+    const c=copy[language()]||copy.en;
+    setText(document.getElementById('spawnDataDetailsLabel'),c.details);
+    setText(document.getElementById('spawnGestureTitle'),c.gestureTitle);
+    setText(document.getElementById('spawnGestureHint'),c.hint);
+    setText(expand?.querySelector('span'),c.expand);
+    setText(document.getElementById('spawnExpandedTitle'),c.expandedTitle);
+    setText(close,c.close);
+    setAttr(viewport,'aria-label',mapTitle?.textContent?`${c.map}: ${mapTitle.textContent}`:c.map);
+    setAttr(document.getElementById('spawnZoomIn'),'aria-label',c.zoomIn);
+    setAttr(document.getElementById('spawnZoomOut'),'aria-label',c.zoomOut);
+    setAttr(document.getElementById('spawnReset'),'aria-label',c.reset);
+    const reset=document.getElementById('spawnReset');
+    setText(reset,c.resetShort);
+    setAttr(reset,'title',c.reset);
+    setAttr(reset?.parentElement,'role','group');
+    setAttr(reset?.parentElement,'aria-label',c.zoom);
   }
   function openLargeMap(){
     if(!stage)return;
@@ -29,6 +45,18 @@
     if(layerControls&&stageHead)stageHead.after(layerControls);
     stage.setAttribute('role','dialog');
     stage.setAttribute('aria-modal','true');
+    viewport?.setAttribute('tabindex','0');
+    viewport?.setAttribute('role','region');
+    const c=copy[language()]||copy.en;
+    let instructions=document.getElementById('spawnDialogInstructions');
+    if(!instructions){
+      instructions=document.createElement('span');
+      instructions.id='spawnDialogInstructions';
+      instructions.hidden=true;
+      stage.append(instructions);
+    }
+    instructions.textContent=c.hint;
+    viewport?.setAttribute('aria-describedby',instructions.id);
     document.body.classList.add('map-expanded');
     close?.focus();
   }
@@ -37,13 +65,44 @@
     stage.classList.remove('is-expanded');
     stage.setAttribute('role','region');
     stage.removeAttribute('aria-modal');
+    viewport?.removeAttribute('tabindex');
+    viewport?.removeAttribute('role');
+    viewport?.removeAttribute('aria-describedby');
     document.body.classList.remove('map-expanded');
     if(layerControls&&layerHome){if(layerNext&&layerNext.parentNode===layerHome)layerHome.insertBefore(layerControls,layerNext);else layerHome.appendChild(layerControls)}
     if(returnFocus&&typeof returnFocus.focus==='function')returnFocus.focus();
   }
   expand?.addEventListener('click',openLargeMap);
   close?.addEventListener('click',closeLargeMap);
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&stage?.classList.contains('is-expanded'))closeLargeMap()});
+  const expanded=()=>stage?.classList.contains('is-expanded');
+  const focusable=()=>[...stage.querySelectorAll('button:not([disabled]), summary, a[href], [tabindex="0"]')]
+    .filter(node=>node.tabIndex>=0&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden');
+  document.addEventListener('keydown',event=>{
+    if(!expanded())return;
+    if(event.key==='Escape'){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeLargeMap();
+    }else if(event.key==='Tab'){
+      const nodes=focusable(), first=nodes[0], last=nodes.at(-1), current=document.activeElement;
+      const outside=!stage.contains(current);
+      if((event.shiftKey&&(outside||current===first))||(!event.shiftKey&&(outside||current===last))){
+        event.preventDefault();
+        (event.shiftKey?last:first)?.focus();
+      }
+    }
+  },true);
+  viewport?.addEventListener('keydown',event=>{
+    if(!expanded()||event.target!==viewport||typeof spawnScale==='undefined'||spawnScale<=1.001)return;
+    const movement={ArrowLeft:[48,0],ArrowRight:[-48,0],ArrowUp:[0,48],ArrowDown:[0,-48]}[event.key];
+    if(!movement)return;
+    event.preventDefault();
+    spawnX+=movement[0];
+    spawnY+=movement[1];
+    clampSpawnPan();
+    applySpawnTransform();
+  });
+  window.addEventListener('arc-language-change',applyMapUxCopy);
   document.getElementById('deBtn')?.addEventListener('click',()=>setTimeout(applyMapUxCopy,0));
   document.getElementById('enBtn')?.addEventListener('click',()=>setTimeout(applyMapUxCopy,0));
   document.getElementById('spawnMapSelect')?.addEventListener('change',()=>setTimeout(applyMapUxCopy,0));
@@ -63,7 +122,7 @@
     document.head.appendChild(style);
   }
   const script=document.createElement('script');
-  script.src='spaceport-v2.js?v=source-audit-1';
+  script.src='spaceport-v2.js?v=v16-map-layer-help-1';
   script.defer=true;
   script.dataset.spaceportV2Loader='true';
   script.addEventListener('load',()=>{

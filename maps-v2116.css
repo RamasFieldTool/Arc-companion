@@ -65,3 +65,11 @@ body.map-expanded{overflow:hidden}
   .spawn-map-stage.is-expanded{gap:6px;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
   .spawn-map-stage.is-expanded .spawn-zoom-controls-expanded button{height:48px;min-width:64px}
 }
+
+/* Keep the map's primary controls usable by touch and visible from the keyboard. */
+#spawnPanel :is(#spawnExpand,#spawnCloseExpanded,.map-layer-toggle,.spawn-zoom-controls button){min-height:44px;min-width:44px}
+#spawnPanel :is(button,summary,select,a,[tabindex]):focus-visible{
+  outline:2px solid #fff!important;
+  outline-offset:2px;
+  box-shadow:0 0 0 6px #111!important;
+}

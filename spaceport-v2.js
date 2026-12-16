@@ -144,12 +144,19 @@
     });
   }
 
+  const layerHint={
+    de:'Wähle oben „Raider-Spawns“ oder „Waffenkisten“, um Kartenebenen einzublenden.',
+    en:'Choose Raider Spawns or Weapon Cases above to show map layers.',
+    fr:'Choisissez les apparitions Raider ou les caisses d’armes pour afficher des couches.',
+    es:'Elige las apariciones de raiders o las cajas de armas para mostrar capas.',
+    it:'Scegli gli spawn Raider o le casse di armi per mostrare i livelli.'
+  };
   function setInfo(){
     const title=document.getElementById('spawnPendingTitle');if(title)title.textContent=t().ready;
     const image=document.getElementById('spawnMapImage');
     const loaded=image?.complete&&image.naturalWidth>0;
     const body=document.getElementById('spawnPendingBody');
-    if(body)body.textContent=loaded?`${t().body} ${t().spawnBody} ${t().caseBody}`:(image?.complete?t().mapError:t().loading);
+    if(body)body.textContent=loaded?`${layerHint[language()]||layerHint.en} ${t().body} ${t().spawnBody} ${t().caseBody}`:(image?.complete?t().mapError:t().loading);
     const credit=document.getElementById('spawnImageCredit');if(credit)credit.textContent=t().source;
     document.querySelector('.spawn-legend')?.classList.remove('layer-raiders','layer-cases','layer-extractions');
     const legendText=document.getElementById('spawnLegendText');

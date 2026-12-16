@@ -1,7 +1,16 @@
 (()=>{
   const KEY='arc_blueprints_learned_v1';
   let data=[],filter='all';
-  const learned=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+  const learned=new Set();
+  try{
+    const raw=localStorage.getItem(KEY);
+    const saved=JSON.parse(raw||'[]');
+    if(!Array.isArray(saved)||saved.some(id=>typeof id!=='string'))throw new Error('Invalid blueprint progress');
+    saved.forEach(id=>learned.add(id));
+  }catch(error){
+    try{const raw=localStorage.getItem(KEY);if(raw!==null&&localStorage.getItem(KEY+'.recovery')===null)localStorage.setItem(KEY+'.recovery',raw)}catch{}
+    console.warn('Unable to read blueprint progress',error);
+  }
   const $=id=>document.getElementById(id);
   const lang=()=>localStorage.getItem('arcUiLanguage')||localStorage.getItem('arcLang')||'en';
 
@@ -81,7 +90,7 @@
 
   function info(x){
     const a=x.acquisition||{};
-    return `<details class="blueprint-info" data-id="${x.id}"><summary>${tr('info')}</summary><div class="blueprint-info-grid">${field(x,'map')}${field(x,'condition')}${field(x,'container')}${field(x,'scavengable')}${field(x,'quest')}${field(x,'trials')}${a.source?field(x,'source'):''}</div>${a.trials===true||typeof a.trials==='string'?`<p class="blueprint-caution">${tr('trialRandom')}</p>`:''}<p class="blueprint-caution">${tr('lootWarning')} ${tr('sourceNote')}</p></details>`;
+    return `<details class="blueprint-info" data-id="${esc(x.id)}"><summary>${tr('info')}</summary><div class="blueprint-info-grid">${field(x,'map')}${field(x,'condition')}${field(x,'container')}${field(x,'scavengable')}${field(x,'quest')}${field(x,'trials')}${a.source?field(x,'source'):''}</div>${a.trials===true||typeof a.trials==='string'?`<p class="blueprint-caution">${tr('trialRandom')}</p>`:''}<p class="blueprint-caution">${tr('lootWarning')} ${tr('sourceNote')}</p></details>`;
   }
 
   function render(){
@@ -93,7 +102,7 @@
       return(!q||hay.includes(q))&&(filter==='all'||(filter==='learned')===learned.has(x.id));
     });
 
-    $('blueprintList').innerHTML=rows.map(x=>`<div class="blueprint-entry ${learned.has(x.id)?'is-learned':''}"><button class="blueprint-row ${learned.has(x.id)?'is-learned':''}" data-id="${x.id}" type="button"><span class="blueprint-check">${learned.has(x.id)?'✓':'○'}</span><span><b>${window.RFTItemImages.label(x.id.replaceAll('-','_')+'_blueprint',primary(x))}</b><small>${esc(secondary(x))}</small></span></button>${info(x)}</div>`).join('')||`<p class="muted">${tr('none')}</p>`;
+    $('blueprintList').innerHTML=rows.map(x=>`<div class="blueprint-entry ${learned.has(x.id)?'is-learned':''}"><button class="blueprint-row ${learned.has(x.id)?'is-learned':''}" data-id="${esc(x.id)}" type="button"><span class="blueprint-check">${learned.has(x.id)?'✓':'○'}</span><span><b>${window.RFTItemImages.label(x.id.replaceAll('-','_')+'_blueprint',primary(x))}</b><small>${esc(secondary(x))}</small></span></button>${info(x)}</div>`).join('')||`<p class="muted">${tr('none')}</p>`;
 
     const validIds=new Set(data.map(x=>x.id));
     const n=[...learned].filter(id=>validIds.has(id)).length;

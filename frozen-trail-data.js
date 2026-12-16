@@ -2,6 +2,7 @@
 // Pin identities across upstream/fallback changes; never rewrite saved stock or goals.
 (()=>{
   const languages=['de','en','fr','es','it'];
+  // English names are fallbacks, not verified translations.
   const names=en=>Object.fromEntries(languages.map(lang=>[lang,en]));
   const source='https://beebom.com/arc-raiders-outpost-guide/';
   const provenance={checkedAt:'2026-10-09',status:'published-game-screenshot',source};
@@ -118,14 +119,14 @@
     for(const addition of additions){
       const matches=catalog.filter(item=>item.id===addition.id||String(item.name?.en||item.en||item.name||'').toLowerCase()===addition.name.en.toLowerCase());
       const existing=matches.find(item=>item.id!==addition.id)||matches[0];
-      const pinned=safeId(saved?.[addition.id])?saved[addition.id]:referenced(addition.id)?addition.id:existing?.id||addition.id;
-      if(!safeId(pinned)||Object.values(pins).includes(pinned))throw new Error('Invalid item identity');
-      if(catalog.some(item=>item.id===pinned&&!matches.includes(item)))throw new Error('Conflicting item identity');
+      const available=id=>safeId(id)&&!Object.values(pins).includes(id)&&!catalog.some(item=>item.id===id&&!matches.includes(item));
+      const pinned=[saved?.[addition.id],referenced(addition.id)?addition.id:null,existing?.id,addition.id].find(available);
+      if(!pinned)continue; // Never displace a different item or its existing saved identity.
       pins[addition.id]=pinned;newAliases.set(addition.id,pinned);
       for(const match of matches){newAliases.set(match.id,pinned);remaining.delete(match);}
       const item=structuredClone(existing||addition);
       // Fill missing camera recipes only; never replace a recipe from upstream.
-      if(existing&&['basic_camera','advanced_camera'].includes(addition.id)&&!item.recipe){item.recipe=structuredClone(addition.recipe);item.rftEvidence=addition.rftEvidence;}
+      if(existing&&['basic_camera','advanced_camera'].includes(addition.id)&&item.recipe===undefined){item.recipe=structuredClone(addition.recipe);item.rftEvidence=addition.rftEvidence;}
       next.push({...item,id:pinned});
     }
     // Regular item recipes: fill missing data without replacing upstream records or IDs.
@@ -133,13 +134,17 @@
     for(const item of next.concat(regularItems)){
       const ref=weaponRecipeReferences[item.id]||Object.values(weaponRecipeReferences).find(r=>r.name===String(item.name?.en||item.en||''));
       if(!ref)continue;
-      if(!item.recipe){item.recipe=structuredClone(ref.recipe);item.rftRecipeEvidence=ref.evidence;}
+      if(item.recipe===undefined){item.recipe=structuredClone(ref.recipe);item.rftRecipeEvidence=ref.evidence;}
+      else if(item.recipe&&typeof item.recipe==='object'&&!Array.isArray(item.recipe)&&JSON.stringify(Object.entries(item.recipe).sort())!==JSON.stringify(Object.entries(ref.recipe).sort())){
+        // Preserve upstream values until the conflicting reference is verified.
+        item.rftRecipeConflict={reference:structuredClone(ref.recipe),evidence:structuredClone(ref.evidence)};
+      }
       item.rftRecipeMaterialNames=ref.materialNames;
       if(item.craftBench===undefined)item.craftBench=ref.craftBench;
       if(item.blueprintLocked===undefined)item.blueprintLocked=ref.blueprintLocked;
     }
     next.unshift(...regularItems);
-    if(window.localStorage&&JSON.stringify(saved)!==JSON.stringify(pins))window.localStorage.setItem(IDENTITY_KEY,JSON.stringify(pins));
+    try{if(JSON.stringify(saved)!==JSON.stringify(pins))window.localStorage?.setItem(IDENTITY_KEY,JSON.stringify(pins))}catch{/* Keep catalog usable without storage. */}
     aliases=newAliases;
     const nextGoals=structuredClone(goals);
     const gunsmith=nextGoals.find(goal=>goal.id==='weapon_bench');

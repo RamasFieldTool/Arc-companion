@@ -1,6 +1,8 @@
 name: ARC Companion Quality Gate
 
 on:
+  push:
+    branches: [v16-quality]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -41,6 +43,11 @@ jobs:
           node tests/outpost-full-audit.mjs
           node tests/weapon-planner.mjs
           node tests/planning-core.mjs
+          node tests/stash-goals.mjs
+          node tests/event-freshness.mjs
+          node tests/v16-data-semantics.mjs
+          node tests/pages-artifact.mjs
+          node tests/catalog-pagination-source.mjs
           node tests/item-find-locations.mjs
           node tests/contest-archive.mjs
 

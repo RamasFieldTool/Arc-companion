@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: catalog-snapshot-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -40,6 +40,8 @@ jobs:
           node-version: '20'
 
       - name: Build and validate complete snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node app/scripts/build-catalog-snapshot.mjs data/items-full-snapshot.json
 
       - name: Publish only when catalog changed

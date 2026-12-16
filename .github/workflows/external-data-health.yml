@@ -21,4 +21,6 @@ jobs:
         with:
           node-version: '20'
       - name: Check Mahcks, RaidTheory and official live-event feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-external-data.mjs

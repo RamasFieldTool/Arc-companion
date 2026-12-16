@@ -1,4 +1,4 @@
-# ARC Companion V15.00.00
+# ARC Companion V16.00.00 (development)
 
 Inoffizielles Community-Tool für ARC Raiders. ARC Companion bündelt Ausbauziele, persönliche Planung, Gesamtbedarf, lokalen Bestand, Item-Suche, Quest-Tracking und Community-basierte Raider-Karten in einer mobilen Oberfläche. Übersetzungen und Sprachumschaltung sind – je nach Bereich und Datenlage – für Deutsch, Englisch, Französisch, Spanisch und Italienisch vorhanden. Verfügbar sind DARK-, LIGHT- und BLACK-Darstellung.
 
@@ -89,3 +89,7 @@ Neue oder wesentlich geänderte Funktionen sollen künftig nicht nur technisch e
 Projekt-Repository: `RamasFieldTool/Arc-companion`
 
 ARC Raiders © Embark Studios. Unofficial community project.
+
+### V16-Backups und Rückkehr zu V15
+
+Vor dem Wechsel zu V16 ein Backup mit der bisherigen Version erstellen und behalten. V16 liest vorhandene Backups im Format 1 und exportiert Format 2 mit Outpost-Fortschritt. Fehlt das Outpost-Feld in einem alten Backup, bleibt der lokale Outpost-Stand erhalten. V15 kann Format 2 nicht importieren. Ein Rückwechsel der Anwendung allein löscht den lokalen Stand nicht; für eine Wiederherstellung in V15 muss aber ein vor dem Upgrade erstelltes Format-1-Backup verwendet werden.
