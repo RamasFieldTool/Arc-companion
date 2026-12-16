@@ -134,7 +134,7 @@ function itemName(i){
   if(lang==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
 }
-function itemDesc(i){return i?.description?text(i.description):(i?.use||'')}
+function itemDesc(i){return i?.description?text(i.description):(i?.rftUse?text(i.rftUse):i?.use||'')}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
 let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
@@ -681,7 +681,7 @@ async function loadFullCatalog(){
   throw new Error('Catalog source changed repeatedly during pagination');
 }
 
-const MANUAL_CATALOG_SUPPLEMENT_URL='catalog-data/souls-offering-items-2-3-0.json?v=1';
+const MANUAL_CATALOG_SUPPLEMENT_URL='catalog-data/souls-offering-items-2-3-0.json?v=locales-2';
 let manualCatalogSupplementPromise=null;
 async function loadManualCatalogSupplement(){
   if(!manualCatalogSupplementPromise){
@@ -866,7 +866,7 @@ async function boot(){
     console.error(err);
     try{
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
-      items=await fetch('items.json?v=offline-item-locales-1',{cache:'no-store'}).then(r=>r.json());
+      items=await fetch('items.json?v=offline-item-locales-2',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
       if(!goals.length)goals=await fetch('goals.json?v=weapon-locales-1',{cache:'no-store'}).then(r=>r.json());
       usingFallback=true;

@@ -8,7 +8,9 @@ This changes display text only. It does not change game mechanics, sources, stab
 
 - All 91 blueprint names have bundled DE/EN/FR/ES/IT labels, independent of catalog availability. References use the repository's 588-record item snapshot for 82 matches and descriptive labels for the other nine; only the Aphelion lookup alias is changed, not its learned-state ID. The compound condition helper now translates Locked Gate without changing stable event fields.
 
-- All 58 names in the bundled emergency item list now have all five locales. The existing in-project item snapshot covers 51 of these FR/ES/IT names; seven use descriptive tool translations. Numeric item data and usage descriptions are unchanged.
+- All 58 names in the bundled emergency item list now have all five locales. The existing in-project item snapshot covers 51 of these FR/ES/IT names; seven use descriptive tool translations. Numeric item data are unchanged. The 26 distinct legacy usage notes now have presentation translations; raw source text is retained.
+
+- The ten distinct bundled blueprint acquisition notes and eleven existing supplemental quest objectives now display in all five languages. Objective IDs still hash the original unmodified data. No objectives were added where the source has none.
 
 ## Still to audit
-The screenshots and regressions cover only the named flows, not all runtime content. The legacy emergency catalog contains untranslated usage descriptions; blueprint acquisition notes still need a prose audit; supplemental quest rows, map labels, community catalog rows and timed feeds need separate audits. A missing localised field or identical spelling is a review flag, not proof of an error (for example, proper names can match across languages). Do not replace missing gameplay facts or claim a descriptive translation is the official game term.
+The screenshots and regressions cover only the named flows, not all runtime content. Coverage of missing upstream quest objectives is a separate data issue. Map labels, community catalog rows and timed feeds need separate audits. A missing localised field or identical spelling is a review flag, not proof of an error (for example, proper names can match across languages). Do not replace missing gameplay facts or claim a descriptive translation is the official game term.

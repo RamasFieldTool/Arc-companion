@@ -35,3 +35,15 @@ const emergency=JSON.parse(fs.readFileSync('items.json'));
 assert.equal(emergency.length,58);
 for(const row of emergency)for(const lang of ['de','en','fr','es','it'])assert(row.name?.[lang]?.trim(),`Missing emergency item name: ${row.id} ${lang}`);
 assert.equal(emergency.find(row=>row.id==='dead_flowers').name.fr,'Fleurs fanées');
+runInNewContext(fs.readFileSync('quest-supplement.js','utf8'),{window});
+for(const language of ['de','fr','es','it']){
+  for(const a of Object.values(acquisition))if(a.source)assert.notEqual(window.RFTDataLabels.value(a.source,'source',language),a.source,`Untranslated source: ${language}`);
+  for(const q of window.RFTQuestSupplement.merge([]))for(const objective of q.objectives){
+    const translated=objective[language]||window.RFTDataLabels.value(objective.en,'quest-objective',language);
+    assert(translated&&translated!==objective.en,`Untranslated supplemental objective: ${q.id}, ${language}`);
+  }
+}
+for(const row of emergency)if(row.use){
+  assert.equal(row.rftUse.de,row.use);
+  for(const lang of ['de','en','fr','es','it'])assert(row.rftUse[lang]?.trim(),`Missing emergency item use label: ${row.id} ${lang}`);
+}
