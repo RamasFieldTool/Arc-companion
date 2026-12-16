@@ -866,7 +866,7 @@ async function boot(){
     console.error(err);
     try{
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
-      items=await fetch('items.json?v=294',{cache:'no-store'}).then(r=>r.json());
+      items=await fetch('items.json?v=offline-item-locales-1',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
       if(!goals.length)goals=await fetch('goals.json?v=weapon-locales-1',{cache:'no-store'}).then(r=>r.json());
       usingFallback=true;

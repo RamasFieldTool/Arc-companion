@@ -3,6 +3,9 @@
     "id": "advanced-camera",
     "name_en": "Advanced Camera",
     "name_de": "Erweiterte Kamera",
+    "name_fr": "Appareil photo avancé",
+    "name_es": "Cámara avanzada",
+    "name_it": "Fotocamera avanzata",
     "type": "blueprint",
     "station": "—"
   },
@@ -10,6 +13,9 @@
     "id": "angled-grip-ii",
     "name_en": "Angled Grip II",
     "name_de": "Abgewinkelter Griff II",
+    "name_fr": "Schema Poignee Coudee II",
+    "name_es": "Plano de Empunadura inclinada II",
+    "name_it": "Progetto Impugnatura angolata II",
     "type": "blueprint",
     "station": "—"
   },
@@ -17,6 +23,9 @@
     "id": "angled-grip-iii",
     "name_en": "Angled Grip III",
     "name_de": "Abgewinkelter Griff III",
+    "name_fr": "Schema Poignee Coudee III",
+    "name_es": "Plano de Empunadura inclinada III",
+    "name_it": "Progetto Impugnatura angolata III",
     "type": "blueprint",
     "station": "—"
   },
@@ -24,6 +33,9 @@
     "id": "anvil",
     "name_en": "Anvil",
     "name_de": "Anvil",
+    "name_fr": "Schéma d'Enclume",
+    "name_es": "Plano de Yunque",
+    "name_it": "Progetto Incudine",
     "type": "blueprint",
     "station": "—"
   },
@@ -31,6 +43,9 @@
     "id": "aphelion-rifle",
     "name_en": "Aphelion",
     "name_de": "Aphelion",
+    "name_fr": "Schema Aphelion",
+    "name_es": "Plano de Afelio",
+    "name_it": "Progetto Aphelion",
     "type": "blueprint",
     "station": "—"
   },
@@ -38,6 +53,9 @@
     "id": "banjo",
     "name_en": "Banjo",
     "name_de": "Banjo",
+    "name_fr": "Banjo",
+    "name_es": "Banjo",
+    "name_it": "Banjo",
     "type": "blueprint",
     "station": "—"
   },
@@ -45,6 +63,9 @@
     "id": "bantam",
     "name_en": "Bantam",
     "name_de": "Bantam",
+    "name_fr": "Bantam",
+    "name_es": "Bantam",
+    "name_it": "Bantam",
     "type": "blueprint",
     "station": "—"
   },
@@ -52,6 +73,9 @@
     "id": "barricade-kit",
     "name_en": "Barricade Kit",
     "name_de": "Barrikadenset",
+    "name_fr": "Schéma de Kit de Barricade",
+    "name_es": "Plano de kit de barricada",
+    "name_it": "Progetto kit barricata",
     "type": "blueprint",
     "station": "—"
   },
@@ -59,6 +83,9 @@
     "id": "bettina",
     "name_en": "Bettina",
     "name_de": "Bettina",
+    "name_fr": "Schéma Bettina",
+    "name_es": "Plano Bettina",
+    "name_it": "Progetto Bettina",
     "type": "blueprint",
     "station": "—"
   },
@@ -66,6 +93,9 @@
     "id": "blaze-grenade",
     "name_en": "Blaze Grenade",
     "name_de": "Flammengranate",
+    "name_fr": "Schéma de Grenade Flamboyante",
+    "name_es": "Plano de granada de fuego",
+    "name_it": "Progetto granata incendiaria",
     "type": "blueprint",
     "station": "—"
   },
@@ -73,6 +103,9 @@
     "id": "blue-light-stick",
     "name_en": "Blue Light Stick",
     "name_de": "Blauer Leuchtstab",
+    "name_fr": "Schéma de Bâton Lumineux Bleu",
+    "name_es": "Plano de barra luminosa azul",
+    "name_it": "Progetto bastoncino luminoso blu",
     "type": "blueprint",
     "station": "—"
   },
@@ -80,6 +113,9 @@
     "id": "bobcat",
     "name_en": "Bobcat",
     "name_de": "Bobcat",
+    "name_fr": "Schéma de Bobcat",
+    "name_es": "Plano de Bobcat",
+    "name_it": "Progetto Lince",
     "type": "blueprint",
     "station": "—"
   },
@@ -87,6 +123,9 @@
     "id": "burletta",
     "name_en": "Burletta",
     "name_de": "Burletta",
+    "name_fr": "Schéma de Burletta",
+    "name_es": "Plano de Burletta",
+    "name_it": "Progetto Burletta",
     "type": "blueprint",
     "station": "—"
   },
@@ -94,6 +133,9 @@
     "id": "canto",
     "name_en": "Canto",
     "name_de": "Canto",
+    "name_fr": "Canto Plan",
+    "name_es": "Canto Plano",
+    "name_it": "Canto Progetto",
     "type": "blueprint",
     "station": "—"
   },
@@ -101,6 +143,9 @@
     "id": "combat-mk3-aggressive",
     "name_en": "Combat Mk. 3 (Aggressive)",
     "name_de": "Kampf-Marke 3 (Aggressiv)",
+    "name_fr": "Schéma de Combat 3 (agression)",
+    "name_es": "Plano de Combate Ver. 3 (Agresivo)",
+    "name_it": "Progetto Combattimento Mk. 3 (Aggressivo)",
     "type": "blueprint",
     "station": "—"
   },
@@ -108,6 +153,9 @@
     "id": "combat-mk3-flanking",
     "name_en": "Combat Mk. 3 (Flanking)",
     "name_de": "Kampf-Marke 3 (Flankierend)",
+    "name_fr": "Schema Combat 3 (flanquement)",
+    "name_es": "Plano Combate Ver. 3 (Flanqueo)",
+    "name_it": "Progetto Combattimento Mk. 3 (Fiancheggiamento)",
     "type": "blueprint",
     "station": "—"
   },
@@ -115,6 +163,9 @@
     "id": "compensator-ii",
     "name_en": "Compensator II",
     "name_de": "Kompensator II",
+    "name_fr": "Schéma de Compensateur II",
+    "name_es": "Plano de compensador II",
+    "name_it": "Progetto compensatore II",
     "type": "blueprint",
     "station": "—"
   },
@@ -122,6 +173,9 @@
     "id": "compensator-iii",
     "name_en": "Compensator III",
     "name_de": "Kompensator III",
+    "name_fr": "Schema Compensateur III",
+    "name_es": "Plano de Compensador III",
+    "name_it": "Progetto Compensatore III",
     "type": "blueprint",
     "station": "—"
   },
@@ -129,6 +183,9 @@
     "id": "complex-gun-parts",
     "name_en": "Complex Gun Parts",
     "name_de": "Komplexe Waffenteile",
+    "name_fr": "Schéma de Pièces d'Arme Complexes",
+    "name_es": "Plano de piezas de armas complejas",
+    "name_it": "Progetto parti di armi complesse",
     "type": "blueprint",
     "station": "—"
   },
@@ -136,6 +193,9 @@
     "id": "crash-mat",
     "name_en": "Crash Mat",
     "name_de": "Sturzmatte",
+    "name_fr": "Plan de matelas d'atterrissage",
+    "name_es": "Plano de colchoneta de aterrizaje",
+    "name_it": "Progetto materasso d'atterraggio",
     "type": "blueprint",
     "station": "—"
   },
@@ -143,6 +203,9 @@
     "id": "deadline",
     "name_en": "Deadline",
     "name_de": "Deadline",
+    "name_fr": "Schéma de Mine à Retardement",
+    "name_es": "Plano de Deadline",
+    "name_it": "Progetto Deadline",
     "type": "blueprint",
     "station": "—"
   },
@@ -150,6 +213,9 @@
     "id": "defibrillator",
     "name_en": "Defibrillator",
     "name_de": "Defibrillator",
+    "name_fr": "Schéma de Défibrillateur",
+    "name_es": "Plano de desfibrilador",
+    "name_it": "Progetto defibrillatore",
     "type": "blueprint",
     "station": "—"
   },
@@ -157,6 +223,9 @@
     "id": "dolabra",
     "name_en": "Dolabra",
     "name_de": "Dolabra",
+    "name_fr": "Dolabra Plan",
+    "name_es": "Dolabra Plano",
+    "name_it": "Dolabra Progetto",
     "type": "blueprint",
     "station": "—"
   },
@@ -164,6 +233,9 @@
     "id": "emperor-gateway-conduit",
     "name_en": "Emperor Gateway Conduit",
     "name_de": "Emperor Gateway Conduit",
+    "name_fr": "Conduit de la passerelle de l’Empereur",
+    "name_es": "Conducto del portal del Emperador",
+    "name_it": "Condotto del varco dell’Imperatore",
     "type": "blueprint",
     "station": "—"
   },
@@ -171,6 +243,9 @@
     "id": "equalizer",
     "name_en": "Equalizer",
     "name_de": "Equalizer",
+    "name_fr": "Schéma de l'Égaliseur",
+    "name_es": "Plano del Ecualizador",
+    "name_it": "Progetto Equalizzatore",
     "type": "blueprint",
     "station": "—"
   },
@@ -178,6 +253,9 @@
     "id": "explosive-mine",
     "name_en": "Explosive Mine",
     "name_de": "Sprengmine",
+    "name_fr": "Schema Mine explosive",
+    "name_es": "Plano de Mina explosiva",
+    "name_it": "Progetto Mina esplosiva",
     "type": "blueprint",
     "station": "—"
   },
@@ -185,6 +263,9 @@
     "id": "extended-barrel-ii",
     "name_en": "Extended Barrel II",
     "name_de": "Verlängerter Lauf II",
+    "name_fr": "Schema Canon Allonge II",
+    "name_es": "Plano de Canon extendido II",
+    "name_it": "Progetto Canna estesa II",
     "type": "blueprint",
     "station": "—"
   },
@@ -192,6 +273,9 @@
     "id": "extended-barrel-iii",
     "name_en": "Extended Barrel III",
     "name_de": "Verlängerter Lauf III",
+    "name_fr": "Schema Canon Allonge III",
+    "name_es": "Plano de Canon extendido III",
+    "name_it": "Progetto Canna estesa III",
     "type": "blueprint",
     "station": "—"
   },
@@ -199,6 +283,9 @@
     "id": "extended-light-mag-ii",
     "name_en": "Extended Light Mag II",
     "name_de": "Erweitertes leichtes Magazin II",
+    "name_fr": "Schema Chargeur Leger Etendu II",
+    "name_es": "Plano de Cargador ligero extendido II",
+    "name_it": "Progetto Caricatore leggero esteso II",
     "type": "blueprint",
     "station": "—"
   },
@@ -206,6 +293,9 @@
     "id": "extended-light-mag-iii",
     "name_en": "Extended Light Mag III",
     "name_de": "Erweitertes leichtes Magazin III",
+    "name_fr": "Schema Chargeur Leger Etendu III",
+    "name_es": "Plano de Cargador ligero extendido III",
+    "name_it": "Progetto Caricatore leggero esteso III",
     "type": "blueprint",
     "station": "—"
   },
@@ -213,6 +303,9 @@
     "id": "extended-medium-mag-ii",
     "name_en": "Extended Medium Mag II",
     "name_de": "Erweitertes mittelschweres Magazin II",
+    "name_fr": "Schéma de Chargeur Moyen Étendu II",
+    "name_es": "Plano de cargador mediano extendido II",
+    "name_it": "Progetto caricatore medio esteso II",
     "type": "blueprint",
     "station": "—"
   },
@@ -220,6 +313,9 @@
     "id": "extended-medium-mag-iii",
     "name_en": "Extended Medium Mag III",
     "name_de": "Erweitertes mittelschweres Magazin III",
+    "name_fr": "Schéma de Chargeur Moyen Étendu III",
+    "name_es": "Plano de cargador mediano extendido III",
+    "name_it": "Progetto caricatore medio esteso III",
     "type": "blueprint",
     "station": "—"
   },
@@ -227,6 +323,9 @@
     "id": "extended-shotgun-mag-ii",
     "name_en": "Extended Shotgun Mag II",
     "name_de": "Erweitertes Schrotflintenmagazin II",
+    "name_fr": "Schéma de Chargeur de Fusil à Pompe Étendu II",
+    "name_es": "Plano de cargador de escopeta extendido II",
+    "name_it": "Progetto caricatore fucile esteso II",
     "type": "blueprint",
     "station": "—"
   },
@@ -234,6 +333,9 @@
     "id": "extended-shotgun-mag-iii",
     "name_en": "Extended Shotgun Mag III",
     "name_de": "Erweitertes Schrotflintenmagazin III",
+    "name_fr": "Schéma Chargeur de Fusil à Pompe Étendu III",
+    "name_es": "Plano Cargador extendido de escopeta III",
+    "name_it": "Progetto Caricatore esteso per fucile III",
     "type": "blueprint",
     "station": "—"
   },
@@ -241,6 +343,9 @@
     "id": "fireworks-box",
     "name_en": "Fireworks Box",
     "name_de": "Feuerwerkbox",
+    "name_fr": "Schéma de Boîte de feux d'artifice",
+    "name_es": "Plano de caja de fuegos artificiales",
+    "name_it": "Progetto scatola di fuochi d'artificio",
     "type": "blueprint",
     "station": "—"
   },
@@ -248,6 +353,9 @@
     "id": "gas-mine",
     "name_en": "Gas Mine",
     "name_de": "Gasmine",
+    "name_fr": "Schema Mine Bondissance : Dégâts d'Endurance sur la Durée",
+    "name_es": "Plano de Mina de gas",
+    "name_it": "Progetto Mina a gas",
     "type": "blueprint",
     "station": "—"
   },
@@ -255,6 +363,9 @@
     "id": "grappling-hook",
     "name_en": "Grappling Hook",
     "name_de": "Kletterhaken",
+    "name_fr": "Grappin",
+    "name_es": "Gancho de agarre",
+    "name_it": "Rampino",
     "type": "blueprint",
     "station": "—"
   },
@@ -262,6 +373,9 @@
     "id": "green-light-stick",
     "name_en": "Green Light Stick",
     "name_de": "Grüner Leuchtstab",
+    "name_fr": "Schéma de Bâton Lumineux Vert",
+    "name_es": "Plano de barra luminosa verde",
+    "name_it": "Progetto bastoncino luminoso verde",
     "type": "blueprint",
     "station": "—"
   },
@@ -269,6 +383,9 @@
     "id": "heavy-gun-parts",
     "name_en": "Heavy Gun Parts",
     "name_de": "Schwere Waffenteile",
+    "name_fr": "Schéma de Pièces d'Arme Lourde",
+    "name_es": "Plano de piezas de arma pesada",
+    "name_it": "Progetto di parti di arma pesante",
     "type": "blueprint",
     "station": "—"
   },
@@ -276,6 +393,9 @@
     "id": "hullcracker",
     "name_en": "Hullcracker",
     "name_de": "Hüllenbrecher",
+    "name_fr": "Schéma de Brise-fuselage",
+    "name_es": "Planos de Partecascos",
+    "name_it": "Progetto Spaccascudi",
     "type": "blueprint",
     "station": "—"
   },
@@ -283,6 +403,9 @@
     "id": "il-toro",
     "name_en": "Il Toro",
     "name_de": "Il Toro",
+    "name_fr": "Schéma d'Il Toro",
+    "name_es": "Plano de Il Toro",
+    "name_it": "Progetto Il Toro",
     "type": "blueprint",
     "station": "—"
   },
@@ -290,6 +413,9 @@
     "id": "jolt-mine",
     "name_en": "Jolt Mine",
     "name_de": "Schockmine",
+    "name_fr": "Schéma de Mine Étourdissante",
+    "name_es": "Plano de mina aturdidora",
+    "name_it": "Progetto mina stordente",
     "type": "blueprint",
     "station": "—"
   },
@@ -297,6 +423,9 @@
     "id": "jupiter",
     "name_en": "Jupiter",
     "name_de": "Jupiter",
+    "name_fr": "Schéma de Jupiter",
+    "name_es": "Plano de Júpiter",
+    "name_it": "Progetto Giove",
     "type": "blueprint",
     "station": "—"
   },
@@ -304,6 +433,9 @@
     "id": "light-gun-parts",
     "name_en": "Light Gun Parts",
     "name_de": "Leichte Waffenteile",
+    "name_fr": "Schéma de Pièces d'Arme Légère",
+    "name_es": "Plano de piezas de armas ligeras",
+    "name_it": "Progetto parti di armi leggere",
     "type": "blueprint",
     "station": "—"
   },
@@ -311,6 +443,9 @@
     "id": "lightweight-stock",
     "name_en": "Lightweight Stock",
     "name_de": "Leichtgewicht-Schaft",
+    "name_fr": "Schéma de Crosse Légère",
+    "name_es": "Plano de culata ligera",
+    "name_it": "Progetto calcio leggero",
     "type": "blueprint",
     "station": "—"
   },
@@ -318,6 +453,9 @@
     "id": "looting-mk3-safekeeper",
     "name_en": "Looting Mk. 3 (Safekeeper)",
     "name_de": "Beute-Marke 3 (Bewahrer)",
+    "name_fr": "Schéma de Pillage Mk. 3 (Gardien)",
+    "name_es": "Plano de Saqueo Mk. 3 (Custodio)",
+    "name_it": "Progetto Saccheggio Mk. 3 (Custode)",
     "type": "blueprint",
     "station": "—"
   },
@@ -325,6 +463,9 @@
     "id": "looting-mk3-survivor",
     "name_en": "Looting Mk. 3 (Survivor)",
     "name_de": "Beute-Marke 3 (Überleben)",
+    "name_fr": "Schéma : Butin 3 (Survie)",
+    "name_es": "Plano Saqueo Ver. 3 (Superviviente)",
+    "name_it": "Progetto Saccheggio Mk. 3 (Sopravvissuto)",
     "type": "blueprint",
     "station": "—"
   },
@@ -332,6 +473,9 @@
     "id": "lure-grenade",
     "name_en": "Lure Grenade",
     "name_de": "Ködergranate",
+    "name_fr": "Schéma de Grenade Leurre",
+    "name_es": "Plano de granada señuelo",
+    "name_it": "Progetto granata esca",
     "type": "blueprint",
     "station": "—"
   },
@@ -339,6 +483,9 @@
     "id": "medium-gun-parts",
     "name_en": "Medium Gun Parts",
     "name_de": "Mittlere Waffenteile",
+    "name_fr": "Schéma de Pièces d'Arme Moyennes",
+    "name_es": "Plano de piezas de arma medianas",
+    "name_it": "Progetto parti arma medie",
     "type": "blueprint",
     "station": "—"
   },
@@ -346,6 +493,9 @@
     "id": "muzzle-brake-ii",
     "name_en": "Muzzle Brake II",
     "name_de": "Mündungsbremse II",
+    "name_fr": "Schéma de Frein de Bouche II",
+    "name_es": "Plano de freno de boca II",
+    "name_it": "Progetto freno di bocca II",
     "type": "blueprint",
     "station": "—"
   },
@@ -353,6 +503,9 @@
     "id": "muzzle-brake-iii",
     "name_en": "Muzzle Brake III",
     "name_de": "Mündungsbremse III",
+    "name_fr": "Schema Frein de Bouche III",
+    "name_es": "Plano de Freno de boca III",
+    "name_it": "Progetto Freno di bocca III",
     "type": "blueprint",
     "station": "—"
   },
@@ -360,6 +513,9 @@
     "id": "osprey",
     "name_en": "Osprey",
     "name_de": "Osprey",
+    "name_fr": "Schéma de Balbuzard",
+    "name_es": "Plano de Osprey",
+    "name_it": "Progetto Falco Pescatore",
     "type": "blueprint",
     "station": "—"
   },
@@ -367,6 +523,9 @@
     "id": "padded-stock",
     "name_en": "Padded Stock",
     "name_de": "Gepolsterter Kolben",
+    "name_fr": "Schéma : Crosse Rembourrée",
+    "name_es": "Plano: Culata acolchada",
+    "name_it": "Progetto: Calcio imbottito",
     "type": "blueprint",
     "station": "—"
   },
@@ -374,6 +533,9 @@
     "id": "powered-descender",
     "name_en": "Powered Descender",
     "name_de": "Strombetriebenes Abseilgerät",
+    "name_fr": "Plan de descendeur motorisé",
+    "name_es": "Plano de descensor motorizado",
+    "name_it": "Progetto discensore motorizzato",
     "type": "blueprint",
     "station": "—"
   },
@@ -381,6 +543,9 @@
     "id": "pulse-mine",
     "name_en": "Pulse Mine",
     "name_de": "Impulsmine",
+    "name_fr": "Schéma de Mine Bondissante : Impulsion",
+    "name_es": "Plano de mina de pulso",
+    "name_it": "Progetto mina a impulsi",
     "type": "blueprint",
     "station": "—"
   },
@@ -388,6 +553,9 @@
     "id": "rascal",
     "name_en": "Rascal",
     "name_de": "Rascal",
+    "name_fr": "Plan Rascal",
+    "name_es": "Planos de Rascal",
+    "name_it": "Disegno tecnico Rascal",
     "type": "blueprint",
     "station": "—"
   },
@@ -395,6 +563,9 @@
     "id": "red-light-stick",
     "name_en": "Red Light Stick",
     "name_de": "Roter Leuchtstab",
+    "name_fr": "Schéma de Bâton Lumineux Rouge",
+    "name_es": "Plano de barra luminosa roja",
+    "name_it": "Progetto bastoncino luminoso rosso",
     "type": "blueprint",
     "station": "—"
   },
@@ -402,6 +573,9 @@
     "id": "remote-raider-flare",
     "name_en": "Remote Raider Flare",
     "name_de": "Raider-Leuchtfackel mit Fernzündung",
+    "name_fr": "Schéma de Fusée Éclairante Télécommandée",
+    "name_es": "Plano de Bengala de asaltante remota",
+    "name_it": "Progetto Razzo segnalatore predone remoto",
     "type": "blueprint",
     "station": "—"
   },
@@ -409,6 +583,9 @@
     "id": "seeker-grenade",
     "name_en": "Seeker Grenade",
     "name_de": "Suchgranate",
+    "name_fr": "Schéma de Grenade Traqueuse",
+    "name_es": "Plano de granada rastreadora",
+    "name_it": "Progetto granata cercatrice",
     "type": "blueprint",
     "station": "—"
   },
@@ -416,6 +593,9 @@
     "id": "shotgun-choke-ii",
     "name_en": "Shotgun Choke II",
     "name_de": "Schrotflintenchoke II",
+    "name_fr": "Schema Choke de Fusil a Pompe II",
+    "name_es": "Plano de Estrangulador de escopeta II",
+    "name_it": "Progetto Strozzatore per fucile II",
     "type": "blueprint",
     "station": "—"
   },
@@ -423,6 +603,9 @@
     "id": "shotgun-choke-iii",
     "name_en": "Shotgun Choke III",
     "name_de": "Schrotflintenchoke III",
+    "name_fr": "Schema Choke de Fusil a Pompe III",
+    "name_es": "Plano de Estrangulador de escopeta III",
+    "name_it": "Progetto Strozzatore fucile III",
     "type": "blueprint",
     "station": "—"
   },
@@ -430,6 +613,9 @@
     "id": "shotgun-silencer",
     "name_en": "Shotgun Silencer",
     "name_de": "Schalldämpfer für Schrotflinten",
+    "name_fr": "Schema Silencieux de Fusil a Pompe",
+    "name_es": "Plano de Silenciador de escopeta",
+    "name_it": "Progetto Silenziatore per fucile a pompa",
     "type": "blueprint",
     "station": "—"
   },
@@ -437,6 +623,9 @@
     "id": "showstopper",
     "name_en": "Showstopper",
     "name_de": "Showstopper",
+    "name_fr": "Schema Soufflante",
+    "name_es": "Plano de Aguafiestas",
+    "name_it": "Progetto Showstopper",
     "type": "blueprint",
     "station": "—"
   },
@@ -444,6 +633,9 @@
     "id": "silencer-i",
     "name_en": "Silencer I",
     "name_de": "Schalldämpfer I",
+    "name_fr": "Schéma Silencieux I",
+    "name_es": "Plano de Silenciador I",
+    "name_it": "Progetto Silenziatore I",
     "type": "blueprint",
     "station": "—"
   },
@@ -451,6 +643,9 @@
     "id": "silencer-ii",
     "name_en": "Silencer II",
     "name_de": "Schalldämpfer II",
+    "name_fr": "Schéma Silencieux II",
+    "name_es": "Plano de Silenciador II",
+    "name_it": "Progetto Silenziatore II",
     "type": "blueprint",
     "station": "—"
   },
@@ -458,6 +653,9 @@
     "id": "smoke-grenade",
     "name_en": "Smoke Grenade",
     "name_de": "Rauchgranate",
+    "name_fr": "Schema Grenade Fumigene",
+    "name_es": "Plano de Granada de humo",
+    "name_it": "Progetto Granata fumogena",
     "type": "blueprint",
     "station": "—"
   },
@@ -465,6 +663,9 @@
     "id": "snap-hook",
     "name_en": "Snap Hook",
     "name_de": "Karabinerhaken",
+    "name_fr": "Schéma de Mousqueton",
+    "name_es": "Proyecto del mosquetón",
+    "name_it": "Progetto Gancio a scatto",
     "type": "blueprint",
     "station": "—"
   },
@@ -472,6 +673,9 @@
     "id": "stable-stock-ii",
     "name_en": "Stable Stock II",
     "name_de": "Stabiler Kolben II",
+    "name_fr": "Schema Crosse Stable II",
+    "name_es": "Plano de Culata estable II",
+    "name_it": "Progetto Calcio stabile II",
     "type": "blueprint",
     "station": "—"
   },
@@ -479,6 +683,9 @@
     "id": "stable-stock-iii",
     "name_en": "Stable Stock III",
     "name_de": "Stabiler Kolben III",
+    "name_fr": "Schema Crosse Stable III",
+    "name_es": "Plano de Culata estable III",
+    "name_it": "Progetto Calcio stabile III",
     "type": "blueprint",
     "station": "—"
   },
@@ -486,6 +693,9 @@
     "id": "stiletto",
     "name_en": "Stiletto",
     "name_de": "Stiletto",
+    "name_fr": "Stiletto",
+    "name_es": "Stiletto",
+    "name_it": "Stiletto",
     "type": "blueprint",
     "station": "—"
   },
@@ -493,6 +703,9 @@
     "id": "surge-coil",
     "name_en": "Surge Coil",
     "name_de": "Überspannungsspule",
+    "name_fr": "Surge Coil Plan",
+    "name_es": "Surge Coil Plano",
+    "name_it": "Surge Coil Progetto",
     "type": "blueprint",
     "station": "—"
   },
@@ -500,6 +713,9 @@
     "id": "tactical-mk3-defensive",
     "name_en": "Tactical Mk. 3 (Defensive)",
     "name_de": "Taktisch-Marke 3 (Verteidigung)",
+    "name_fr": "Schema Tactique 3 (defense)",
+    "name_es": "Plano Tactico Ver. 3 (Defensivo)",
+    "name_it": "Progetto Tattico Mk. 3 (Difensivo)",
     "type": "blueprint",
     "station": "—"
   },
@@ -507,6 +723,9 @@
     "id": "tactical-mk3-healing",
     "name_en": "Tactical Mk. 3 (Healing)",
     "name_de": "Taktisch-Marke 3 (Heilung)",
+    "name_fr": "Schéma Tactique 3 (soins)",
+    "name_es": "Plano Táctico Ver. 3 (Curación)",
+    "name_it": "Progetto Tattico Mk. 3 (Cura)",
     "type": "blueprint",
     "station": "—"
   },
@@ -514,6 +733,9 @@
     "id": "tactical-mk3-revival",
     "name_en": "Tactical Mk. 3 (Revival)",
     "name_de": "Taktisch-Marke 3 (Wiederbelebung)",
+    "name_fr": "Schéma Tactique Mk. 3 (Réanimation)",
+    "name_es": "Plano Táctico Mk. 3 (Reanimación)",
+    "name_it": "Progetto Tattico Mk. 3 (Rianimazione)",
     "type": "blueprint",
     "station": "—"
   },
@@ -521,6 +743,9 @@
     "id": "tactical-mk3-smoke",
     "name_en": "Tactical Mk. 3 (Smoke)",
     "name_de": "Taktisch-Marke 3 (Rauch)",
+    "name_fr": "Schéma Tactique 3 (fumée)",
+    "name_es": "Plano Táctico Ver. 3 (Humo)",
+    "name_it": "Progetto Tattico Mk. 3 (Fumo)",
     "type": "blueprint",
     "station": "—"
   },
@@ -528,6 +753,9 @@
     "id": "tagging-grenade",
     "name_en": "Tagging Grenade",
     "name_de": "Markierungsgranate",
+    "name_fr": "Schema Grenade de Marquage",
+    "name_es": "Plano de Granada de marcaje",
+    "name_it": "Progetto Granata marcatrice",
     "type": "blueprint",
     "station": "—"
   },
@@ -535,6 +763,9 @@
     "id": "tempest",
     "name_en": "Tempest",
     "name_de": "Tempest",
+    "name_fr": "Schema Tempete",
+    "name_es": "Plano de Tempestad",
+    "name_it": "Progetto Tempesta",
     "type": "blueprint",
     "station": "—"
   },
@@ -542,6 +773,9 @@
     "id": "tether-launcher",
     "name_en": "Tether Launcher",
     "name_de": "Seilwerfer",
+    "name_fr": "Lance-câble",
+    "name_es": "Lanzacables",
+    "name_it": "Lancia-cavo",
     "type": "blueprint",
     "station": "—"
   },
@@ -549,6 +783,9 @@
     "id": "torrente",
     "name_en": "Torrente",
     "name_de": "Torrente",
+    "name_fr": "Schéma de Torrente",
+    "name_es": "Plano de Torrente",
+    "name_it": "Progetto Torrente",
     "type": "blueprint",
     "station": "—"
   },
@@ -556,6 +793,9 @@
     "id": "trailblazer-grenade",
     "name_en": "Trailblazer",
     "name_de": "Trailblazer",
+    "name_fr": "Grenade Trailblazer",
+    "name_es": "Granada Trailblazer",
+    "name_it": "Granata Trailblazer",
     "type": "blueprint",
     "station": "—"
   },
@@ -563,6 +803,9 @@
     "id": "trigger-nade",
     "name_en": "Trigger 'Nade",
     "name_de": "Abzuggranate",
+    "name_fr": "Schéma de Grenade à Déclenchement",
+    "name_es": "Plano de Granada de gatillo",
+    "name_it": "Progetto granata ad attivazione",
     "type": "blueprint",
     "station": "—"
   },
@@ -570,6 +813,9 @@
     "id": "venator",
     "name_en": "Venator",
     "name_de": "Venator",
+    "name_fr": "Schéma de Venator",
+    "name_es": "Plano de Venator",
+    "name_it": "Progetto Venator",
     "type": "blueprint",
     "station": "—"
   },
@@ -577,6 +823,9 @@
     "id": "vertical-grip-ii",
     "name_en": "Vertical Grip II",
     "name_de": "Vertikaler Griff II",
+    "name_fr": "Schema Poignee Verticale II",
+    "name_es": "Plano de Empunadura vertical II",
+    "name_it": "Progetto Impugnatura verticale II",
     "type": "blueprint",
     "station": "—"
   },
@@ -584,6 +833,9 @@
     "id": "vertical-grip-iii",
     "name_en": "Vertical Grip III",
     "name_de": "Vertikaler Griff III",
+    "name_fr": "Schéma de Poignée Verticale III",
+    "name_es": "Plano de Empuñadura Vertical III",
+    "name_it": "Progetto Impugnatura Verticale III",
     "type": "blueprint",
     "station": "—"
   },
@@ -591,6 +843,9 @@
     "id": "vita-shot",
     "name_en": "Vita Shot",
     "name_de": "Vita-Spritze",
+    "name_fr": "Schéma de Dose de Vita",
+    "name_es": "Plano de Inyección de Vita",
+    "name_it": "Progetto Iniezione Vita",
     "type": "blueprint",
     "station": "—"
   },
@@ -598,6 +853,9 @@
     "id": "vita-spray",
     "name_en": "Vita Spray",
     "name_de": "Vita-Spray",
+    "name_fr": "Schéma de Spray de Vita",
+    "name_es": "Plano de aerosol Vita",
+    "name_it": "Progetto spray Vita",
     "type": "blueprint",
     "station": "—"
   },
@@ -605,6 +863,9 @@
     "id": "vulcano",
     "name_en": "Vulcano",
     "name_de": "Vulcano",
+    "name_fr": "Schema Vulcano",
+    "name_es": "Plano de Vulcano",
+    "name_it": "Progetto Vulcano",
     "type": "blueprint",
     "station": "—"
   },
@@ -612,6 +873,9 @@
     "id": "white-flag",
     "name_en": "White Flag",
     "name_de": "Weiße Flagge",
+    "name_fr": "Plan de drapeau blanc",
+    "name_es": "Plano de bandera blanca",
+    "name_it": "Progetto bandiera bianca",
     "type": "blueprint",
     "station": "—"
   },
@@ -619,6 +883,9 @@
     "id": "wolfpack",
     "name_en": "Wolfpack",
     "name_de": "Wolfpack",
+    "name_fr": "Schéma de Meute",
+    "name_es": "Plano Wolfpack",
+    "name_it": "Progetto Wolfpack",
     "type": "blueprint",
     "station": "—"
   },
@@ -626,6 +893,9 @@
     "id": "yank-grenade",
     "name_en": "Yank Grenade",
     "name_de": "Zuggranate",
+    "name_fr": "Grenade de traction",
+    "name_es": "Granada de tracción",
+    "name_it": "Granata a trazione",
     "type": "blueprint",
     "station": "—"
   },
@@ -633,6 +903,9 @@
     "id": "yellow-light-stick",
     "name_en": "Yellow Light Stick",
     "name_de": "Gelber Leuchtstab",
+    "name_fr": "Schéma de Bâton Lumineux Jaune",
+    "name_es": "Barra de luz amarilla",
+    "name_it": "Bastoncino luminoso giallo",
     "type": "blueprint",
     "station": "—"
   }

@@ -52,6 +52,7 @@
     'Rare':['Selten','Rare','Raro','Raro'],
     'Epic':['Episch','Épique','Épico','Epico'],
     'Legendary':['Legendär','Légendaire','Legendario','Leggendario'],
+    'Locked Gate':['Verschlossenes Tor','Porte verrouillée','Puerta cerrada','Cancello chiuso'],
     'Night Raid':['Nacht-Raid','Raid nocturne','Raid nocturno','Raid notturno'],
     'Electromagnetic Storm':['Elektromagnetischer Sturm','Tempête électromagnétique','Tormenta electromagnética','Tempesta elettromagnetica'],
     'Hidden Bunker':['Versteckter Bunker','Bunker caché','Búnker oculto','Bunker nascosto'],
