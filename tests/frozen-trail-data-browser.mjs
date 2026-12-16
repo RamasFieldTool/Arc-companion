@@ -16,13 +16,16 @@ try{for(const locale of ['de','en','fr','es','it'])for(const width of [360,1280]
   localStorage.setItem('arcPlanningPersonal','{"planks":{"itemId":"planks","target":2,"status":"active"}}');localStorage.setItem('arcPlanningHistory','[{"test":"existing-progress"}]');
  },locale);
  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
+ await page.route('https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json',r=>r.fulfill({status:503,body:'Snapshot deliberately unavailable in this overlay fixture'}));
  await installItemCatalogRoute(page,items);await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',r=>r.fulfill({json:[]}));
  const ready=()=>page.waitForFunction(()=>!!window.RFTPlanningUI&&typeof itemById==='function'&&itemById('bantam_i'));
  await page.goto(process.env.BASE_URL||'http://127.0.0.1:4177/',{waitUntil:'domcontentloaded'});await ready();
  const snapshot=()=>page.evaluate(()=>Object.fromEntries(['arcOwned','arcActiveGoals','arcPlanningPersonal','arcPlanningHistory','arcFrozenTrailIdentities'].map(k=>[k,localStorage.getItem(k)])));
  const initial=await snapshot();assert.equal(initial.arcOwned,'{"metal_parts":7,"planks":5}');
  await page.locator('[data-app-target="itemsSection"]').click();await page.locator('#q').fill('Bantam');
- const card=page.locator('[data-item-id="bantam_i"]').first();await expect(card).toBeVisible();await expect(card).toContainText('Magazine: 8');
+ const card=page.locator('[data-item-id="bantam_i"]').first();await expect(card).toBeVisible();const magazineCopy={de:'Magazin: 8',en:'Magazine: 8',fr:'chargeur : 8',es:'cargador: 8',it:'caricatore: 8'};
+ await expect(card.locator('.desc')).toContainText(magazineCopy[locale]);
+ if(locale!=='en')await expect(card.locator('.desc')).not.toContainText('Magazine: 8');
  assert.equal(await page.locator('#out .card[data-item-id="bantam_i"]').count(),1);
  await page.locator('#q').fill('Grappling Hook');const grapple=page.locator('#out .card[data-item-id="grappling_hook"]');await expect(grapple).toHaveCount(1);await expect(grapple).toBeVisible();await expect(grapple).toContainText('Utility Station I');await expect(grapple).toContainText('2 Rope');
 
