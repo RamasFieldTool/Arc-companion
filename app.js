@@ -127,12 +127,40 @@ const typeDE={
 
 function tr(k){return T[lang][k]}
 function text(obj){if(typeof obj==='string')return obj;const ui=window.RFTDataLabels?.language()||lang;return obj?.[ui]||obj?.en||obj?.de||''}
+let catalogNameSnapshot=null,catalogNameRequest=null,catalogNameAttempt=0;
+const normalizedItemIdentity=value=>typeof value==='string'?value.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase():'';
+function snapshotNamesFor(i){
+  if(!i?.id||!catalogNameSnapshot||!Object.hasOwn(catalogNameSnapshot,i.id))return null;
+  const source=catalogNameSnapshot[i.id],english=normalizedItemIdentity(i.name?.en||i.en);
+  return english&&english===normalizedItemIdentity(source.en)?source:null;
+}
+function exactItemName(i,locale){
+  const local=window.RFTWeaponCopy?.item(i?.id,locale);
+  return [local,i?.name?.[locale],i?.[locale]].find(hasCatalogText)||'';
+}
+function localizedItemName(i,locale=catalogLocale()){
+  return exactItemName(i,locale)||snapshotNamesFor(i)?.[locale]?.trim()||'';
+}
+function requestCatalogNameTranslations(){
+  if(catalogNameSnapshot||catalogNameRequest||Date.now()-catalogNameAttempt<300000||!window.RFTReadSnapshotItemNames)return;
+  const locale=catalogLocale();
+  if(locale==='en'||!items.some(item=>!exactItemName(item,locale)&&normalizedItemIdentity(item.name?.en||item.en)))return;
+  catalogNameAttempt=Date.now();
+  catalogNameRequest=window.RFTReadSnapshotItemNames().then(index=>{
+    catalogNameSnapshot=index;
+    if(q.value.trim())drawItems();
+  }).catch(()=>{}).finally(()=>{catalogNameRequest=null});
+}
 function itemName(i){
-  const localized=window.RFTWeaponCopy?.item(i?.id,window.RFTDataLabels?.language()||lang);if(localized)return localized;
-  const original=i?.name?text(i.name):(lang==='de'?(i?.de||i?.en):(i?.en||i?.de))||i?.id||'';
-  // Keep stable IDs and saved player data unchanged; correct legacy German display only.
-  if(lang==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
+  const locale=catalogLocale();
+  const original=localizedItemName(i,locale)||(i?.name?text(i.name):(i?.en||i?.de))||i?.id||'';
+  if(locale==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
+}
+function itemNameNotice(i){
+  const locale=catalogLocale();
+  if(locale==='en'||localizedItemName(i,locale))return '';
+  return {de:'Originalname · Übersetzung fehlt',fr:'Nom d’origine · traduction manquante',es:'Nombre original · falta traducción',it:'Nome originale · traduzione mancante'}[locale]||'';
 }
 const catalogTextCopy={
   de:{description:'Beschreibung noch nicht auf Deutsch verfügbar.',recycle:'Recyclinghinweis noch nicht auf Deutsch verfügbar.',noRecycle:'Keine Recyclingdaten',notRecyclable:'Nicht recycelbar'},
@@ -344,6 +372,7 @@ function card(i){
         ${window.RFTItemImages?.thumbnail(i)||''}
         <div class="item-title">
         <h3>${escapeHtml(itemName(i))}</h3>
+        ${itemNameNotice(i)?`<small class="item-type">${escapeHtml(itemNameNotice(i))}</small>`:''}
         ${type?`<div class="item-type">${escapeHtml(type)}</div>`:''}
         </div>
       </div>

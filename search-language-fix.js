@@ -27,7 +27,7 @@ function directItemSearchCorpus(i){
   const values=[
     i?.id,
     i?.name?.de,i?.name?.en,i?.name?.fr,i?.name?.es,i?.name?.it,
-    i?.de,i?.en
+    i?.de,i?.en,...Object.values(snapshotNamesFor(i)||{}),localizedItemName(i)
   ];
   const normal=searchNorm(values.filter(Boolean).join(' '));
   return {normal,compact:normal.replace(/\s+/g,'')};
@@ -116,6 +116,7 @@ drawItems=function(){
     return;
   }
 
+  requestCatalogNameTranslations();
   const direct=items.filter(i=>matchesDirectItemSearch(i,query));
   const directIds=new Set(direct.map(i=>i.id));
   const recycling=items.filter(i=>!directIds.has(i.id)&&matchesRecyclingOutput(i,query));

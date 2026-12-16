@@ -122,7 +122,9 @@ jobs:
       - name: Run item find-location browser regression
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node tests/item-find-locations-browser.mjs
+        run: |
+          node tests/item-find-locations-browser.mjs
+          node tests/catalog-name-localization-browser.mjs
       - name: Run logo home-button regression
         env:
           BASE_URL: http://127.0.0.1:4173/
