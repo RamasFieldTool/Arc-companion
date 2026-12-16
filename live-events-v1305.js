@@ -19,7 +19,7 @@
       intro:'Aktuelle und kommende Kartenbedingungen aus dem offiziellen Embark-Feed. Zeiten erscheinen in deiner Gerätezeit.',
       region:'SERVER-REGION',lead:'ERINNERUNG',active:'JETZT AKTIV',upcoming:'ALS NÄCHSTES',source:'Quelle: offizieller Embark-Feed',localSource:'Quelle: lokaler Ersatzstand – Aktualität prüfen',official:'OFFIZIELLE ÜBERSICHT',closePanel:'EVENTS SCHLIESSEN',
       remind:'ERINNERN',remembered:'GEMERKT',noneActive:'Zurzeit ist keine Kartenbedingung aktiv.',noneUpcoming:'Keine kommenden Events in den geladenen Daten.',
-      activeFor:'noch',startsIn:'in',major:'HAUPTBEDINGUNG',minor:'NEBENBEDINGUNG',ends:'Ende',starts:'Start',leadOption:n=>`${n} Min. vorher`,originalNote:'Nicht übersetzte Eventnamen stammen aus dem englischen Embark-Feed.',
+      activeFor:'noch',startsIn:'in',major:'HAUPTBEDINGUNG',minor:'NEBENBEDINGUNG',ends:'Ende',starts:'Start',leadOption:n=>`${n} Min. vorher`,translationNote:'Bezeichnungen sind redaktionelle Übersetzungen. Neue Namen können noch fehlen.',unknownCondition:'Kartenbedingung ohne Übersetzung',unknownMap:'Karte ohne Übersetzung',
       loadError:'Live-Daten konnten gerade nicht geladen werden. Nutze bitte die offizielle Übersicht.',
       stale:'Der geladene Zeitplan ist möglicherweise veraltet. Bitte mit der offiziellen Übersicht abgleichen.',
       reminderSaved:'Erinnerung gespeichert. Die Kalenderdatei kann dich auch bei geschlossener App benachrichtigen.',
@@ -49,7 +49,7 @@
       intro:'Conditions actuelles et à venir, issues du flux officiel d’Embark. Les heures suivent le fuseau de votre appareil.',
       region:'RÉGION DU SERVEUR',lead:'RAPPEL',active:'EN COURS',upcoming:'À VENIR',source:'Source : flux officiel d’Embark',localSource:'Source : données locales de secours, à vérifier',official:'VUE OFFICIELLE',closePanel:'FERMER LES ÉVÉNEMENTS',
       remind:'ME RAPPELER',remembered:'ENREGISTRÉ',noneActive:'Aucune condition de carte active.',noneUpcoming:'Aucun événement à venir dans les données chargées.',
-      activeFor:'encore',startsIn:'dans',major:'CONDITION MAJEURE',minor:'CONDITION MINEURE',ends:'Fin',starts:'Début',leadOption:n=>`${n} min avant`,originalNote:'Les noms non traduits proviennent du flux anglais d’Embark.',
+      activeFor:'encore',startsIn:'dans',major:'CONDITION MAJEURE',minor:'CONDITION MINEURE',ends:'Fin',starts:'Début',leadOption:n=>`${n} min avant`,translationNote:'Traductions éditoriales. Certains nouveaux noms peuvent manquer.',unknownCondition:'Condition sans traduction',unknownMap:'Carte sans traduction',
       loadError:'Impossible de charger les données. Consultez la vue officielle.',stale:'Le calendrier chargé est peut-être ancien. Consultez la vue officielle.',
       reminderSaved:'Rappel enregistré. Le fichier calendrier permet un rappel même si l’outil est fermé.',notificationGranted:'Une notification s’affiche également si l’outil reste ouvert.',notificationLimited:'Les notifications du navigateur ne sont fiables que lorsque l’outil reste ouvert.',
       summary:(active,next)=>active?`${active} en cours${next?` · prochain dans ${next}`:''}`:(next?`Prochain événement dans ${next}`:'Aucun événement en cours'),
@@ -60,7 +60,7 @@
       intro:'Condiciones actuales y próximas del feed oficial de Embark. Las horas se muestran en la zona horaria de tu dispositivo.',
       region:'REGIÓN DEL SERVIDOR',lead:'RECORDATORIO',active:'AHORA ACTIVOS',upcoming:'A CONTINUACIÓN',source:'Fuente: feed oficial de Embark',localSource:'Fuente: datos locales de respaldo; comprueba su vigencia',official:'RESUMEN OFICIAL',closePanel:'CERRAR EVENTOS',
       remind:'RECORDAR',remembered:'GUARDADO',noneActive:'No hay condiciones de mapa activas.',noneUpcoming:'No hay próximos eventos en los datos cargados.',
-      activeFor:'quedan',startsIn:'en',major:'CONDICIÓN PRINCIPAL',minor:'CONDICIÓN SECUNDARIA',ends:'Fin',starts:'Inicio',leadOption:n=>`${n} min antes`,originalNote:'Los nombres no traducidos proceden del feed en inglés de Embark.',
+      activeFor:'quedan',startsIn:'en',major:'CONDICIÓN PRINCIPAL',minor:'CONDICIÓN SECUNDARIA',ends:'Fin',starts:'Inicio',leadOption:n=>`${n} min antes`,translationNote:'Traducciones editoriales. Pueden faltar algunos nombres nuevos.',unknownCondition:'Condición sin traducción',unknownMap:'Mapa sin traducción',
       loadError:'No se pudieron cargar los datos. Consulta el resumen oficial.',stale:'El calendario cargado podría estar desactualizado. Consulta el resumen oficial.',
       reminderSaved:'Recordatorio guardado. El archivo de calendario permite recibir un aviso incluso con la herramienta cerrada.',notificationGranted:'También se muestra un aviso mientras la herramienta está abierta.',notificationLimited:'Los avisos del navegador solo son fiables mientras la herramienta está abierta.',
       summary:(active,next)=>active?`${active} en curso${next?` · siguiente en ${next}`:''}`:(next?`Próximo evento en ${next}`:'No hay eventos en curso'),
@@ -71,7 +71,7 @@
       intro:'Condizioni attuali e future dal feed ufficiale di Embark. Gli orari seguono il fuso del dispositivo.',
       region:'REGIONE DEL SERVER',lead:'PROMEMORIA',active:'IN CORSO',upcoming:'PROSSIMAMENTE',source:'Fonte: feed ufficiale di Embark',localSource:'Fonte: dati locali di riserva; verifica che siano aggiornati',official:'PANORAMICA UFFICIALE',closePanel:'CHIUDI EVENTI',
       remind:'RICORDAMI',remembered:'SALVATO',noneActive:'Nessuna condizione della mappa è attiva.',noneUpcoming:'Nessun evento futuro nei dati caricati.',
-      activeFor:'ancora',startsIn:'tra',major:'CONDIZIONE PRINCIPALE',minor:'CONDIZIONE SECONDARIA',ends:'Fine',starts:'Inizio',leadOption:n=>`${n} min prima`,originalNote:'I nomi non tradotti provengono dal feed in inglese di Embark.',
+      activeFor:'ancora',startsIn:'tra',major:'CONDIZIONE PRINCIPALE',minor:'CONDIZIONE SECONDARIA',ends:'Fine',starts:'Inizio',leadOption:n=>`${n} min prima`,translationNote:'Traduzioni redazionali. Alcuni nomi nuovi potrebbero mancare.',unknownCondition:'Condizione senza traduzione',unknownMap:'Mappa senza traduzione',
       loadError:'Impossibile caricare i dati. Consulta la panoramica ufficiale.',stale:'Il calendario caricato potrebbe non essere aggiornato. Consulta la panoramica ufficiale.',
       reminderSaved:'Promemoria salvato. Il file di calendario può avvisarti anche con lo strumento chiuso.',notificationGranted:'Viene mostrato anche un avviso mentre lo strumento è aperto.',notificationLimited:'Gli avvisi del browser sono affidabili solo con lo strumento aperto.',
       summary:(active,next)=>active?`${active} in corso${next?` · prossimo tra ${next}`:''}`:(next?`Prossimo evento tra ${next}`:'Nessun evento in corso'),
@@ -149,7 +149,13 @@
     return {active,upcoming};
   }
 
-  const eventLabel=(raw,field)=>window.RFTDataLabels?.value(raw,field,language())||raw;
+  const properMapNames=new Set(['Stella Montis','Riven Tides']);
+  function eventLabel(raw,field){
+    const locale=language();
+    if(locale==='en'||(field==='map'&&properMapNames.has(raw)))return raw;
+    const translated=window.RFTDataLabels?.translation(raw,locale);
+    return translated||(field==='map'?copy().unknownMap:copy().unknownCondition);
+  }
 
   function card(event,active){
     const c=copy(),key=eventKey(event),saved=readReminders().some(item=>item.key===key);
@@ -158,7 +164,7 @@
     const condition=eventLabel(event.conditionName,'condition');
     const map=eventLabel(event.mapDisplayName,'map');
     return `<article class="live-event-card ${active?'is-active':''} ${event.type==='major'?'is-major':''}">
-      <div class="live-event-copy"><strong${language()!=='en'&&condition===event.conditionName?' lang="en"':''}>${escapeHtml(condition)}</strong><span>${escapeHtml(map)}</span><small>${escapeHtml(meta)}</small>
+      <div class="live-event-copy"><strong>${escapeHtml(condition)}</strong><span>${escapeHtml(map)}</span><small>${escapeHtml(meta)}</small>
         <div class="live-event-times" aria-label="${escapeHtml(`${c.starts} / ${c.ends}`)}">
           <div class="live-event-time"><span class="live-event-time-label">${escapeHtml(c.starts)}</span><time datetime="${escapeHtml(startIso)}">${escapeHtml(localTime(event.start))}</time></div>
           <div class="live-event-time"><span class="live-event-time-label">${escapeHtml(c.ends)}</span><time datetime="${escapeHtml(endIso)}">${escapeHtml(localTime(event.end))}</time></div>
@@ -180,8 +186,7 @@
     el('liveEventsActiveTitle').textContent=c.active;
     el('liveEventsUpcomingTitle').textContent=c.upcoming;
     const source=state.source===LOCAL_DATA?c.localSource:c.source;
-    const hasOriginal=c.originalNote&&[...active,...upcoming].some(event=>eventLabel(event.conditionName,'condition')===event.conditionName);
-    el('liveEventsSourceText').textContent=hasOriginal?`${source}. ${c.originalNote}`:source;
+    el('liveEventsSourceText').textContent=c.translationNote?`${source}. ${c.translationNote}`:source;
     el('liveEventsClose').textContent=c.closePanel;
     el('liveEventsAction').textContent=panel.open?c.close:c.open;
     document.querySelector('.live-events-source a').textContent=c.official;

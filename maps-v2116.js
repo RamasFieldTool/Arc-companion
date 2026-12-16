@@ -149,7 +149,7 @@
     const style=document.createElement('link');style.rel='stylesheet';style.href='buried-city-v2.css?v=review-2';style.dataset.buriedCityV2Style='true';document.head.appendChild(style);
   }
   if(document.querySelector('script[data-buried-city-v2-loader]'))return;
-  const script=document.createElement('script');script.src='buried-city-v2.js?v=review-1';script.defer=true;script.dataset.buriedCityV2Loader='true';document.head.appendChild(script);
+  const script=document.createElement('script');script.src='buried-city-v2.js?v=overlay-locales-1';script.defer=true;script.dataset.buriedCityV2Loader='true';document.head.appendChild(script);
 })();
 
 // Dam Battlegrounds V2 review. Extraction layer on the verified RFT base map.
@@ -158,5 +158,5 @@
     const style=document.createElement('link');style.rel='stylesheet';style.href='dam-battlegrounds-v2.css?v=review-1';style.dataset.damBattlegroundsV2Style='true';document.head.appendChild(style);
   }
   if(document.querySelector('script[data-dam-battlegrounds-v2-loader]'))return;
-  const script=document.createElement('script');script.src='dam-battlegrounds-v2.js?v=review-1';script.defer=true;script.dataset.damBattlegroundsV2Loader='true';document.head.appendChild(script);
+  const script=document.createElement('script');script.src='dam-battlegrounds-v2.js?v=overlay-locales-1';script.defer=true;script.dataset.damBattlegroundsV2Loader='true';document.head.appendChild(script);
 })();

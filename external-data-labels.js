@@ -1,6 +1,41 @@
 // Editorial display translations. Raw values/IDs remain unchanged; these are not verified official game terms.
 (()=>{
   const rows={
+    "ARC Raiders official patch/news and cross-checked community blueprint/research references":["Offizielle Meldungen und Patchnotes zu ARC Raiders sowie abgeglichene Community-Quellen zu Bauplänen und Forschung.", "Annonces et notes de mise à jour officielles d’ARC Raiders et sources communautaires recoupées sur les plans et la recherche.", "Noticias y notas oficiales de ARC Raiders y referencias de la comunidad contrastadas sobre planos e investigación.", "Notizie e note ufficiali di ARC Raiders e fonti della community confrontate su progetti e ricerca."],
+    "Sheltered Retreat project, step 1 “Research Topside Living Conditions” rewards this blueprint. Project/source references: Raider Tools and Gamer Guides.":["Belohnung für Schritt 1 des Projekts „Geschützter Rückzugsort“: Lebensbedingungen an der Oberfläche erforschen. Quellen: Raider Tools und Gamer Guides.", "Récompense de l’étape 1 du projet « Refuge protégé » : étudier les conditions de vie à la surface. Sources : Raider Tools et Gamer Guides.", "Recompensa del paso 1 del proyecto «Refugio protegido»: investigar las condiciones de vida en la superficie. Fuentes: Raider Tools y Gamer Guides.", "Ricompensa della fase 1 del progetto «Rifugio protetto»: studiare le condizioni di vita in superficie. Fonti: Raider Tools e Gamer Guides."],
+    "Collector Set DLC only; Embark states this is the only way to obtain the Banjo blueprint.":["Nur im Collector Set DLC. Laut Embark ist dies der einzige Weg an den Banjo-Bauplan.", "Uniquement dans le DLC Collector Set. Selon Embark, c’est le seul moyen d’obtenir le plan du banjo.", "Solo en el DLC Collector Set. Según Embark, es la única forma de conseguir el plano del banjo.", "Solo nel DLC Collector Set. Secondo Embark è l’unico modo per ottenere il progetto del banjo."],
+    "Research Station Lv. 1: 3,000 Research Points + 8 Hornet Drivers. Community loot reports exist, but no exact map/container is verified.":["Forschungsstation Stufe 1: 3.000 Forschungspunkte und 8 Hornissentreiber. Es gibt Beuteberichte, aber keine bestätigte Karte oder Behälterart.", "Station de recherche niv. 1 : 3 000 points de recherche et 8 pilotes de Frelon. Des trouvailles sont rapportées, sans carte ni conteneur confirmé.", "Estación de investigación niv. 1: 3000 puntos de investigación y 8 controladores de avispón. Hay informes de botín, sin mapa ni contenedor confirmado.", "Stazione di ricerca liv. 1: 3.000 punti ricerca e 8 driver di Calabrone. Sono segnalati ritrovamenti, senza mappa o contenitore verificati."],
+    "Embark 2.3.0 broadened the drop pool. Listed containers are community examples, not restrictions.":["Embark hat die möglichen Fundorte mit 2.3.0 erweitert. Die Behälter sind Beispiele aus der Community, keine Einschränkungen.", "Embark a élargi les possibilités de butin en 2.3.0. Les conteneurs cités sont des exemples communautaires, pas des restrictions.", "Embark amplió las fuentes de botín en la versión 2.3.0. Los contenedores citados son ejemplos de la comunidad, no restricciones.", "Embark ha ampliato le possibilità di ritrovamento nella versione 2.3.0. I contenitori indicati sono esempi della community, non limitazioni."],
+    "Random drop reported in Redirection Harvester Payloads. Official 2.3 notes confirm a drop-rate reduction for the Emperor Key blueprint; exact loot conditions are community-tracker data.":["Laut Community Zufallsbeute in der Fracht des Ernters bei Umleitung. Embark bestätigt in den 2.3-Notizen eine geringere Fundrate für den Kaiser-Schlüssel-Bauplan. Die genauen Bedingungen stammen aus dem Community-Tracker.", "Trouvaille aléatoire signalée dans la cargaison du Moissonneur pendant la redirection. Les notes officielles 2.3 confirment un taux réduit pour le plan de la clé de l’Empereur. Les conditions exactes viennent du suivi communautaire.", "Se ha informado de botín aleatorio en la carga del Cosechador durante el desvío. Las notas oficiales de la versión 2.3 confirman una tasa menor para el plano de la llave del Emperador. Las condiciones exactas proceden del rastreador comunitario.", "Ritrovamento casuale segnalato nel carico del Mietitore durante la deviazione. Le note ufficiali della versione 2.3 confermano un tasso ridotto per il progetto della chiave dell’Imperatore. Le condizioni esatte provengono dal registro della community."],
+    "Frozen Trail free Reward Pass level 12, or Research Station Lv. 1: 2,000 Research Points + 10 Rope. Raid-loot reports have no verified map/container.":["Kostenloser Belohnungspass zu Frozen Trail, Stufe 12, oder Forschungsstation Stufe 1: 2.000 Forschungspunkte und 10 Seile. Karte und Behälter für gemeldete Fundorte sind nicht bestätigt.", "Passe de récompenses gratuit de Frozen Trail, niv. 12, ou station de recherche niv. 1 : 2 000 points de recherche et 10 cordes. Ni la carte ni le conteneur des trouvailles signalées ne sont confirmés.", "Pase de recompensas gratuito de Frozen Trail, niv. 12, o estación de investigación niv. 1: 2000 puntos de investigación y 10 cuerdas. Los informes de botín no confirman mapa ni contenedor.", "Pass ricompense gratuito di Frozen Trail, liv. 12, oppure stazione di ricerca liv. 1: 2.000 punti ricerca e 10 corde. Le segnalazioni di bottino non confermano mappa o contenitore."],
+    "Research Station Lv. 1: 3,000 Research Points + 15 Wasp Drivers. Generic scavenging is reported, with no verified map/container.":["Forschungsstation Stufe 1: 3.000 Forschungspunkte und 15 Wespentreiber. Funde wurden gemeldet; Karte und Behälter sind nicht bestätigt.", "Station de recherche niv. 1 : 3 000 points de recherche et 15 pilotes de Guêpe. Des trouvailles sont signalées, sans carte ni conteneur confirmé.", "Estación de investigación niv. 1: 3000 puntos de investigación y 15 controladores de avispa. Hay informes de hallazgos, sin mapa ni contenedor confirmado.", "Stazione di ricerca liv. 1: 3.000 punti ricerca e 15 driver di Vespa. Sono segnalati ritrovamenti, senza mappa o contenitore verificati."],
+    "Research Station Lv. 2: 2,000 Research Points + 3 Steel Cable + 1 Unusable Weapon. Scavenging/container reports conflict; left unconfirmed.":["Forschungsstation Stufe 2: 2.000 Forschungspunkte, 3 Stahlseile und 1 unbrauchbare Waffe. Widersprüchliche Fund- und Behälterangaben bleiben unbestätigt.", "Station de recherche niv. 2 : 2 000 points de recherche, 3 câbles d’acier et 1 arme inutilisable. Les témoignages sur les trouvailles et les conteneurs se contredisent et restent non confirmés.", "Estación de investigación niv. 2: 2000 puntos de investigación, 3 cables de acero y 1 arma inutilizable. Los informes sobre hallazgos y contenedores son contradictorios y siguen sin confirmarse.", "Stazione di ricerca liv. 2: 2.000 punti ricerca, 3 cavi d’acciaio e 1 arma inutilizzabile. Le segnalazioni contrastanti su ritrovamenti e contenitori restano non confermate."],
+    "Research Station Lv. 1: 1,000 Research Points + 8 Steel Cable. Scavenging reports conflict; left unconfirmed.":["Forschungsstation Stufe 1: 1.000 Forschungspunkte und 8 Stahlseile. Widersprüchliche Fundberichte bleiben unbestätigt.", "Station de recherche niv. 1 : 1 000 points de recherche et 8 câbles d’acier. Les témoignages contradictoires sur les trouvailles restent non confirmés.", "Estación de investigación niv. 1: 1000 puntos de investigación y 8 cables de acero. Los informes de hallazgos son contradictorios y siguen sin confirmarse.", "Stazione di ricerca liv. 1: 1.000 punti ricerca e 8 cavi d’acciaio. Le segnalazioni contrastanti sui ritrovamenti restano non confermate."],
+    "First Wave Cache":["Versteck der Ersten Welle", "Cache de la première vague", "Alijo de la primera oleada", "Scorta della prima ondata"],
+    "Harvester Payload":["Fracht des Ernters", "Cargaison du Moissonneur", "Carga del Cosechador", "Carico del Mietitore"],
+    "Harvester":["Ernter", "Moissonneur", "Cosechador", "Mietitore"],
+    "ARC Assessor":["ARC-Prüfer", "Évaluateur ARC", "Evaluador ARC", "Valutatore ARC"],
+    "ARC Surveyor":["ARC-Vermesser", "Arpenteur ARC", "Topógrafo ARC", "Ricognitore ARC"],
+    "Trophy only":["Nur Trophäe", "Trophée uniquement", "Solo trofeo", "Solo trofeo"],
+    "Pendola Pass":["Pendola-Pass", "Col de Pendola", "Paso de Pendola", "Passo di Pendola"],
+    "Redirection":["Umleitung", "Redirection", "Desvío", "Deviazione"],
+    "The Major's Footlocker":["Die Truhe des Majors", "La malle du major", "El baúl del mayor", "Il baule del maggiore"],
+    "Locate the Nomad Camp below the Railyard.":["Finde das Nomadenlager unter dem Rangierbahnhof.", "Trouvez le camp des nomades sous la gare de triage.", "Localiza el campamento nómada bajo la estación de clasificación.", "Trova l’accampamento nomade sotto lo scalo ferroviario."],
+    "Recover the Equatorial Sundial in the camp.":["Berge die Äquatorial-Sonnenuhr im Lager.", "Récupérez le cadran solaire équatorial dans le camp.", "Recupera el reloj solar ecuatorial en el campamento.", "Recupera la meridiana equatoriale nell’accampamento."],
+    "Take the sundial to the top of the church in Old Town.":["Bring die Sonnenuhr hoch zur Kirche in der Altstadt.", "Apportez le cadran solaire en haut de l’église de la vieille ville.", "Lleva el reloj solar a lo alto de la iglesia del casco antiguo.", "Porta la meridiana in cima alla chiesa della città vecchia."],
+    "Hand the sundial over to the Nomadic Envoy.":["Übergib die Sonnenuhr dem nomadischen Gesandten.", "Remettez le cadran solaire à l’émissaire nomade.", "Entrega el reloj solar al emisario nómada.", "Consegna la meridiana all’inviato nomade."],
+    "Scan a crashed ARC Probe and an ARC Courier.":["Scanne je eine abgestürzte ARC-Sonde und einen ARC-Kurier.", "Scannez une sonde ARC écrasée et un coursier ARC.", "Escanea una sonda ARC estrellada y un mensajero ARC.", "Scansiona una sonda ARC precipitata e un corriere ARC."],
+    "Locate a gondola prototype and install the four required components at one location only.":["Finde einen Gondelprototyp und verbaue die vier geforderten Teile an einem einzigen Standort.", "Trouvez un prototype de gondole et installez les quatre composants requis au même endroit.", "Localiza un prototipo de góndola e instala los cuatro componentes en un solo lugar.", "Trova un prototipo di cabina e installa i quattro componenti richiesti in un solo luogo."],
+    "Activate that gondola prototype.":["Aktiviere diesen Gondelprototyp.", "Activez ce prototype de gondole.", "Activa ese prototipo de góndola.", "Attiva quel prototipo di cabina."],
+    "In Spaceport, head to the Water Towers.":["Gehe im Spaceport zu den Wassertürmen.", "Au spatioport, rejoignez les châteaux d’eau.", "En el espaciopuerto, dirígete a las torres de agua.", "Nello spazioporto, raggiungi le torri dell’acqua."],
+    "Use the camera for the security booth, reinforced bus and breach in the wall.":["Fotografiere das Sicherheitshäuschen, den verstärkten Bus und die Mauerlücke.", "Photographiez la guérite de sécurité, le bus renforcé et la brèche dans le mur.", "Fotografía la garita de seguridad, el autobús reforzado y la brecha en el muro.", "Fotografa la garitta di sicurezza, l’autobus rinforzato e la breccia nel muro."],
+    "Photograph the security room of the Arrival Building.":["Fotografiere den Sicherheitsraum im Ankunftsgebäude.", "Photographiez la salle de sécurité du bâtiment des arrivées.", "Fotografía la sala de seguridad del edificio de llegadas.", "Fotografa la sala di sicurezza dell’edificio degli arrivi."],
+    "At the Launch Towers, photograph Port A, the control room and the launch platform.":["Fotografiere an den Starttürmen Hafen A, den Kontrollraum und die Startplattform.", "Aux tours de lancement, photographiez le port A, la salle de contrôle et la plateforme de lancement.", "En las torres de lanzamiento, fotografía el puerto A, la sala de control y la plataforma de lanzamiento.", "Alle torri di lancio, fotografa il porto A, la sala di controllo e la piattaforma di lancio."],
+    "Industrial Espionage":["Industriespionage", "Espionnage industriel", "Espionaje industrial", "Spionaggio industriale"],
+    "Test Case":["Testtasche", "Expérimentation", "Caso de prueba", "Caso di prova"],
+    "Greasing Her Palms":["Hände gerieben", "Graisser la patte", "Untando la mano", "Mani unte"],
+    "Sparks Fly":["Fliegende Funken", "Pluie d'étincelles", "Las chispas vuelan", "Volano scintille"],
+    "Worth Your Salt":["Dein Geld wert", "Une pincée de sel", "Con su sal y pimienta", "Vale ogni granello di sale"],
     'ARC':['ARC','ARC','ARC','ARC'],
     'Exodus':['Exodus','Exodus','Exodus','Exodus'],
     'Electrical':['Elektrobereiche','Zones électriques','Zonas eléctricas','Zone elettriche'],
@@ -52,11 +87,57 @@
     'Rare':['Selten','Rare','Raro','Raro'],
     'Epic':['Episch','Épique','Épico','Epico'],
     'Legendary':['Legendär','Légendaire','Legendario','Leggendario'],
+    'Locked Gate':['Verschlossenes Tor','Porte verrouillée','Puerta cerrada','Cancello chiuso'],
     'Night Raid':['Nacht-Raid','Raid nocturne','Raid nocturno','Raid notturno'],
     'Electromagnetic Storm':['Elektromagnetischer Sturm','Tempête électromagnétique','Tormenta electromagnética','Tempesta elettromagnetica'],
     'Hidden Bunker':['Versteckter Bunker','Bunker caché','Búnker oculto','Bunker nascosto'],
     'Hurricane':['Hurrikan','Ouragan','Huracán','Uragano'],
     'Cold Snap':['Kälteeinbruch','Vague de froid','Ola de frío','Ondata di freddo'],
+    'ARC Frigate':['ARC-Fregatte', 'Frégate ARC', 'Fragata ARC', 'Fregata ARC'],
+    'Beachcombing':['Strandsuche', 'Fouille de plage', 'Búsqueda en la playa', 'Ricerca sulla spiaggia'],
+    'Bird City':['Vogelstadt', 'Ville des oiseaux', 'Ciudad de las aves', 'Città degli uccelli'],
+    'Ceasefire':['Waffenruhe', 'Cessez-le-feu', 'Alto el fuego', 'Cessate il fuoco'],
+    'Close Scrutiny':['Unter genauer Beobachtung', 'Sous haute surveillance', 'Bajo estrecha vigilancia', 'Sotto stretta sorveglianza'],
+    'Harvester':['Ernter', 'Moissonneur', 'Cosechador', 'Mietitore'],
+    'Launch Tower Loot':['Beute am Startturm', 'Butin de la tour de lancement', 'Botín de la torre de lanzamiento', 'Bottino della torre di lancio'],
+    'Matriarch':['Matriarchin', 'Matriarche', 'Matriarca', 'Matriarca'],
+    'Prospecting Probes':['Erkundungssonden', 'Sondes de prospection', 'Sondas de prospección', 'Sonde di prospezione'],
+    'Redirection':['Umleitung', 'Redirection', 'Redirección', 'Reindirizzamento'],
+    'Snowblind':['Schneeblindheit', 'Cécité des neiges', 'Ceguera de la nieve', 'Cecità da neve'],
+    'Uncovered Caches':['Freigelegte Verstecke', 'Caches découvertes', 'Alijos descubiertos', 'Nascondigli scoperti'],
+    "North Complex Elevator":["Aufzug im Nordkomplex", "Ascenseur du complexe nord", "Ascensor del complejo norte", "Ascensore del complesso nord"],
+    "Central Swamp Lift":["Aufzug im zentralen Sumpf", "Monte-charge du marais central", "Montacargas del pantano central", "Montacarichi della palude centrale"],
+    "Water Treatment Elevator":["Aufzug an der Wasseraufbereitung", "Ascenseur du traitement des eaux", "Ascensor de la planta de tratamiento de aguas", "Ascensore dell’impianto di trattamento delle acque"],
+    "Red Lakes Balcony Lift":["Balkonaufzug an den Roten Seen", "Monte-charge du balcon des Lacs rouges", "Montacargas del balcón de los Lagos Rojos", "Montacarichi del balcone dei Laghi Rossi"],
+    "Sunroof Hatch":["Dachluke", "Trappe du toit ouvrant", "Escotilla del techo solar", "Botola del tettuccio"],
+    "Pump House Hatch":["Luke am Pumpenhaus", "Trappe de la station de pompage", "Escotilla de la estación de bombeo", "Botola della stazione di pompaggio"],
+    "Good Old Baron's Hatch":["Luke beim guten alten Baron", "Trappe du bon vieux Baron", "Escotilla del bueno de Barón", "Botola del buon vecchio Barone"],
+    "Red Lakes Hatch":["Luke an den Roten Seen", "Trappe des Lacs rouges", "Escotilla de los Lagos Rojos", "Botola dei Laghi Rossi"],
+    "Sentinel – The Breach":["Sentinel – Die Bresche", "Sentinel – La Brèche", "Sentinel – La Brecha", "Sentinel – La Breccia"],
+    "Sentinel – Blue Staircase":["Sentinel – Blaue Treppe", "Sentinel – Escalier bleu", "Sentinel – Escalera azul", "Sentinel – Scala blu"],
+    "Sentinel – Broken Walkway":["Sentinel – Beschädigter Steg", "Sentinel – Passerelle brisée", "Sentinel – Pasarela rota", "Sentinel – Passerella rotta"],
+    "Sentinel – Freeway":["Sentinel – Autobahn", "Sentinel – Autoroute", "Sentinel – Autopista", "Sentinel – Autostrada"],
+    "Western Station":[null, null, null, "Stazione ovest"],
+    "Southern Station":[null, null, null, "Stazione sud"],
+    "Eastern Station":[null, null, null, "Stazione est"],
+    "Northern Station":[null, null, null, "Stazione nord"],
+    "Train Station Hatch":[null, null, null, "Botola della stazione ferroviaria"],
+    "Collapsed Supermarket Hatch":[null, null, null, "Botola del supermercato crollato"],
+    "Highway Overpass Hatch":[null, null, null, "Botola del cavalcavia"],
+    "Old Town Hatch":[null, null, null, "Botola del centro storico"],
+    "Community data: random Bastion or Bombardier spawn.":[null, null, null, "Dati della comunità: possibile comparsa casuale di un Bastion o di un Bombardier."],
+    "Community data: randomized large ground ARC in this patrol area.":[null, null, null, "Dati della comunità: possibile comparsa casuale di un ARC terrestre di grandi dimensioni in questa zona di pattuglia."],
+    "Community data: reported Bombardier by the parking garage.":[null, null, null, "Dati della comunità: Bombardier segnalato vicino al parcheggio coperto."],
+    "Community data: reported Leaper spawn.":[null, null, null, "Dati della comunità: punto di comparsa segnalato per un Leaper."],
+    "Community data: Bastion reported roaming this area.":[null, null, null, "Dati della comunità: un Bastion è stato segnalato in movimento nella zona."],
+    "Community data: elevated outcrop northwest of The Breach.":[null, null, null, "Dati della comunità: sporgenza elevata a nord-ovest della Breccia."],
+    "Community data: possible spawn above the blue staircase.":[null, null, null, "Dati della comunità: possibile comparsa sopra la scala blu."],
+    "Community data: possible spawn on the broken walkway.":[null, null, null, "Dati della comunità: possibile comparsa sulla passerella rotta."],
+    "Community data: possible spawn on the underside of the freeway.":[null, null, null, "Dati della comunità: possibile comparsa sul lato inferiore dell’autostrada."],
+    "Randomized spawn: Bastion or Bombardier.":[null, null, null, "Comparsa casuale: Bastion o Bombardier."],
+    "Randomized major ground ARC; patrol area in the park.":[null, null, null, "Comparsa casuale di un ARC terrestre di grandi dimensioni; zona di pattuglia nel parco."],
+    "Sentinels can spawn on the underside of the freeway.":[null, null, null, "I Sentinel possono comparire sul lato inferiore dell’autostrada."],
+    'Pendola Pass':['Pendola-Pass', 'Col de Pendola', 'Paso de Pendola', 'Passo di Pendola'],
     'Dam Battlegrounds':['Damm-Schlachtfelder','Champ de bataille du barrage','Campos de batalla de la presa','Campi di battaglia della diga'],
     'Spaceport':['Raumhafen','Spatioport','Espaciopuerto','Spazioporto'],
     'The Spaceport':['Raumhafen','Spatioport','Espaciopuerto','Spazioporto'],
@@ -68,8 +149,11 @@
   const index={de:0,fr:1,es:2,it:3};
   const pending=new Set();
   function language(){return localStorage.getItem('arcUiLanguage')||localStorage.getItem('arcLang')||'en'}
+  const translation=(raw,locale=language())=>Object.hasOwn(rows,raw)?rows[raw][index[locale]]:undefined;
   function value(raw,field='',locale=language()){
     if(typeof raw!=='string'||locale==='en')return raw;
+    const direct=translation(raw,locale);
+    if(direct)return direct;
     if(raw.includes(' / '))return raw.split(' / ').map(part=>value(part,field,locale)).join(' / ');
     if(raw==='Any'){
       const conditions=['Keine besondere Bedingung','Aucune condition particulière','Sin condición especial','Nessuna condizione particolare'];
@@ -77,9 +161,7 @@
       return (field==='condition'?conditions:any)[index[locale]]||raw;
     }
     if(raw==='Stella Montis'||raw==='Riven Tides'||raw==='Exodus')return raw;
-    const label=rows[raw]?.[index[locale]];
-    if(label)return label;
     pending.add(`${locale}:${field}:${raw}`);return raw;
   }
-  window.RFTDataLabels={value,language,untranslated:()=>[...pending].sort()};
+  window.RFTDataLabels={value,translation,language,untranslated:()=>[...pending].sort()};
 })();

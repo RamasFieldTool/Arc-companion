@@ -10,10 +10,11 @@ try{
 const page=await browser.newPage({viewport:{width:430,height:932},isMobile:true,hasTouch:true});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:'+server.address().port+'/');
-await page.evaluate(data=>{
-document.body.innerHTML='<div id="outpostAmplifiedHost"></div>';
-window.RFTAmplified={data,familyName:id=>id,materialName:id=>id,ready:Promise.resolve(data)};
-},data);
+await page.route('**/catalog-data/amplified-variants.json?*',route=>route.fulfill({json:data}));
+await page.evaluate(()=>{document.body.innerHTML='<div id="outpostAmplifiedHost"></div>'});
+await page.addScriptTag({path:'weapon-copy.js'});
+await page.addScriptTag({path:'amplified-search.js'});
+assert.equal(await page.evaluate(async()=>!!(await window.RFTAmplified.ready)),true);
 await page.addScriptTag({path:'amplified-planner-v15.js'});
 await page.waitForSelector('#rftAmplifiedPlanner select');
 assert.equal(await page.locator('#rftAmplifiedPlanner select option').count(),15);
@@ -28,7 +29,7 @@ if(await first.count()){
   assert(Array.isArray(saved.hairpin));
   assert(saved.hairpin.length>0);
 }
-await page.evaluate(()=>{localStorage.setItem('arcUiLanguage','fr');window.dispatchEvent(new Event('arc-language-change'))});
+await page.evaluate(()=>{localStorage.setItem('arcUiLanguage','fr');document.documentElement.lang='fr';window.dispatchEvent(new Event('arc-language-change'))});
 assert.equal(await page.locator('#rftAmplifiedPlanner h3').textContent(),'Améliorer les armes');
 assert.equal(await page.locator('#rftAmplifiedPlanner select').inputValue(),'hairpin');
 await page.evaluate(()=>{window.RFTNextRaidGoals={addMissingItems:rows=>({saved:true,added:rows.length,alreadySaved:0})}});
@@ -39,14 +40,14 @@ assert((await raid.textContent()).includes('Ajouté')||(await raid.textContent()
 
 // Exercise every newly corroborated upgrade, research cost, persistence and raid handoff.
 for(const [family,perk,material] of [
-  ['osprey','ergonomicbolt','fluted_rotor_core'],
-  ['jupiter','ergonomicbolt','fluted_rotor_core'],
-  ['rascal','incendiarygrenades','fossilized_lightning'],
-  ['hullcracker','incendiarygrenades','fossilized_lightning']
+  ['osprey','ergonomicbolt','Noyau de rotor cannelé'],
+  ['jupiter','ergonomicbolt','Noyau de rotor cannelé'],
+  ['rascal','incendiarygrenades','Foudre fossilisée'],
+  ['hullcracker','incendiarygrenades','Foudre fossilisée']
 ]){
   await page.locator('#rftAmplifiedPlanner select').selectOption(family);
   const selector='#rftAmplifiedPlanner fieldset label';
-  const choice=page.locator(selector).filter({hasText:family==='osprey'||family==='jupiter'?'Ergonomic Bolt':'Incendiary Rounds'});
+  const choice=page.locator(selector).filter({hasText:family==='osprey'||family==='jupiter'?'Culasse ergonomique':'Munitions incendiaires'});
   assert.equal(await choice.count(),1, family+' perk missing');
   const checkbox=choice.locator('input');
   assert.equal(await checkbox.isDisabled(),false, family+' perk unexpectedly locked');
@@ -56,8 +57,8 @@ for(const [family,perk,material] of [
   assert((await page.locator('#rftAmplifiedPlanner ul').first().textContent()).includes(material));
 }
 await page.locator('#rftAmplifiedPlanner select').selectOption('equalizer');
-assert.equal(await page.locator('#rftAmplifiedPlanner fieldset').getByText('Anti Shield').count(),0);
-assert((await page.locator('#rftAmplifiedPlanner').textContent()).includes('Anti Shield'));
+assert.equal(await page.locator('#rftAmplifiedPlanner fieldset').getByText('Anti-bouclier').count(),0);
+assert((await page.locator('#rftAmplifiedPlanner').textContent()).includes('Anti-bouclier'));
 
 
 // Regression: invalid combinations are disabled, reset clears only this weapon,

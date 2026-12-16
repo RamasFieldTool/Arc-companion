@@ -142,12 +142,10 @@
     if(currentUi==='fr'){
       setText('#supplyDrawerSummary','Afficher les besoins et le stock');setText('#supplyDrawerAction','OUVRIR');setText('#supplyDrawerClose','FERMER LES BESOINS');
       setText('#itemsDrawerTitle','RECHERCHE D’OBJETS');setText('#itemsDrawerSummary','Rechercher un objet ou un matériau');setText('#itemsDrawerAction','OUVRIR');setText('#itemsSearchLabel','OBJET OU MATÉRIAU');setText('#itemsDrawerClose','FERMER LA RECHERCHE');
-      setText('#spawnMapSelectLabel','Choisir une carte');setText('#mapLayersLabel','COUCHES DE CARTE');setText('#layerRaidersLabel','SPAWNS DE RAIDERS');setText('#layerWeaponCasesLabel','CAISSES D’ARMES');if(document.getElementById('spawnViewport')?.dataset.map!=='spaceport'){setText('#spawnPendingTitle','Carte prête');setText('#spawnPendingBody','Activez une couche pour afficher des informations.');}
       setText('#communityCreditKicker','COMMUNAUTÉ // MERCI');setText('#firstTestersLabel','LES PREMIERS TESTEURS');setText('#communityCreditLink','GROUPE SUR FACEBOOK');
     }else if(currentUi==='es'){
       setText('#supplyDrawerSummary','Mostrar necesidades e inventario');setText('#supplyDrawerAction','ABRIR');setText('#supplyDrawerClose','CERRAR NECESIDADES');
       setText('#itemsDrawerTitle','BÚSQUEDA DE OBJETOS');setText('#itemsDrawerSummary','Buscar objeto o material');setText('#itemsDrawerAction','ABRIR');setText('#itemsSearchLabel','OBJETO O MATERIAL');setText('#itemsDrawerClose','CERRAR BÚSQUEDA');
-      setText('#spawnMapSelectLabel','Elegir mapa');setText('#mapLayersLabel','CAPAS DEL MAPA');setText('#layerRaidersLabel','APARICIONES DE RAIDERS');setText('#layerWeaponCasesLabel','CAJAS DE ARMAS');if(document.getElementById('spawnViewport')?.dataset.map!=='spaceport'){setText('#spawnPendingTitle','Mapa listo');setText('#spawnPendingBody','Activa una capa del mapa para mostrar información.');}
       setText('#communityCreditKicker','COMUNIDAD // GRACIAS');setText('#firstTestersLabel','LOS PRIMEROS TESTERS');setText('#communityCreditLink','GRUPO EN FACEBOOK');
     }
   }

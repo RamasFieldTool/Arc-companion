@@ -28,3 +28,20 @@ assert(fs.readFileSync('collapsible-core-v1306.js','utf8').includes('planning-bo
 assert(fs.readFileSync('planning-bootstrap.js','utf8').includes('planning-core.js?v=v16-muse-followup-1'));
 assert(fs.readFileSync('planning-bootstrap.js','utf8').includes('planning-ui.js?v=quests-shortcut-1'));
 console.log('PASS: versioned loader chain and backup prevent stale planning code on existing installations');
+
+const integration=JSON.parse(fs.readFileSync('catalog-data/amplified-variants.json')).testIntegration;
+vm.runInNewContext(fs.readFileSync('weapon-copy.js','utf8'),context);
+const copy=window.RFTWeaponCopy;
+for(const language of ['de','fr','es','it']){
+  assert.notEqual(copy.label('Amplified',language),'Amplified');
+  for(const {name} of [...integration.nodes,...integration.research,...integration.unresolved]){
+    assert.notEqual(copy.label(name,language),name,`Untranslated amplified label: ${language} ${name}`);
+  }
+  for(const row of integration.research)assert.notEqual(copy.task(row,language),row.tasks.en,`Untranslated research objective: ${language} ${row.id}`);
+  for(const [id,item] of Object.entries(data.materials)){
+    const localized=copy.item(id,language)||item.name[language];
+    assert(localized&&localized!==item.name.en,`Untranslated planner material: ${language} ${id}`);
+  }
+}
+for(const goal of JSON.parse(fs.readFileSync('goals.json')))for(const language of ['de','en','fr','es','it'])assert(goal[language],`Missing goal label: ${goal.id} ${language}`);
+console.log('PASS five-language weapon, amplification, research and workshop labels');

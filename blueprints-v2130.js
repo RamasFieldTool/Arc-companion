@@ -38,7 +38,8 @@
   const tr=k=>(T[lang()]||T.en)[k];
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function save(){localStorage.setItem(KEY,JSON.stringify([...learned]));}
-  function primary(x){const source=typeof itemById==='function'?itemById(x.id.replaceAll('-','_')+'_blueprint'):null;return x['name_'+lang()]||source?.name?.[lang()]||x.name_en||x.name_de||x.name||x.id;}
+  function catalogId(x){return x.id==='aphelion-rifle'?'aphelion_blueprint':x.id.replaceAll('-','_')+'_blueprint';}
+  function primary(x){const source=typeof itemById==='function'?itemById(catalogId(x)):null;return x['name_'+lang()]||source?.name?.[lang()]||x.name_en||x.name_de||x.name||x.id;}
   function secondary(x){return tr('plan');}
   function value(z,k){if(k==='condition'&&z==='Any major map condition')return MAJOR_CONDITION[lang()]||MAJOR_CONDITION.en;if(z===true)return tr('yes');if(z===false)return tr('no');return z===null||z===undefined?tr('unknown'):(window.RFTDataLabels?.value(z,k)||z);}
 
@@ -102,7 +103,7 @@
       return(!q||hay.includes(q))&&(filter==='all'||(filter==='learned')===learned.has(x.id));
     });
 
-    $('blueprintList').innerHTML=rows.map(x=>`<div class="blueprint-entry ${learned.has(x.id)?'is-learned':''}"><button class="blueprint-row ${learned.has(x.id)?'is-learned':''}" data-id="${esc(x.id)}" type="button"><span class="blueprint-check">${learned.has(x.id)?'✓':'○'}</span><span><b>${window.RFTItemImages.label(x.id.replaceAll('-','_')+'_blueprint',primary(x))}</b><small>${esc(secondary(x))}</small></span></button>${info(x)}</div>`).join('')||`<p class="muted">${tr('none')}</p>`;
+    $('blueprintList').innerHTML=rows.map(x=>`<div class="blueprint-entry ${learned.has(x.id)?'is-learned':''}"><button class="blueprint-row ${learned.has(x.id)?'is-learned':''}" data-id="${esc(x.id)}" type="button"><span class="blueprint-check">${learned.has(x.id)?'✓':'○'}</span><span><b>${window.RFTItemImages.label(catalogId(x),primary(x))}</b><small>${esc(secondary(x))}</small></span></button>${info(x)}</div>`).join('')||`<p class="muted">${tr('none')}</p>`;
 
     const validIds=new Set(data.map(x=>x.id));
     const n=[...learned].filter(id=>validIds.has(id)).length;
@@ -119,7 +120,7 @@
     drawer?.addEventListener('toggle',()=>{if(drawer.open&&data.length)render();else syncStatic()});
     try{
       const [bp,acq]=await Promise.all([
-        fetch('blueprints.json?v=blueprint-91-20261128-1').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
+        fetch('blueprints.json?v=blueprint-five-locales-1').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
         fetch('blueprint-acquisition-v2130.json?v=blueprint-acquisition-2.3.0-20261205-1').then(r=>r.ok?r.json():({}))
       ]);
       data=bp.map(x=>({...x,acquisition:acq[x.id]||null}));

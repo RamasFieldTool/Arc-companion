@@ -18,7 +18,7 @@ try{
  await page.click('#weaponSave');rows=await page.evaluate(()=>window.RFTPlanning.rows({all:true}));assert.equal(rows.find(r=>r.itemId==='heavy_gun_parts').required,2);
  await page.selectOption('#weaponTo','anvil_amplified');assert(await page.locator('#rftAmplifiedPlanner').isVisible());await page.locator('#rftAmplifiedPlanner fieldset input:not([disabled])').first().check();await page.waitForFunction(()=>document.querySelectorAll('#weaponTotals li[data-item-id]').length>=4);await page.click('#weaponSave');assert.equal(await page.locator('#weaponTotals [data-item-id=amplification_module_mk_iii]').getAttribute('data-quantity'),'1');
  await page.selectOption('#weaponFrom','anvil_amplified');assert.equal(await page.locator('#weaponTotals [data-item-id=amplification_module_mk_iii]').count(),0);assert(await page.locator('#weaponSave').isEnabled());await page.selectOption('#weaponFrom','anvil_i');await page.selectOption('#weaponTo','anvil_amplified');
- await page.reload();await page.waitForFunction(()=>window.RFTPlanning&&window.RFTWeaponPlanner?.data);assert((await page.locator('#weaponSaved').innerText()).includes('Amplified'));assert((await page.evaluate(()=>window.RFTPlanning.rows({all:true}))).some(r=>r.itemId==='amplification_module_mk_iii'));
+ await page.reload();await page.waitForFunction(()=>window.RFTPlanning&&window.RFTWeaponPlanner?.data);assert((await page.locator('#weaponSaved').innerText()).includes('Verstärkt'));assert((await page.evaluate(()=>window.RFTPlanning.rows({all:true}))).some(r=>r.itemId==='amplification_module_mk_iii'));
  await page.locator('#weaponSaved button').first().click();assert.equal(await page.locator('#weaponTo').inputValue(),'anvil_amplified');
  if(width===360){
   const downloadEvent=page.waitForEvent('download');await page.evaluate(()=>document.getElementById('backupExport').click());const download=await downloadEvent;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert(exported.data.rftWeaponPlansV1.anvil.research);assert.equal(exported.data.rftWeaponPlansV1.anvil.to,'anvil_amplified');
@@ -32,6 +32,24 @@ try{
  for(const lang of ['de','en','fr','es','it'])for(const surface of ['light','black']){
   await page.evaluate(({lang,surface})=>{localStorage.setItem('arcUiLanguage',lang);localStorage.setItem('arcLang',lang);document.documentElement.dataset.surface=surface;window.dispatchEvent(new Event('arc-language-change'))},{lang,surface});
   assert(await page.locator('#weaponChoice').isVisible());assert((await page.locator('#weaponPlannerSection h2').textContent()).length>0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+width+' '+lang+' '+surface);
+ }
+ if(width===360){
+  await page.selectOption('#weaponChoice','rattler');
+  await page.selectOption('#weaponTo','rattler_amplified');
+  const expected={de:['Verstärkt','Treibstoffventil-Baugruppe','Verbessertes Nachladen'],en:['Amplified','Propellant Valve Assembly','More Reload'],fr:['Amplifié','Ensemble de vannes de propergol','Rechargement amélioré'],es:['Amplificada','Conjunto de válvulas de propelente','Recarga mejorada'],it:['Potenziata','Gruppo valvola del propellente','Ricarica migliorata']};
+  const stored=await page.evaluate(()=>localStorage.getItem('rftWeaponPlansV1'));
+  for(const [language,[tier,material,option]] of Object.entries(expected)){
+   await page.evaluate(lang=>{localStorage.setItem('arcUiLanguage',lang);document.documentElement.dataset.uiLanguage=lang;window.dispatchEvent(new Event('arc-language-change'))},language);
+   await page.locator('#rftAmplifiedPlanner label').filter({hasText:option}).locator('input').check();
+   assert.equal(await page.locator('#weaponTo option:checked').textContent(),tier);
+   assert((await page.locator('#weaponSaved button').first().textContent()).endsWith(tier));
+   await page.waitForFunction(()=>document.querySelector('#weaponTotals [data-item-id="propellant_valve_assembly"]')?.dataset.quantity==='2');
+   const row=page.locator('#weaponTotals [data-item-id="propellant_valve_assembly"]');
+   assert((await row.innerText()).includes('2 × '+material));
+   if(language!=='en')assert(!(await row.innerText()).includes('Propellant Valve Assembly'));
+   await page.locator('#rftAmplifiedPlanner label').filter({hasText:option}).locator('input').uncheck();
+  }
+  assert.equal(await page.evaluate(()=>localStorage.getItem('rftWeaponPlansV1')),stored);
  }
  // Search/filter and empty-result recovery.
  await page.locator('#weaponPlannerBody input[type=search]').fill('zzzzzzzz');assert.equal(await page.locator('#weaponChoice option').count(),0);await page.locator('#weaponPlannerBody input[type=search]').fill('');assert.equal(await page.locator('#weaponChoice option').count(),26);

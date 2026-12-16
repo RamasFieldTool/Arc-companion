@@ -1,0 +1,24 @@
+# V16 localisation: five selectable languages
+This changes display text only. It does not change game mechanics, sources, stable IDs, backup format, quantities or player progress. New text is a tool translation unless independently verified in the game. Proper names such as Anvil and Rattler, as well as creator-chosen titles and credits, retain their identity.
+
+## Fixed here
+- Weapon tiers, current and saved plan labels and material totals use the selected UI language. Four Frozen Trail materials with copied English values use a shared presentation dictionary in the planner, item search and Amplification views.
+- Amplification option and research titles use the same dictionary in the planner, Outpost and item uses. The two known copied English research objectives have translations without changing the numeric requirements or omitting the caveat.
+- The eight built-in workshop/Stash goal names are present in all five languages.
+
+- All 91 blueprint names have bundled DE/EN/FR/ES/IT labels, independent of catalog availability. References use the repository's 588-record item snapshot for 82 matches and descriptive labels for the other nine; only the Aphelion lookup alias is changed, not its learned-state ID. The compound condition helper now translates Locked Gate without changing stable event fields.
+
+- All 58 names in the bundled emergency item list now have all five locales. The existing in-project item snapshot covers 51 of these FR/ES/IT names; seven use descriptive tool translations. Numeric item data are unchanged. The 26 distinct legacy usage notes now have presentation translations; raw source text is retained.
+
+- The ten distinct bundled blueprint acquisition notes and eleven existing supplemental quest objectives now display in all five languages. Objective IDs still hash the original unmodified data. No objectives were added where the source has none.
+
+## Still to audit
+The screenshots and regressions cover only the named flows, not all runtime content. Coverage of missing upstream quest objectives is a separate data issue. Map labels, community catalog rows and timed feeds need separate audits. A missing localised field or identical spelling is a review flag, not proof of an error (for example, proper names can match across languages). Do not replace missing gameplay facts or claim a descriptive translation is the official game term.
+
+### Live map conditions
+
+The local schedule and the 16 December 2026 live schedule had 18 distinct condition names between them. All have localized display names; these are editorial translations, not claims about strings in the game client. New names not in the glossary get a localized missing-translation label in non-English views rather than silently displaying English. Reminder identity, feed records and schedules still use their original identifiers and timestamps. Stella Montis and Riven Tides are shown as proper names. Sources: bundled `live-events.json`, the published `live-events-data` branch, and [Embark's map conditions page](https://arcraiders.com/map-conditions).
+
+The shared map view now owns its five-language selector, status, marker descriptions, attribution labels and correction-email draft instead of letting global FR/ES replacements overwrite the view. Map IDs, coordinates, source URLs and illustration images are unchanged. Map-specific overlays and labels printed into images are separate surfaces and are not claimed as complete.
+
+Dam Battlegrounds and Buried City now localize the layer controls in Italian instead of falling back to German. Dam's untranslated extraction names and descriptive ARC locations use editorial equivalents; Italian also has the existing Buried City station, hatch and marker notes. These are presentation changes only. Coordinates, source metadata, IDs and verification status are unchanged.

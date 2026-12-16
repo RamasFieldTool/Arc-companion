@@ -72,9 +72,16 @@ try {
    await page.locator('#spawnExpand').click();
    await page.locator('#layerRaiders').click();await page.locator('#spawnMarkers .spawn-marker').first().click();
    const mapReport=page.locator('#spawnSelected .spawn-selected-report');await expect(mapReport).toBeVisible();
-   const mapDraft=await mapReport.evaluate(a=>decodeURIComponent(a.href));
-   if(!mapDraft.startsWith('mailto:ramasfieldtool@proton.me?')||!mapDraft.includes('stella-montis-upper')||!mapDraft.includes('Suggested correction')||!mapDraft.includes('Source or evidence'))throw Error('Map correction draft is missing map/marker context or correction/source prompts');
-   await expect(page.locator('#spawnSelected small')).toContainText(/Nothing is sent or stored automatically|Nichts wird automatisch gesendet oder gespeichert/);
+   const mapDraft=new URL(await mapReport.getAttribute('href'));
+   const subject=mapDraft.searchParams.get('subject');
+   const body=mapDraft.searchParams.get('body');
+   const markerLabel=await page.locator('#spawnMarkers .spawn-marker').first().getAttribute('aria-label');
+   const markerId=markerLabel?.match(/^Possibile punto di partenza (.+)$/)?.[1];
+   if(!markerId||mapDraft.protocol!=='mailto:'||mapDraft.pathname!=='ramasfieldtool@proton.me'||
+     subject!==`Correzione della mappa: stella-montis-upper ${markerId}`||
+     !body?.includes('(stella-montis-upper)')||!body.includes(`Indicatore: ${markerId}`)||
+     !body.includes('Correzione proposta:')||!body.includes('Fonte o prova:'))throw Error('Italian map correction draft is missing map/marker context or localized correction/source prompts');
+   await expect(page.locator('#spawnSelected small')).toHaveText('Apre una bozza di posta. Nulla viene inviato o salvato automaticamente.');
    if(await page.evaluate(()=>Object.keys(localStorage).some(key=>/report|submission/i.test(key))))throw Error('Map correction draft persisted report data');
   }
   await page.screenshot({path:`test-artifacts/ui/find-locations-${theme}-${viewport.width}.png`,fullPage:true});

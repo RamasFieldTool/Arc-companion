@@ -42,6 +42,17 @@ try {
     assert.match(await condition.innerText(), /confirmed/i);
     const container = equalizer.locator('.blueprint-info-grid > div').filter({hasText:'Harvester'});
     assert.match(await container.innerText(), /community data/i);
+    await page.locator('#blueprintQ').fill('Advanced Camera');
+    const camera=page.locator('[data-id="advanced-camera"].blueprint-row');
+    await camera.click();
+    const learned=await page.evaluate(()=>localStorage.getItem('arc_blueprints_learned_v1'));
+    assert.deepEqual(JSON.parse(learned),['advanced-camera']);
+    for(const [lang,label] of Object.entries({de:'Erweiterte Kamera',en:'Advanced Camera',fr:'Appareil photo avancé',es:'Cámara avanzada',it:'Fotocamera avanzata'})){
+      await page.evaluate(lang=>{localStorage.setItem('arcUiLanguage',lang);window.dispatchEvent(new Event('arc-language-change'))},lang);
+      await page.locator('#blueprintQ').fill(label);
+      assert.match(await camera.innerText(),new RegExp(label,'i'));
+      assert.equal(await page.evaluate(()=>localStorage.getItem('arc_blueprints_learned_v1')),learned);
+    }
     await context.close();
   }
   assert.deepEqual(errors, [], 'blueprint page should not throw browser errors');

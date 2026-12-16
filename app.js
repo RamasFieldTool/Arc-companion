@@ -128,12 +128,13 @@ const typeDE={
 function tr(k){return T[lang][k]}
 function text(obj){if(typeof obj==='string')return obj;const ui=window.RFTDataLabels?.language()||lang;return obj?.[ui]||obj?.en||obj?.de||''}
 function itemName(i){
+  const localized=window.RFTWeaponCopy?.item(i?.id,window.RFTDataLabels?.language()||lang);if(localized)return localized;
   const original=i?.name?text(i.name):(lang==='de'?(i?.de||i?.en):(i?.en||i?.de))||i?.id||'';
   // Keep stable IDs and saved player data unchanged; correct legacy German display only.
   if(lang==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
 }
-function itemDesc(i){return i?.description?text(i.description):(i?.use||'')}
+function itemDesc(i){return i?.description?text(i.description):(i?.rftUse?text(i.rftUse):i?.use||'')}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
 let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
@@ -680,7 +681,7 @@ async function loadFullCatalog(){
   throw new Error('Catalog source changed repeatedly during pagination');
 }
 
-const MANUAL_CATALOG_SUPPLEMENT_URL='catalog-data/souls-offering-items-2-3-0.json?v=1';
+const MANUAL_CATALOG_SUPPLEMENT_URL='catalog-data/souls-offering-items-2-3-0.json?v=locales-2';
 let manualCatalogSupplementPromise=null;
 async function loadManualCatalogSupplement(){
   if(!manualCatalogSupplementPromise){
@@ -829,7 +830,7 @@ async function boot(){
     restoreCatalogMetadata(cached);
   }
   try{
-    goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
+    goals=await fetch('goals.json?v=weapon-locales-1',{cache:'no-store'}).then(r=>r.json());
     if(cached){
       items=items.map(window.RFTCatalogUpdate.correct);
       items=await mergeManualCatalogItems(items);
@@ -865,9 +866,9 @@ async function boot(){
     console.error(err);
     try{
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
-      items=await fetch('items.json?v=294',{cache:'no-store'}).then(r=>r.json());
+      items=await fetch('items.json?v=offline-item-locales-2',{cache:'no-store'}).then(r=>r.json());
       items=await mergeManualCatalogItems(items);
-      if(!goals.length)goals=await fetch('goals.json?v=v16-stash-1',{cache:'no-store'}).then(r=>r.json());
+      if(!goals.length)goals=await fetch('goals.json?v=weapon-locales-1',{cache:'no-store'}).then(r=>r.json());
       usingFallback=true;
       window.RFTCatalogUseCachedMeta?.('local-fallback',checkedAt);
       saveCatalogCache(items,'local-fallback',checkedAt);

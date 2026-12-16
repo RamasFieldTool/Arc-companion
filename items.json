@@ -9,7 +9,21 @@
     "weight": 0.25,
     "stack": 15,
     "recycle": "2× Gummiteile",
-    "use": "Laserfalle: Feuer/Rauch/Köder/Gas, Mündungsbremse I"
+    "use": "Laserfalle: Feuer/Rauch/Köder/Gas, Mündungsbremse I",
+    "name": {
+      "de": "Kabel",
+      "en": "Wires",
+      "fr": "Câbles",
+      "es": "Cables",
+      "it": "Cavi"
+    },
+    "rftUse": {
+      "de": "Laserfalle: Feuer/Rauch/Köder/Gas, Mündungsbremse I",
+      "en": "Laser trap: fire/smoke/lure/gas, Muzzle Brake I",
+      "fr": "Piège laser : feu/fumée/leurre/gaz, frein de bouche I",
+      "es": "Trampa láser: fuego/humo/señuelo/gas, freno de boca I",
+      "it": "Trappola laser: fuoco/fumo/esca/gas, freno di bocca I"
+    }
   },
   {
     "id": "rubber_parts",
@@ -21,7 +35,21 @@
     "weight": 0.1,
     "stack": 50,
     "recycle": "—",
-    "use": "Ferro, Kettle, Beute-Marke 1, Schildauflader, Stitcher"
+    "use": "Ferro, Kettle, Beute-Marke 1, Schildauflader, Stitcher",
+    "name": {
+      "de": "Gummiteile",
+      "en": "Rubber Parts",
+      "fr": "Pièces en Caoutchouc",
+      "es": "Piezas de goma",
+      "it": "Componenti di gomma"
+    },
+    "rftUse": {
+      "de": "Ferro, Kettle, Beute-Marke 1, Schildauflader, Stitcher",
+      "en": "Ferro, Kettle, Looting Augment 1, Shield Recharger, Stitcher",
+      "fr": "Ferro, Kettle, augmentation de pillage 1, recharge de bouclier, Stitcher",
+      "es": "Ferro, Kettle, aumento de saqueo 1, recargador de escudo, Stitcher",
+      "it": "Ferro, Kettle, potenziamento da saccheggio 1, ricaricatore di scudi, Stitcher"
+    }
   },
   {
     "id": "metal_parts",
@@ -33,7 +61,21 @@
     "weight": 0.1,
     "stack": 50,
     "recycle": "—",
-    "use": "Werfermunition, Hairpin, Schwere Munition, Ferro, Kettle"
+    "use": "Werfermunition, Hairpin, Schwere Munition, Ferro, Kettle",
+    "name": {
+      "de": "Metallteile",
+      "en": "Metal Parts",
+      "fr": "Pièces Métalliques",
+      "es": "Piezas de metal",
+      "it": "Componenti metallici"
+    },
+    "rftUse": {
+      "de": "Werfermunition, Hairpin, Schwere Munition, Ferro, Kettle",
+      "en": "Launcher Ammo, Hairpin, Heavy Ammo, Ferro, Kettle",
+      "fr": "Munitions de lanceur, Hairpin, munitions lourdes, Ferro, Kettle",
+      "es": "Munición de lanzador, Hairpin, munición pesada, Ferro, Kettle",
+      "it": "Munizioni per lanciatore, Hairpin, munizioni pesanti, Ferro, Kettle"
+    }
   },
   {
     "id": "duct_tape",
@@ -45,7 +87,21 @@
     "weight": 0.25,
     "stack": 15,
     "recycle": "3× Stoff",
-    "use": "Stabiler Kolben I, Vertikaler Griff I/II, Abgewinkelter Griff I/II"
+    "use": "Stabiler Kolben I, Vertikaler Griff I/II, Abgewinkelter Griff I/II",
+    "name": {
+      "de": "Isolierband",
+      "en": "Duct Tape",
+      "fr": "Ruban Adhésif",
+      "es": "Cinta Americana",
+      "it": "Nastro adesivo"
+    },
+    "rftUse": {
+      "de": "Stabiler Kolben I, Vertikaler Griff I/II, Abgewinkelter Griff I/II",
+      "en": "Stable Stock I, Vertical Grip I/II, Angled Grip I/II",
+      "fr": "Crosse stable I, poignée verticale I/II, poignée inclinée I/II",
+      "es": "Culata estable I, empuñadura vertical I/II, empuñadura angulada I/II",
+      "it": "Calcio stabile I, impugnatura verticale I/II, impugnatura angolata I/II"
+    }
   },
   {
     "id": "plastic_parts",
@@ -57,7 +113,21 @@
     "weight": 0.1,
     "stack": 50,
     "recycle": "—",
-    "use": "Hairpin, Leichter Schild, Beute-Marke 1, Leichte Aufschlaggranate, Erweitertes Schrotflintenmagazin I"
+    "use": "Hairpin, Leichter Schild, Beute-Marke 1, Leichte Aufschlaggranate, Erweitertes Schrotflintenmagazin I",
+    "name": {
+      "de": "Plastikteile",
+      "en": "Plastic Parts",
+      "fr": "Composants plastiques",
+      "es": "Piezas de plástico",
+      "it": "Componenti plastici"
+    },
+    "rftUse": {
+      "de": "Hairpin, Leichter Schild, Beute-Marke 1, Leichte Aufschlaggranate, Erweitertes Schrotflintenmagazin I",
+      "en": "Hairpin, Light Shield, Looting Augment 1, Light Impact Grenade, Extended Shotgun Mag I",
+      "fr": "Hairpin, bouclier léger, augmentation de pillage 1, grenade légère à impact, chargeur étendu de fusil à pompe I",
+      "es": "Hairpin, escudo ligero, aumento de saqueo 1, granada ligera de impacto, cargador ampliado de escopeta I",
+      "it": "Hairpin, scudo leggero, potenziamento da saccheggio 1, granata leggera a impatto, caricatore esteso per fucile a pompa I"
+    }
   },
   {
     "id": "fabric",
@@ -69,7 +139,21 @@
     "weight": 0.1,
     "stack": 50,
     "recycle": "—",
-    "use": "Verband, Strapazierfähiges Stoffstück, medizinische Objekte und Schilde"
+    "use": "Verband, Strapazierfähiges Stoffstück, medizinische Objekte und Schilde",
+    "name": {
+      "de": "Stoff",
+      "en": "Fabric",
+      "fr": "Tissu",
+      "es": "Tela",
+      "it": "Tessuto"
+    },
+    "rftUse": {
+      "de": "Verband, Strapazierfähiges Stoffstück, medizinische Objekte und Schilde",
+      "en": "Bandage, Durable Cloth, medical items and shields",
+      "fr": "Bandage, tissu résistant, objets médicaux et boucliers",
+      "es": "Vendaje, tela resistente, artículos médicos y escudos",
+      "it": "Benda, tessuto resistente, oggetti medici e scudi"
+    }
   },
   {
     "id": "arc_alloy",
@@ -81,7 +165,21 @@
     "weight": 0.25,
     "stack": 15,
     "recycle": "2× Metallteile",
-    "use": "Leichter Schild, Suchgranate, ARC-Bewegungskern, ARC-Schaltkreise"
+    "use": "Leichter Schild, Suchgranate, ARC-Bewegungskern, ARC-Schaltkreise",
+    "name": {
+      "de": "ARC-Legierung",
+      "en": "ARC Alloy",
+      "fr": "Alliage ARC",
+      "es": "Aleación ARC",
+      "it": "Lega ARC"
+    },
+    "rftUse": {
+      "de": "Leichter Schild, Suchgranate, ARC-Bewegungskern, ARC-Schaltkreise",
+      "en": "Light Shield, Seeker Grenade, ARC Motion Core, ARC Circuitry",
+      "fr": "Bouclier léger, grenade chercheuse, noyau de mouvement ARC, circuits ARC",
+      "es": "Escudo ligero, granada buscadora, núcleo de movimiento ARC, circuitos ARC",
+      "it": "Scudo leggero, granata a ricerca, nucleo di movimento ARC, circuiti ARC"
+    }
   },
   {
     "id": "arc_powercell",
@@ -93,7 +191,21 @@
     "weight": 0.5,
     "stack": 5,
     "recycle": "—",
-    "use": "Schildauflader; kann zur Reparatur von Schilden verwendet werden"
+    "use": "Schildauflader; kann zur Reparatur von Schilden verwendet werden",
+    "name": {
+      "de": "ARC-Energiezelle",
+      "en": "ARC Powercell",
+      "fr": "Cellule d'Énergie ARC",
+      "es": "Celda de energía ARC",
+      "it": "Cella di energia ARC"
+    },
+    "rftUse": {
+      "de": "Schildauflader; kann zur Reparatur von Schilden verwendet werden",
+      "en": "Shield Recharger; can be used to repair shields",
+      "fr": "Recharge de bouclier ; peut servir à réparer les boucliers",
+      "es": "Recargador de escudo; puede usarse para reparar escudos",
+      "it": "Ricaricatore di scudi; utilizzabile per riparare gli scudi"
+    }
   },
   {
     "id": "rusted_tools",
@@ -105,7 +217,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "8× Metallteile, 1× Stahlfeder",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Verrostete Werkzeuge",
+      "en": "Rusted Tools",
+      "fr": "Outils Rouillés",
+      "es": "Herramientas oxidadas",
+      "it": "Strumenti arrugginiti"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "mechanical_components",
@@ -117,7 +243,21 @@
     "weight": 0.5,
     "stack": 10,
     "recycle": "3× Metallteile, 2× Gummiteile",
-    "use": "Il Toro, Burletta, Anvil, Mündungsbremse II, Erweitertes mittelschweres Magazin II"
+    "use": "Il Toro, Burletta, Anvil, Mündungsbremse II, Erweitertes mittelschweres Magazin II",
+    "name": {
+      "de": "Mechanische Komponenten",
+      "en": "Mechanical Components",
+      "fr": "Composants Mécaniques",
+      "es": "Componentes mecánicos",
+      "it": "Componenti meccanici"
+    },
+    "rftUse": {
+      "de": "Il Toro, Burletta, Anvil, Mündungsbremse II, Erweitertes mittelschweres Magazin II",
+      "en": "Il Toro, Burletta, Anvil, Muzzle Brake II, Extended Medium Mag II",
+      "fr": "Il Toro, Burletta, Anvil, frein de bouche II, chargeur moyen étendu II",
+      "es": "Il Toro, Burletta, Anvil, freno de boca II, cargador mediano ampliado II",
+      "it": "Il Toro, Burletta, Anvil, freno di bocca II, caricatore medio esteso II"
+    }
   },
   {
     "id": "wasp_driver",
@@ -129,7 +269,21 @@
     "weight": 0.6,
     "stack": 3,
     "recycle": "2× ARC-Legierung",
-    "use": "Ausbau-Material; kann geworfen werden und explodiert, wenn es beschossen wird"
+    "use": "Ausbau-Material; kann geworfen werden und explodiert, wenn es beschossen wird",
+    "name": {
+      "de": "Wespentreiber",
+      "en": "Wasp Driver",
+      "fr": "Pilote de Guêpe",
+      "es": "Controlador de Avispa",
+      "it": "Driver di vespa"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann geworfen werden und explodiert, wenn es beschossen wird",
+      "en": "Upgrade material; can be thrown and explodes when shot",
+      "fr": "Matériau d’amélioration ; peut être lancé et explose si on lui tire dessus",
+      "es": "Material de mejora; se puede lanzar y explota si se le dispara",
+      "it": "Materiale di potenziamento; si può lanciare ed esplode se colpito da un proiettile"
+    }
   },
   {
     "id": "rusted_gear",
@@ -141,7 +295,21 @@
     "weight": 3,
     "stack": 3,
     "recycle": "2× Mechanische Komponenten, 4× Metallteile",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Verrostetes Zahnrad",
+      "en": "Rusted Gear",
+      "fr": "Engrenage Rouillé",
+      "es": "Engranaje oxidado",
+      "it": "Ingranaggio arrugginito"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "advanced_mechanical_components",
@@ -153,7 +321,21 @@
     "weight": 1,
     "stack": 5,
     "recycle": "1× Mechanische Komponenten, 1× Stahlfeder",
-    "use": "Torrente, Venator, Osprey, Renegade, Bettina"
+    "use": "Torrente, Venator, Osprey, Renegade, Bettina",
+    "name": {
+      "de": "Fortschrittliche mechanische Komponenten",
+      "en": "Advanced Mechanical Components",
+      "fr": "Composants Mécaniques Avancés",
+      "es": "Componentes mecánicos avanzados",
+      "it": "Componenti meccanici avanzati"
+    },
+    "rftUse": {
+      "de": "Torrente, Venator, Osprey, Renegade, Bettina",
+      "en": "Torrente, Venator, Osprey, Renegade, Bettina",
+      "fr": "Torrente, Venator, Osprey, Renegade, Bettina",
+      "es": "Torrente, Venator, Osprey, Renegade, Bettina",
+      "it": "Torrente, Venator, Osprey, Renegade, Bettina"
+    }
   },
   {
     "id": "sentinel_firing_core",
@@ -165,7 +347,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "2× ARC-Legierung, 2× Mechanische Komponenten",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Wächter-Feuerkern",
+      "en": "Sentinel Firing Core",
+      "fr": "Noyau de Tir de Sentinelle",
+      "es": "Núcleo de disparo de centinela",
+      "it": "Nucleo di fuoco della sentinella"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "power_cable",
@@ -177,7 +373,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "4× Kabel",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Stromkabel",
+      "en": "Power Cable",
+      "fr": "Câble d'Alimentation",
+      "es": "Cable de alimentación",
+      "it": "Cavo di alimentazione"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "electrical_components",
@@ -189,7 +399,21 @@
     "weight": 0.5,
     "stack": 10,
     "recycle": "3× Plastikteile, 3× Gummiteile",
-    "use": "Taktisch-Marke 2, Kampf-Marke 2, Beute-Marke 2, Schockmine, Ködergranate"
+    "use": "Taktisch-Marke 2, Kampf-Marke 2, Beute-Marke 2, Schockmine, Ködergranate",
+    "name": {
+      "de": "Elektrische Komponenten",
+      "en": "Electrical Components",
+      "fr": "Composants Électriques",
+      "es": "Componentes eléctricos",
+      "it": "Componenti elettrici"
+    },
+    "rftUse": {
+      "de": "Taktisch-Marke 2, Kampf-Marke 2, Beute-Marke 2, Schockmine, Ködergranate",
+      "en": "Tactical Augment 2, Combat Augment 2, Looting Augment 2, Shock Mine, Lure Grenade",
+      "fr": "Augmentations tactique, de combat et de pillage 2, mine électrique, grenade leurre",
+      "es": "Aumentos táctico, de combate y de saqueo 2, mina eléctrica, granada señuelo",
+      "it": "Potenziamenti tattico, da combattimento e da saccheggio 2, mina elettrica, granata esca"
+    }
   },
   {
     "id": "hornet_driver",
@@ -201,7 +425,21 @@
     "weight": 0.75,
     "stack": 3,
     "recycle": "1× ARC-Legierung, 1× Elektrische Komponenten",
-    "use": "Ausbau-Material; kann geworfen werden und nahe Ziele kurz betäuben"
+    "use": "Ausbau-Material; kann geworfen werden und nahe Ziele kurz betäuben",
+    "name": {
+      "de": "Hornissentreiber",
+      "en": "Hornet Driver",
+      "fr": "Pilote de Frelon",
+      "es": "Controlador de Avispón",
+      "it": "Driver di calabrone"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann geworfen werden und nahe Ziele kurz betäuben",
+      "en": "Upgrade material; can be thrown to briefly stun nearby targets",
+      "fr": "Matériau d’amélioration ; peut être lancé pour étourdir brièvement les cibles proches",
+      "es": "Material de mejora; se puede lanzar para aturdir brevemente a los objetivos cercanos",
+      "it": "Materiale di potenziamento; si può lanciare per stordire brevemente i bersagli vicini"
+    }
   },
   {
     "id": "industrial_battery",
@@ -213,7 +451,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "2× Batterie, 7× Chemikalien",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Industrie-Akku",
+      "en": "Industrial Battery",
+      "fr": "Batterie Industrielle",
+      "es": "Batería industrial",
+      "it": "Batteria industriale"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "advanced_electrical_components",
@@ -225,7 +477,21 @@
     "weight": 1,
     "stack": 5,
     "recycle": "1× Elektrische Komponenten, 1× Kabel",
-    "use": "Taktisch-Marke 3, Kampf-Marke 3, Beute-Marke 3"
+    "use": "Taktisch-Marke 3, Kampf-Marke 3, Beute-Marke 3",
+    "name": {
+      "de": "Fortschrittliche elektrische Komponenten",
+      "en": "Advanced Electrical Components",
+      "fr": "Composants Électriques Avancés",
+      "es": "Componentes eléctricos avanzados",
+      "it": "Componenti elettrici avanzati"
+    },
+    "rftUse": {
+      "de": "Taktisch-Marke 3, Kampf-Marke 3, Beute-Marke 3",
+      "en": "Tactical Augment 3, Combat Augment 3, Looting Augment 3",
+      "fr": "Augmentations tactique, de combat et de pillage 3",
+      "es": "Aumentos táctico, de combate y de saqueo 3",
+      "it": "Potenziamenti tattico, da combattimento e da saccheggio 3"
+    }
   },
   {
     "id": "bastion_cell",
@@ -237,7 +503,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "1× Fortschrittliche mechanische Komponenten, 3× ARC-Legierung",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Bastionzelle",
+      "en": "Bastion Cell",
+      "fr": "Cellule de Bastion",
+      "es": "Celda de bastión",
+      "it": "Cella del bastione"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "damaged_heat_sink",
@@ -249,7 +529,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "6× Metallteile, 2× Kabel",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Beschädigter Kühlkörper",
+      "en": "Damaged Heat Sink",
+      "fr": "Dissipateur Thermique Endommagé",
+      "es": "Disipador de calor dañado",
+      "it": "Dissipatore di calore danneggiato"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "snitch_scanner",
@@ -261,7 +555,21 @@
     "weight": 0.75,
     "stack": 3,
     "recycle": "1× ARC-Legierung, 1× Elektrische Komponenten",
-    "use": "Ausbau-Material; kann geworfen werden, um ARC zu rufen"
+    "use": "Ausbau-Material; kann geworfen werden, um ARC zu rufen",
+    "name": {
+      "de": "Spitzel-Scanner",
+      "en": "Snitch Scanner",
+      "fr": "Scanner de Mouchard",
+      "es": "Escáner de delator",
+      "it": "Scanner Snitch"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann geworfen werden, um ARC zu rufen",
+      "en": "Upgrade material; can be thrown to call ARC",
+      "fr": "Matériau d’amélioration ; peut être lancé pour attirer les ARC",
+      "es": "Material de mejora; se puede lanzar para atraer ARC",
+      "it": "Materiale di potenziamento; si può lanciare per attirare gli ARC"
+    }
   },
   {
     "id": "fried_motherboard",
@@ -273,7 +581,21 @@
     "weight": 3,
     "stack": 3,
     "recycle": "2× Elektrische Komponenten, 5× Plastikteile",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Durchgebranntes Motherboard",
+      "en": "Fried Motherboard",
+      "fr": "Carte Mère Grillée",
+      "es": "Placa base quemada",
+      "it": "Scheda madre fritta"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "leaper_pulse_unit",
@@ -285,7 +607,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "1× Fortschrittliche mechanische Komponenten, 3× ARC-Legierung",
-    "use": "Ausbau-Material; kann geworfen werden, um eine starke Singularität zu erzeugen"
+    "use": "Ausbau-Material; kann geworfen werden, um eine starke Singularität zu erzeugen",
+    "name": {
+      "de": "Springer-Impulseinheit",
+      "en": "Leaper Pulse Unit",
+      "fr": "Unité à Impulsion de Bondisseur",
+      "es": "Unidad de pulso de saltador",
+      "it": "Unità a impulso Leaper"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann geworfen werden, um eine starke Singularität zu erzeugen",
+      "en": "Upgrade material; can be thrown to create a powerful singularity",
+      "fr": "Matériau d’amélioration ; peut être lancé pour créer une forte singularité",
+      "es": "Material de mejora; se puede lanzar para crear una fuerte singularidad",
+      "it": "Materiale di potenziamento; si può lanciare per creare una forte singolarità"
+    }
   },
   {
     "id": "chemicals",
@@ -297,7 +633,21 @@
     "weight": 0.15,
     "stack": 50,
     "recycle": "—",
-    "use": "Medizinische Objekte, Sprengstoffe und Gebrauchsgegenstände"
+    "use": "Medizinische Objekte, Sprengstoffe und Gebrauchsgegenstände",
+    "name": {
+      "de": "Chemikalien",
+      "en": "Chemicals",
+      "fr": "Produits Chimiques",
+      "es": "Producto Químico",
+      "it": "Sostanze chimiche"
+    },
+    "rftUse": {
+      "de": "Medizinische Objekte, Sprengstoffe und Gebrauchsgegenstände",
+      "en": "Medical items, explosives and utilities",
+      "fr": "Objets médicaux, explosifs et objets utilitaires",
+      "es": "Artículos médicos, explosivos y objetos de utilidad",
+      "it": "Oggetti medici, esplosivi e oggetti utilitari"
+    }
   },
   {
     "id": "synthesized_fuel",
@@ -309,7 +659,21 @@
     "weight": 0.5,
     "stack": 5,
     "recycle": "1× Chemikalien, 1× Öl",
-    "use": "Gebrauchsgegenstände und Sprengstoffe; Ausbau-Material"
+    "use": "Gebrauchsgegenstände und Sprengstoffe; Ausbau-Material",
+    "name": {
+      "de": "Synthetischer Treibstoff",
+      "en": "Synthesized Fuel",
+      "fr": "Combustible Synthétisé",
+      "es": "Combustible sintetizado",
+      "it": "Carburante sintetico"
+    },
+    "rftUse": {
+      "de": "Gebrauchsgegenstände und Sprengstoffe; Ausbau-Material",
+      "en": "Utilities and explosives; upgrade material",
+      "fr": "Objets utilitaires et explosifs ; matériau d’amélioration",
+      "es": "Objetos de utilidad y explosivos; material de mejora",
+      "it": "Oggetti utilitari ed esplosivi; materiale di potenziamento"
+    }
   },
   {
     "id": "crude_explosives",
@@ -321,7 +685,21 @@
     "weight": 0.5,
     "stack": 10,
     "recycle": "3× Chemikalien",
-    "use": "Sprengstoffe; Ausbau-Material"
+    "use": "Sprengstoffe; Ausbau-Material",
+    "name": {
+      "de": "Rohe Sprengstoffe",
+      "en": "Crude Explosives",
+      "fr": "Explosifs Rudimentaires",
+      "es": "Explosivos rudimentarios",
+      "it": "Esplosivi grezzi"
+    },
+    "rftUse": {
+      "de": "Sprengstoffe; Ausbau-Material",
+      "en": "Explosives; upgrade material",
+      "fr": "Explosifs ; matériau d’amélioration",
+      "es": "Explosivos; material de mejora",
+      "it": "Esplosivi; materiale di potenziamento"
+    }
   },
   {
     "id": "pop_trigger",
@@ -333,7 +711,21 @@
     "weight": 0.5,
     "stack": 3,
     "recycle": "1× ARC-Legierung, 1× Rohe Sprengstoffe",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Pop-Auslöser",
+      "en": "Pop Trigger",
+      "fr": "Gâchette Pop",
+      "es": "Gatillo de tronador",
+      "it": "Grilletto pop"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "laboratory_reagents",
@@ -345,7 +737,21 @@
     "weight": 3,
     "stack": 3,
     "recycle": "16× Chemikalien, 3× Rohe Sprengstoffe",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Laboringredienzien",
+      "en": "Laboratory Reagents",
+      "fr": "Réactifs de Laboratoire",
+      "es": "Reactivos de laboratorio",
+      "it": "Reagenti da laboratorio"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "explosive_compound",
@@ -357,7 +763,21 @@
     "weight": 0.3,
     "stack": 5,
     "recycle": "2× Rohe Sprengstoffe",
-    "use": "Sprengstoffe; Ausbau-Material"
+    "use": "Sprengstoffe; Ausbau-Material",
+    "name": {
+      "de": "Explosive Substanz",
+      "en": "Explosive Compound",
+      "fr": "Composé Explosif",
+      "es": "Compuesto explosivo",
+      "it": "Composto esplosivo"
+    },
+    "rftUse": {
+      "de": "Sprengstoffe; Ausbau-Material",
+      "en": "Explosives; upgrade material",
+      "fr": "Explosifs ; matériau d’amélioration",
+      "es": "Explosivos; material de mejora",
+      "it": "Esplosivi; materiale di potenziamento"
+    }
   },
   {
     "id": "rocketeer_driver",
@@ -369,7 +789,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "1× Fortschrittliche elektrische Komponenten, 3× ARC-Legierung",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Raketenkanoniertreiber",
+      "en": "Rocketeer Driver",
+      "fr": "Pilote d'Artificier",
+      "es": "Controlador de cohetero",
+      "it": "Driver di lanciarazzi"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "cracked_bioscanner",
@@ -381,7 +815,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "3× Batterie, 3× Gummiteile",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Angeschlagener Bioscanner",
+      "en": "Cracked Bioscanner",
+      "fr": "Bioscanner Fêlé",
+      "es": "Bioescaner roto",
+      "it": "Bioscanner spaccato"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "durable_cloth",
@@ -393,7 +841,21 @@
     "weight": 0.25,
     "stack": 10,
     "recycle": "6× Stoff",
-    "use": "Medizinische Objekte; Ausbau-Material"
+    "use": "Medizinische Objekte; Ausbau-Material",
+    "name": {
+      "de": "Strapazierfähiges Stoffstück",
+      "en": "Durable Cloth",
+      "fr": "Tissu Résistant",
+      "es": "Tela resistente",
+      "it": "Tessuto resistente"
+    },
+    "rftUse": {
+      "de": "Medizinische Objekte; Ausbau-Material",
+      "en": "Medical items; upgrade material",
+      "fr": "Objets médicaux ; matériau d’amélioration",
+      "es": "Artículos médicos; material de mejora",
+      "it": "Oggetti medici; materiale di potenziamento"
+    }
   },
   {
     "id": "tick_pod",
@@ -405,7 +867,21 @@
     "weight": 0.5,
     "stack": 3,
     "recycle": "2× ARC-Legierung, 2× Chemikalien",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Zeckenkapsel",
+      "en": "Tick Pod",
+      "fr": "Nacelle de Tique",
+      "es": "Cápsula de garrapata",
+      "it": "Capsula di pulce"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "rusted_shut_medical_kit",
@@ -417,7 +893,21 @@
     "weight": 3,
     "stack": 3,
     "recycle": "1× Desinfektionsmittel, 2× Spritze",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Verrosteter verschlossener Verbandkasten",
+      "en": "Rusted Shut Medical Kit",
+      "fr": "Trousse de Secours Fermée par la Rouille",
+      "es": "Botiquín oxidado cerrado",
+      "it": "Kit medico arrugginito chiuso"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "antiseptic",
@@ -429,7 +919,21 @@
     "weight": 1,
     "stack": 5,
     "recycle": "10× Chemikalien",
-    "use": "Medizinische Objekte; Ausbau-Material"
+    "use": "Medizinische Objekte; Ausbau-Material",
+    "name": {
+      "de": "Desinfektionsmittel",
+      "en": "Antiseptic",
+      "fr": "Antiseptique",
+      "es": "Antiséptico",
+      "it": "Antisettico"
+    },
+    "rftUse": {
+      "de": "Medizinische Objekte; Ausbau-Material",
+      "en": "Medical items; upgrade material",
+      "fr": "Objets médicaux ; matériau d’amélioration",
+      "es": "Artículos médicos; material de mejora",
+      "it": "Oggetti medici; materiale di potenziamento"
+    }
   },
   {
     "id": "surveyor_vault",
@@ -441,7 +945,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "1× ARC-Legierung, 1× Mechanische Komponenten",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Beobachtertresor",
+      "en": "Surveyor Vault",
+      "fr": "Coffre de l'Arpenteur",
+      "es": "Depósito de Vigilante",
+      "it": "Volta del Rilevatore"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "toaster",
@@ -453,7 +971,21 @@
     "weight": 2,
     "stack": 3,
     "recycle": "5× Plastikteile, 3× Kabel",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Toaster",
+      "en": "Toaster",
+      "fr": "Grille-pain",
+      "es": "Tostador",
+      "it": "Tostapane"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "arc_motion_core",
@@ -465,7 +997,21 @@
     "weight": 0.3,
     "stack": 5,
     "recycle": "2× ARC-Legierung",
-    "use": "Komponenten und Ausrüstung; Ausbau-Material"
+    "use": "Komponenten und Ausrüstung; Ausbau-Material",
+    "name": {
+      "de": "ARC-Bewegungskern",
+      "en": "ARC Motion Core",
+      "fr": "Processeur de Mobilité ARC",
+      "es": "Núcleo de movimiento ARC",
+      "it": "Nucleo di movimento ARC"
+    },
+    "rftUse": {
+      "de": "Komponenten und Ausrüstung; Ausbau-Material",
+      "en": "Components and gear; upgrade material",
+      "fr": "Composants et équipement ; matériau d’amélioration",
+      "es": "Componentes y equipo; material de mejora",
+      "it": "Componenti ed equipaggiamento; materiale di potenziamento"
+    }
   },
   {
     "id": "fireball_burner",
@@ -477,7 +1023,21 @@
     "weight": 0.5,
     "stack": 3,
     "recycle": "1× ARC-Legierung, 1× Rohe Sprengstoffe",
-    "use": "Ausbau-Material; kann geworfen werden, um kleine Feuer zu erzeugen"
+    "use": "Ausbau-Material; kann geworfen werden, um kleine Feuer zu erzeugen",
+    "name": {
+      "de": "Feuerballbrenner",
+      "en": "Fireball Burner",
+      "fr": "Brûleur de Bolide",
+      "es": "Quemador de esferígneo",
+      "it": "Bruciatore palla di fuoco"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann geworfen werden, um kleine Feuer zu erzeugen",
+      "en": "Upgrade material; can be thrown to start small fires",
+      "fr": "Matériau d’amélioration ; peut être lancé pour allumer de petits feux",
+      "es": "Material de mejora; se puede lanzar para provocar pequeños fuegos",
+      "it": "Materiale di potenziamento; si può lanciare per accendere piccoli fuochi"
+    }
   },
   {
     "id": "motor",
@@ -489,7 +1049,21 @@
     "weight": 3,
     "stack": 3,
     "recycle": "2× Mechanische Komponenten, 2× Öl",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Motor",
+      "en": "Motor",
+      "fr": "Moteur",
+      "es": "Motor",
+      "it": "Motore"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "arc_circuitry",
@@ -501,7 +1075,21 @@
     "weight": 0.3,
     "stack": 5,
     "recycle": "2× ARC-Legierung",
-    "use": "Komponenten und Ausrüstung; Ausbau-Material"
+    "use": "Komponenten und Ausrüstung; Ausbau-Material",
+    "name": {
+      "de": "ARC-Schaltkreise",
+      "en": "ARC Circuitry",
+      "fr": "Câblage ARC",
+      "es": "Sistema De Circuitos Arc",
+      "it": "Circuiti ARC"
+    },
+    "rftUse": {
+      "de": "Komponenten und Ausrüstung; Ausbau-Material",
+      "en": "Components and gear; upgrade material",
+      "fr": "Composants et équipement ; matériau d’amélioration",
+      "es": "Componentes y equipo; material de mejora",
+      "it": "Componenti ed equipaggiamento; materiale di potenziamento"
+    }
   },
   {
     "id": "bombardier_cell",
@@ -513,7 +1101,21 @@
     "weight": 1,
     "stack": 3,
     "recycle": "1× Fortschrittliche mechanische Komponenten, 3× ARC-Legierung",
-    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden"
+    "use": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+    "name": {
+      "de": "Kanonierzelle",
+      "en": "Bombardier Cell",
+      "fr": "Cellule de Bombardier",
+      "es": "Célula de bombardero",
+      "it": "Cella del bombardiere"
+    },
+    "rftUse": {
+      "de": "Ausbau-Material; kann zu Herstellungsmaterialien recycelt werden",
+      "en": "Upgrade material; can be recycled into crafting materials",
+      "fr": "Matériau d’amélioration ; peut être recyclé en matériaux de fabrication",
+      "es": "Material de mejora; se puede reciclar en materiales de fabricación",
+      "it": "Materiale di potenziamento; si può riciclare in materiali da creazione"
+    }
   },
   {
     "id": "dog_collar",
@@ -525,7 +1127,21 @@
     "weight": 0.8,
     "stack": 3,
     "recycle": "8× Stoff, 1× Metallteile",
-    "use": "Scrappy-Ausbau"
+    "use": "Scrappy-Ausbau",
+    "name": {
+      "de": "Hundehalsband",
+      "en": "Dog Collar",
+      "fr": "Collier de Chien",
+      "es": "Collar de perro",
+      "it": "Collare per cani"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau",
+      "en": "Scrappy upgrade",
+      "fr": "Amélioration de Scrappy",
+      "es": "Mejora de Scrappy",
+      "it": "Potenziamento di Scrappy"
+    }
   },
   {
     "id": "lemon",
@@ -537,7 +1153,21 @@
     "weight": 0.2,
     "stack": 10,
     "recycle": "3× Verschiedene Samen",
-    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden"
+    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+    "name": {
+      "de": "Zitrone",
+      "en": "Lemon",
+      "fr": "Citron",
+      "es": "Limón",
+      "it": "Limone"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+      "en": "Scrappy upgrade; can be eaten to restore a little stamina",
+      "fr": "Amélioration de Scrappy ; à manger pour récupérer un peu d’endurance",
+      "es": "Mejora de Scrappy; se puede comer para recuperar un poco de resistencia",
+      "it": "Potenziamento di Scrappy; si può mangiare per recuperare un po’ di resistenza"
+    }
   },
   {
     "id": "apricot",
@@ -549,7 +1179,21 @@
     "weight": 0.2,
     "stack": 10,
     "recycle": "3× Verschiedene Samen",
-    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden"
+    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+    "name": {
+      "de": "Aprikose",
+      "en": "Apricot",
+      "fr": "Abricot",
+      "es": "Albaricoque",
+      "it": "Albicocca"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+      "en": "Scrappy upgrade; can be eaten to restore a little stamina",
+      "fr": "Amélioration de Scrappy ; à manger pour récupérer un peu d’endurance",
+      "es": "Mejora de Scrappy; se puede comer para recuperar un poco de resistencia",
+      "it": "Potenziamento di Scrappy; si può mangiare per recuperare un po’ di resistenza"
+    }
   },
   {
     "id": "prickly_pear",
@@ -561,7 +1205,21 @@
     "weight": 0.2,
     "stack": 10,
     "recycle": "3× Verschiedene Samen",
-    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden"
+    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+    "name": {
+      "de": "Kaktusfeige",
+      "en": "Prickly Pear",
+      "fr": "Figue de Barbarie",
+      "es": "Higo chumbo",
+      "it": "Fico d'India"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+      "en": "Scrappy upgrade; can be eaten to restore a little stamina",
+      "fr": "Amélioration de Scrappy ; à manger pour récupérer un peu d’endurance",
+      "es": "Mejora de Scrappy; se puede comer para recuperar un poco de resistencia",
+      "it": "Potenziamento di Scrappy; si può mangiare per recuperare un po’ di resistenza"
+    }
   },
   {
     "id": "olives",
@@ -573,7 +1231,21 @@
     "weight": 0.2,
     "stack": 10,
     "recycle": "2× Verschiedene Samen",
-    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden"
+    "use": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+    "name": {
+      "de": "Oliven",
+      "en": "Olives",
+      "fr": "Olives",
+      "es": "Aceitunas",
+      "it": "Olive"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau; kann für etwas Ausdauer verzehrt werden",
+      "en": "Scrappy upgrade; can be eaten to restore a little stamina",
+      "fr": "Amélioration de Scrappy ; à manger pour récupérer un peu d’endurance",
+      "es": "Mejora de Scrappy; se puede comer para recuperar un poco de resistencia",
+      "it": "Potenziamento di Scrappy; si può mangiare per recuperare un po’ di resistenza"
+    }
   },
   {
     "id": "cat_bed",
@@ -585,7 +1257,21 @@
     "weight": 0.5,
     "stack": 3,
     "recycle": "—",
-    "use": "Scrappy-Ausbau"
+    "use": "Scrappy-Ausbau",
+    "name": {
+      "de": "Katzenbett",
+      "en": "Cat Bed",
+      "fr": "Lit pour Chat",
+      "es": "Cama para gatos",
+      "it": "Cuccia del gatto"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau",
+      "en": "Scrappy upgrade",
+      "fr": "Amélioration de Scrappy",
+      "es": "Mejora de Scrappy",
+      "it": "Potenziamento di Scrappy"
+    }
   },
   {
     "id": "mushroom",
@@ -597,7 +1283,21 @@
     "weight": 0.2,
     "stack": 10,
     "recycle": "—",
-    "use": "Scrappy-Ausbau; kann zur Regeneration einer kleinen Menge Gesundheit verzehrt werden"
+    "use": "Scrappy-Ausbau; kann zur Regeneration einer kleinen Menge Gesundheit verzehrt werden",
+    "name": {
+      "de": "Pilz",
+      "en": "Mushroom",
+      "fr": "Champignon",
+      "es": "Seta",
+      "it": "Fungo"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau; kann zur Regeneration einer kleinen Menge Gesundheit verzehrt werden",
+      "en": "Scrappy upgrade; can be eaten to restore a little health",
+      "fr": "Amélioration de Scrappy ; à manger pour récupérer un peu de santé",
+      "es": "Mejora de Scrappy; se puede comer para recuperar un poco de salud",
+      "it": "Potenziamento di Scrappy; si può mangiare per recuperare un po’ di salute"
+    }
   },
   {
     "id": "very_comfortable_pillow",
@@ -609,17 +1309,37 @@
     "weight": 0.3,
     "stack": 3,
     "recycle": "—",
-    "use": "Scrappy-Ausbau"
+    "use": "Scrappy-Ausbau",
+    "name": {
+      "de": "Ultragemütliches Kissen",
+      "en": "Very Comfortable Pillow",
+      "fr": "Oreiller très Confortable",
+      "es": "Almohada muy cómoda",
+      "it": "Cuscino molto comodo"
+    },
+    "rftUse": {
+      "de": "Scrappy-Ausbau",
+      "en": "Scrappy upgrade",
+      "fr": "Amélioration de Scrappy",
+      "es": "Mejora de Scrappy",
+      "it": "Potenziamento di Scrappy"
+    }
   },
   {
     "id": "rock_salt",
     "name": {
       "de": "Steinsalz",
-      "en": "Rock Salt"
+      "en": "Rock Salt",
+      "fr": "Sel gemme",
+      "es": "Sal de roca",
+      "it": "Salgemma"
     },
     "description": {
       "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-      "en": "Soul's Offering project requirement: 2."
+      "en": "Soul's Offering project requirement: 2.",
+      "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+      "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+      "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
     },
     "type": "Trinket",
     "rarity": "Uncommon",
@@ -639,11 +1359,17 @@
     "id": "dead_flowers",
     "name": {
       "de": "Vertrocknete Blumen",
-      "en": "Dead Flowers"
+      "en": "Dead Flowers",
+      "fr": "Fleurs fanées",
+      "es": "Flores marchitas",
+      "it": "Fiori appassiti"
     },
     "description": {
       "de": "Für das Projekt „Opfer der Seelen“ werden insgesamt 4 benötigt.",
-      "en": "Soul's Offering project requirement: 4 in total."
+      "en": "Soul's Offering project requirement: 4 in total.",
+      "fr": "Quantité requise pour le projet « Offrande des âmes » : 4 au total.",
+      "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 4 en total.",
+      "it": "Quantità richiesta per il progetto «Offerta delle anime»: 4 in totale."
     },
     "type": "Trinket",
     "rarity": "Uncommon",
@@ -663,11 +1389,17 @@
     "id": "railway_lantern",
     "name": {
       "de": "Eisenbahnlaterne",
-      "en": "Railway Lantern"
+      "en": "Railway Lantern",
+      "fr": "Lanterne ferroviaire",
+      "es": "Farol ferroviario",
+      "it": "Lanterna ferroviaria"
     },
     "description": {
       "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-      "en": "Soul's Offering project requirement: 2."
+      "en": "Soul's Offering project requirement: 2.",
+      "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+      "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+      "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
     },
     "type": "Trinket",
     "rarity": "Rare",
@@ -687,11 +1419,17 @@
     "id": "fancy_plate",
     "name": {
       "de": "Dekorativer Teller",
-      "en": "Fancy Plate"
+      "en": "Fancy Plate",
+      "fr": "Assiette raffinée",
+      "es": "Plato elegante",
+      "it": "Piatto elegante"
     },
     "description": {
       "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-      "en": "Soul's Offering project requirement: 2."
+      "en": "Soul's Offering project requirement: 2.",
+      "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+      "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+      "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
     },
     "type": "Trinket",
     "rarity": "Epic",
@@ -711,11 +1449,17 @@
     "id": "mask_fragment",
     "name": {
       "de": "Maskenfragment",
-      "en": "Mask Fragment"
+      "en": "Mask Fragment",
+      "fr": "Fragment de masque",
+      "es": "Fragmento de máscara",
+      "it": "Frammento di maschera"
     },
     "description": {
       "de": "Für das Projekt „Opfer der Seelen“ wird 1 benötigt.",
-      "en": "Soul's Offering project requirement: 1."
+      "en": "Soul's Offering project requirement: 1.",
+      "fr": "Quantité requise pour le projet « Offrande des âmes » : 1.",
+      "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 1.",
+      "it": "Quantità richiesta per il progetto «Offerta delle anime»: 1."
     },
     "type": "Trinket",
     "rarity": "Epic",
@@ -734,7 +1478,11 @@
   {
     "id": "offering_display_table",
     "name": {
-      "en": "Offering Display Table"
+      "en": "Offering Display Table",
+      "de": "Opfergaben-Schautisch",
+      "fr": "Table de présentation des offrandes",
+      "es": "Mesa de exposición de ofrendas",
+      "it": "Tavolo espositivo delle offerte"
     },
     "type": "Outpost Furniture",
     "rarity": "Legendary",
@@ -750,7 +1498,11 @@
   {
     "id": "offering_display_table_design",
     "name": {
-      "en": "Offering Display Table Design"
+      "en": "Offering Display Table Design",
+      "de": "Entwurf für den Opfergaben-Schautisch",
+      "fr": "Plan de la table de présentation des offrandes",
+      "es": "Plano de la mesa de exposición de ofrendas",
+      "it": "Progetto del tavolo espositivo delle offerte"
     },
     "type": "Design",
     "rarity": "Legendary",

@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 import {installItemCatalogRoute} from './helpers/item-catalog.mjs';
 
 const browser=await chromium.launch({headless:true});
-const labels={de:'Upgrade-Optionen',en:'Upgrade options',fr:'Options',es:'Opciones',it:'Opzioni'};
+const labels={de:'Aufwertungsoptionen',en:'Upgrade options',fr:'Options',es:'Opciones',it:'Opzioni'};
+const localized={
+ de:['Verstärkte Waffen','Anvil-Spalter','Strahlresonanztechnik','Ansteigender Schaden'],
+ en:['Amplified weapons','Anvil Splitter','Beam Resonance Tech','Ramping Damage'],
+ fr:['Armes amplifiées','Diviseur Anvil','Technologie de résonance du faisceau','Dégâts croissants'],
+ es:['Armas amplificadas','Divisor Anvil','Tecnología de resonancia del haz','Daño creciente'],
+ it:['Armi potenziate','Divisore Anvil','Tecnologia di risonanza del fascio','Danno crescente']
+};
 try{
  for(const [language,heading] of Object.entries(labels)){
   for(const width of [320,375,430,768,1280]){
@@ -21,7 +28,7 @@ try{
    await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',route=>route.fulfill({json:[]}));
    await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.querySelectorAll('#outpostAmplifiedWeapons .amplified-family').length===15);
-   assert.ok((await page.locator('#outpostAmplifiedWeapons').innerText()).includes('Amplified'));
+   assert.ok((await page.locator('#outpostAmplifiedWeapons').innerText()).includes(localized[language][0]));
    await page.locator('[data-app-target="outpostSection"]').click();
    await page.locator('#outpostTab-research').click();
    await page.locator('#outpostAmplifiedWeapons input[type=search]').waitFor({state:'visible'});
@@ -34,7 +41,7 @@ try{
    assert.equal(await page.locator('[data-node-id="anvil:anvilsplitter"] a').getAttribute('href'),'https://arctracker.io/items/anvil_amplified');
    const panel=await page.locator('#outpostAmplifiedWeapons .amplified-family').innerText();
    assert.ok(panel.includes(heading),language+' heading missing');
-   assert.ok(panel.includes('Anvil Splitter'));
+   assert.ok(panel.includes(localized[language][1]));
    await search.fill('');
    assert.equal(await page.locator('#outpostAmplifiedWeapons .amplified-family').count(),15);
    assert.equal(await page.locator('#outpostAmplifiedWeapons .amplified-node').count(),44);
@@ -45,7 +52,7 @@ try{
    const recipe=await page.locator('[data-node-id="equalizer:rampingdamage"]').innerText();
    assert.ok(recipe.includes('3× Queen Reactor'));
    assert.ok(recipe.includes('2× Queen Reactor'));
-   assert.ok(recipe.includes('Beam Resonance Tech'));
+   assert.ok(recipe.includes(localized[language][2]));
    assert.ok(recipe.includes('1,500')||recipe.includes('1.500')||recipe.includes('1 500'));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'mobile overflow');
    await page.locator('#appBack').click();
@@ -54,8 +61,8 @@ try{
    const material=page.locator('.card[data-item-id="queen_reactor"]').first();
    await material.locator('[data-amplified-use="upgrade"] > summary').click();
    const uses=await material.locator('[data-amplified-use="upgrade"]').innerText();
-   assert.ok(uses.includes('Equalizer – Ramping Damage'));
-   assert.match(uses,/Ramping Damage[^\n]*3/);
+   assert.ok(uses.includes('Equalizer – '+localized[language][3]));
+   assert(uses.split('\n').some(line=>line.includes(localized[language][3])&&line.includes('3')));
    assert.ok(!(uses.includes('Anti Shield')));
    assert.ok(await material.locator('.facts').innerText());
    assert.equal(await page.evaluate(()=>localStorage.getItem('arcOwned')),'{"metal_parts":3}');

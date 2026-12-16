@@ -4,17 +4,18 @@
     de:{show:'Auf Karte anzeigen',count:n=>`${n} aktiv`,extraction:'Extraktion',majorArc:'Große ARC',elevators:'Aufzüge',hatches:'Raider-Luken',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Extraktions-Aufzug · Community-Position.',hatchNote:'Raider-Luke · Community-Position.',arcNote:'Große ARC · Community-Position.',close:'Details schließen'},
     en:{show:'Show on map',count:n=>`${n} active`,extraction:'Extraction',majorArc:'Major ARC',elevators:'Elevators',hatches:'Raider hatches',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Extraction elevator · community position.',hatchNote:'Raider Hatch · community position.',arcNote:'Major ARC · community position.',close:'Close details'},
     fr:{show:'Afficher sur la carte',count:n=>`${n} actifs`,extraction:'Extraction',majorArc:'Grands ARC',elevators:'Ascenseurs',hatches:'Trappes Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Ascenseur d’extraction · position communautaire.',hatchNote:'Trappe Raider · position communautaire.',arcNote:'Grand ARC · position communautaire.',close:'Fermer les détails'},
-    es:{show:'Mostrar en el mapa',count:n=>`${n} activos`,extraction:'Extracción',majorArc:'ARC grandes',elevators:'Ascensores',hatches:'Escotillas Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Ascensor de extracción · posición comunitaria.',hatchNote:'Escotilla Raider · posición comunitaria.',arcNote:'ARC grande · posición comunitaria.',close:'Cerrar detalles'}
+    es:{show:'Mostrar en el mapa',count:n=>`${n} activos`,extraction:'Extracción',majorArc:'ARC grandes',elevators:'Ascensores',hatches:'Escotillas Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Ascensor de extracción · posición comunitaria.',hatchNote:'Escotilla Raider · posición comunitaria.',arcNote:'ARC grande · posición comunitaria.',close:'Cerrar detalles'},
+    it:{show:'Mostra sulla mappa',count:n=>`${n} attivi`,extraction:'Estrazione',majorArc:'ARC di grandi dimensioni',elevators:'Ascensori',hatches:'Botole Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',elevatorNote:'Ascensore di estrazione · posizione indicata dalla comunità.',hatchNote:'Botola Raider · posizione indicata dalla comunità.',arcNote:'ARC di grandi dimensioni · posizione indicata dalla comunità.',close:'Chiudi i dettagli'}
   };
   const state={elevators:false,hatches:false,bastion:false,bombardier:false,leaper:false,sentinel:false};
   const arcKeys=['bastion','bombardier','leaper','sentinel'];
   let data=null,selectedId=null,lastDam=false;
   const controls=document.querySelector('.map-layer-controls');
 
-  function language(){const l=(window.arcCurrentLanguage?.()||document.documentElement.lang||'de').slice(0,2).toLowerCase();return copy[l]?l:'de'}
+  function language(){const l=(window.RFTDataLabels?.language()||window.arcCurrentLanguage?.()||document.documentElement.lang||'de').slice(0,2).toLowerCase();return copy[l]?l:'de'}
   function t(){return copy[language()]}
   function isDam(){return document.getElementById('spawnMapSelect')?.value==='dam-battlegrounds'}
-  function label(value){if(!value)return'';if(typeof value==='string')return value;return value[language()]||value.en||value.de||''}
+  function label(value){if(!value)return'';if(typeof value==='string')return value;const locale=language();return window.RFTDataLabels?.translation(value.en,locale)||value[locale]||value.en||value.de||''}
 
   function ensurePicker(){
     if(!controls)return null;
