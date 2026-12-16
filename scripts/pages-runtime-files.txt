@@ -163,4 +163,5 @@ ux-v1300.js
 weapon-cases-v1307.js
 weapon-cases-v2130.css
 weapon-planner.css
+weapon-copy.js
 weapon-planner.js

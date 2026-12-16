@@ -3,6 +3,9 @@
     "id": "weapon_bench",
     "de": "Waffenstation",
     "en": "Gunsmith",
+    "fr": "Armurier",
+    "es": "Armero",
+    "it": "Armaiolo",
     "type": "hideout",
     "levels": [
       {
@@ -58,6 +61,9 @@
     "id": "equipment_bench",
     "de": "Ausrüstungsbank",
     "en": "Gear Bench",
+    "fr": "Atelier d’équipement",
+    "es": "Banco de equipo",
+    "it": "Banco equipaggiamento",
     "type": "hideout",
     "levels": [
       {
@@ -113,6 +119,9 @@
     "id": "utility_bench",
     "de": "Gebrauchsgegenstand-Station",
     "en": "Utility Station",
+    "fr": "Atelier utilitaire",
+    "es": "Estación de utilidades",
+    "it": "Stazione utilitaria",
     "type": "hideout",
     "levels": [
       {
@@ -168,6 +177,9 @@
     "id": "explosives_bench",
     "de": "Sprengstoffstation",
     "en": "Explosives Station",
+    "fr": "Atelier d’explosifs",
+    "es": "Estación de explosivos",
+    "it": "Stazione esplosivi",
     "type": "hideout",
     "levels": [
       {
@@ -223,6 +235,9 @@
     "id": "med_station",
     "de": "Medizinisches Labor",
     "en": "Medical Lab",
+    "fr": "Laboratoire médical",
+    "es": "Laboratorio médico",
+    "it": "Laboratorio medico",
     "type": "hideout",
     "levels": [
       {
@@ -278,6 +293,9 @@
     "id": "refiner",
     "de": "Veredler",
     "en": "Refiner",
+    "fr": "Raffinerie",
+    "es": "Refinador",
+    "it": "Raffinatore",
     "type": "hideout",
     "levels": [
       {
@@ -333,6 +351,9 @@
     "id": "scrappy",
     "de": "Scrappy",
     "en": "Scrappy",
+    "fr": "Scrappy",
+    "es": "Scrappy",
+    "it": "Scrappy",
     "type": "hideout",
     "levels": [
       {
@@ -401,6 +422,9 @@
     "id": "stash",
     "de": "Lager",
     "en": "Stash",
+    "fr": "Réserve",
+    "es": "Alijo",
+    "it": "Deposito",
     "type": "hideout",
     "levels": [
       {

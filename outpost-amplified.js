@@ -14,29 +14,29 @@ function render(){
  const integration=data.testIntegration,nodeById=new Map(integration.nodes.map(n=>[n.id,n])),configById=new Map(integration.configurations.map(c=>[c.id,c]));
  const sourceLink=url=>{const a=el('a',t.source);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
  const materialList=materials=>{const list=el('ul');for(const m of materials)list.append(el('li',m.quantity+'× '+shared.materialName(m.itemId,locale)));return list};
- const configLabel=id=>{const c=configById.get(id);return c?.nodeIds.length?c.nodeIds.map(n=>nodeById.get(n).name).join(' + '):t.base};
+ const configLabel=id=>{const c=configById.get(id);return c?.nodeIds.length?c.nodeIds.map(n=>shared.optionName(nodeById.get(n).name,locale)).join(' + '):t.base};
  const search=el('input');search.type='search';search.placeholder=t.search;search.setAttribute('aria-label',t.search);search.value=query;root.append(search);
  const list=el('div');list.className='amplified-families';root.append(list);
  function draw(){
   list.replaceChildren();let count=0;
   for(const family of data.families){
    const name=shared.familyName(family.id),nodes=integration.nodes.filter(n=>n.familyId===family.id),unresolved=integration.unresolved.filter(n=>n.familyId===family.id);
-   if(![name,...nodes.map(n=>n.name),...unresolved.map(n=>n.name)].some(n=>n.toLowerCase().includes(query.toLowerCase())))continue;
+   if(![name,...nodes.flatMap(n=>[n.name,shared.optionName(n.name,locale)]),...unresolved.flatMap(n=>[n.name,shared.optionName(n.name,locale)])].some(n=>n.toLowerCase().includes(query.toLowerCase())))continue;
    count++;const panel=el('details');panel.className='amplified-family';panel.dataset.familyId=family.id;panel.append(el('summary',name+' · MK '+family.moduleMark));panel.append(el('p',t.module+': MK '+family.moduleMark));panel.append(el('h4',t.options));
    for(const n of nodes){
-    const detail=el('details');detail.className='amplified-node';detail.dataset.nodeId=n.id;detail.append(el('summary',n.name));detail.append(el('p',t.evidence),el('h5',t.materials),materialList(n.materials));
+    const detail=el('details');detail.className='amplified-node';detail.dataset.nodeId=n.id;detail.append(el('summary',shared.optionName(n.name,locale)));detail.append(el('p',t.evidence),el('h5',t.materials),materialList(n.materials));
     detail.append(el('h5',t.research));
     if(!n.researchIds.length)detail.append(el('p',t.unlisted));
     for(const id of n.researchIds){
      const r=integration.research.find(r=>r.id===id);if(!r)continue;
-     detail.append(el('p',r.name+' · '+t.station+' '+r.stationLevel),el('h5',t.step1),el('p',r.tasks[locale]||r.tasks.en),el('small',t.tasksNote),el('h5',t.step2),el('p',r.points.toLocaleString(locale)+' '+t.points),materialList(r.materials),sourceLink(r.source));
+     detail.append(el('p',shared.optionName(r.name,locale)+' · '+t.station+' '+r.stationLevel),el('h5',t.step1),el('p',window.RFTWeaponCopy.task(r,locale)),el('small',t.tasksNote),el('h5',t.step2),el('p',r.points.toLocaleString(locale)+' '+t.points),materialList(r.materials),sourceLink(r.source));
     }
     const paths=integration.connections.filter(e=>e.nodeId===n.id);
     detail.append(el('h5',t.paths));const pathList=el('ul');
     for(const path of paths)pathList.append(el('li',configLabel(path.from)+' → '+configLabel(path.to)));
     detail.append(pathList,sourceLink(n.source));panel.append(detail);
    }
-   for(const n of unresolved){const pending=el('p',n.name+' · '+t.unknown);pending.className='amplified-unresolved';panel.append(pending)}
+   for(const n of unresolved){const pending=el('p',shared.optionName(n.name,locale)+' · '+t.unknown);pending.className='amplified-unresolved';panel.append(pending)}
    list.append(panel);
   }
   if(!count)list.append(el('p',t.none));
