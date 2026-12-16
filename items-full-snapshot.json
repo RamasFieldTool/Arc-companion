@@ -1,7 +1,7 @@
 {
   "schema": "ramas-field-tool-item-snapshot",
   "formatVersion": 1,
-  "generatedAt": "2026-10-31T13:39:14.485Z",
+  "generatedAt": "2026-12-16T17:02:10.956Z",
   "source": "RaidTheory/arcraiders-data",
   "sourceRef": "main",
   "supplementalSources": [
@@ -14713,11 +14713,17 @@
       "id": "dead_flowers",
       "name": {
         "de": "Vertrocknete Blumen",
-        "en": "Dead Flowers"
+        "en": "Dead Flowers",
+        "fr": "Fleurs fanées",
+        "es": "Flores marchitas",
+        "it": "Fiori appassiti"
       },
       "description": {
         "de": "Für das Projekt „Opfer der Seelen“ werden insgesamt 4 benötigt.",
-        "en": "Soul's Offering project requirement: 4 in total."
+        "en": "Soul's Offering project requirement: 4 in total.",
+        "fr": "Quantité requise pour le projet « Offrande des âmes » : 4 au total.",
+        "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 4 en total.",
+        "it": "Quantità richiesta per il progetto «Offerta delle anime»: 4 in totale."
       },
       "type": "Trinket",
       "rarity": "Uncommon",
@@ -19290,11 +19296,17 @@
       "id": "fancy_plate",
       "name": {
         "de": "Dekorativer Teller",
-        "en": "Fancy Plate"
+        "en": "Fancy Plate",
+        "fr": "Assiette raffinée",
+        "es": "Plato elegante",
+        "it": "Piatto elegante"
       },
       "description": {
         "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-        "en": "Soul's Offering project requirement: 2."
+        "en": "Soul's Offering project requirement: 2.",
+        "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+        "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+        "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
       },
       "type": "Trinket",
       "rarity": "Epic",
@@ -32117,11 +32129,17 @@
       "id": "mask_fragment",
       "name": {
         "de": "Maskenfragment",
-        "en": "Mask Fragment"
+        "en": "Mask Fragment",
+        "fr": "Fragment de masque",
+        "es": "Fragmento de máscara",
+        "it": "Frammento di maschera"
       },
       "description": {
         "de": "Für das Projekt „Opfer der Seelen“ wird 1 benötigt.",
-        "en": "Soul's Offering project requirement: 1."
+        "en": "Soul's Offering project requirement: 1.",
+        "fr": "Quantité requise pour le projet « Offrande des âmes » : 1.",
+        "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 1.",
+        "it": "Quantità richiesta per il progetto «Offerta delle anime»: 1."
       },
       "type": "Trinket",
       "rarity": "Epic",
@@ -34300,7 +34318,10 @@
     {
       "id": "offering_display_table",
       "name": {
-        "en": "Offering Display Table"
+        "en": "Offering Display Table",
+        "fr": "Table de présentation des offrandes",
+        "es": "Mesa de exposición de ofrendas",
+        "it": "Tavolo espositivo delle offerte"
       },
       "type": "Outpost Furniture",
       "rarity": "Legendary",
@@ -34316,7 +34337,10 @@
     {
       "id": "offering_display_table_design",
       "name": {
-        "en": "Offering Display Table Design"
+        "en": "Offering Display Table Design",
+        "fr": "Plan de la table de présentation des offrandes",
+        "es": "Plano de la mesa de exposición de ofrendas",
+        "it": "Progetto del tavolo espositivo delle offerte"
       },
       "type": "Design",
       "rarity": "Legendary",
@@ -38031,11 +38055,17 @@
       "id": "railway_lantern",
       "name": {
         "de": "Eisenbahnlaterne",
-        "en": "Railway Lantern"
+        "en": "Railway Lantern",
+        "fr": "Lanterne ferroviaire",
+        "es": "Farol ferroviario",
+        "it": "Lanterna ferroviaria"
       },
       "description": {
         "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-        "en": "Soul's Offering project requirement: 2."
+        "en": "Soul's Offering project requirement: 2.",
+        "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+        "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+        "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
       },
       "type": "Trinket",
       "rarity": "Rare",
@@ -41814,11 +41844,17 @@
       "id": "rock_salt",
       "name": {
         "de": "Steinsalz",
-        "en": "Rock Salt"
+        "en": "Rock Salt",
+        "fr": "Sel gemme",
+        "es": "Sal de roca",
+        "it": "Salgemma"
       },
       "description": {
         "de": "Für das Projekt „Opfer der Seelen“ werden 2 benötigt.",
-        "en": "Soul's Offering project requirement: 2."
+        "en": "Soul's Offering project requirement: 2.",
+        "fr": "Quantité requise pour le projet « Offrande des âmes » : 2.",
+        "es": "Cantidad necesaria para el proyecto «Ofrenda de las almas»: 2.",
+        "it": "Quantità richiesta per il progetto «Offerta delle anime»: 2."
       },
       "type": "Trinket",
       "rarity": "Uncommon",
