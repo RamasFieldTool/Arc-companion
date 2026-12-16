@@ -66,7 +66,7 @@
       exported:'Backup-Datei erstellt. Schließe den Download in deinem Browser ab.',noData:'Es wurden noch keine App-Daten gefunden. Das Backup enthält die aktuellen Grundeinstellungen.',
       choose:'Wähle eine gültige Backup-Datei aus.',tooLarge:'Die Datei ist zu groß und wurde nicht geöffnet.',
       invalid:'Diese Datei ist kein gültiges Backup von Ramas Field Tool.',version:'Diese Backup-Version wird noch nicht unterstützt.',
-      importConfirm:'Dieses Backup ersetzt deine gespeicherten App-Daten. Wenn du den aktuellen Stand behalten möchtest, erstelle vorher ein Backup. Fortfahren?',
+      importConfirm:'Dieses Backup ersetzt nur die enthaltenen App-Daten. Wenn du den aktuellen Stand behalten möchtest, erstelle vorher ein Backup. Fortfahren?',
       imported:'Backup erfolgreich importiert. Die App wird neu geladen …',failed:'Das Backup konnte nicht importiert werden.'
     },
     en:{
@@ -77,14 +77,14 @@
       exported:'Backup file created. Complete the download in your browser.',noData:'No app data was found yet. The backup contains the current default settings.',
       choose:'Choose a valid backup file.',tooLarge:'The file is too large and was not opened.',
       invalid:'This file is not a valid Ramas Field Tool backup.',version:'This backup version is not supported yet.',
-      importConfirm:'This backup replaces your saved app data. If you want to keep the current data on this device, create a backup before continuing. Continue?',
+      importConfirm:'This backup replaces only the app data included in the file. If you want to keep the current data on this device, create a backup before continuing. Continue?',
       imported:'Backup imported successfully. Reloading the app …',failed:'The backup could not be imported.'
     }
   };
 
-  COPY.fr={"kicker": "SYSTÈME // LOCAL", "title": "DONNÉES & SAUVEGARDE", "summary": "Sauvegarder ou restaurer votre progression", "intro": "Enregistrez votre progression dans un fichier. L’import remplace les données locales après confirmation.", "open": "OUVRIR", "close": "FERMER", "export": "CRÉER UNE SAUVEGARDE", "import": "IMPORTER UNE SAUVEGARDE", "privacy": "Sans cloud · sans compte · aucun envoi à nous", "closePanel": "FERMER LA SAUVEGARDE", "exported": "Fichier créé. Terminez le téléchargement dans votre navigateur.", "noData": "Aucune donnée enregistrée. Le fichier contient les paramètres actuels.", "choose": "Choisissez un fichier de sauvegarde valide.", "tooLarge": "Le fichier est trop volumineux.", "invalid": "Ce fichier n’est pas une sauvegarde valide de Ramas Field Tool.", "version": "Cette version de sauvegarde n’est pas encore prise en charge.", "importConfirm": "Cette sauvegarde remplace vos données locales. Pour conserver les données actuelles, créez d’abord une sauvegarde. Continuer ?", "imported": "Sauvegarde importée. Rechargement de l’application…", "failed": "Impossible d’importer la sauvegarde."};
-  COPY.es={"kicker": "SISTEMA // LOCAL", "title": "DATOS Y COPIA DE SEGURIDAD", "summary": "Guardar o restaurar tu progreso", "intro": "Guarda tu progreso en un archivo. La importación reemplaza los datos locales tras confirmar.", "open": "ABRIR", "close": "CERRAR", "export": "CREAR COPIA DE SEGURIDAD", "import": "IMPORTAR COPIA DE SEGURIDAD", "privacy": "Sin nube · sin cuenta · no se nos envía nada", "closePanel": "CERRAR COPIA DE SEGURIDAD", "exported": "Archivo creado. Completa la descarga en tu navegador.", "noData": "No hay datos guardados. El archivo contiene la configuración actual.", "choose": "Elige un archivo de copia de seguridad válido.", "tooLarge": "El archivo es demasiado grande.", "invalid": "Este archivo no es una copia de seguridad válida de Ramas Field Tool.", "version": "Esta versión de copia de seguridad aún no es compatible.", "importConfirm": "Esta copia reemplaza tus datos locales. Si quieres conservar los datos actuales, crea primero una copia de seguridad. ¿Continuar?", "imported": "Copia importada. Recargando la aplicación…", "failed": "No se pudo importar la copia."};
-  COPY.it={"kicker": "SISTEMA // LOCALE", "title": "DATI E BACKUP", "summary": "Salva o ripristina i progressi", "intro": "Salva i progressi in un file. L’importazione sostituisce i dati locali dopo la conferma.", "open": "APRI", "close": "CHIUDI", "export": "CREA BACKUP", "import": "IMPORTA BACKUP", "privacy": "Nessun cloud · nessun account · nessun invio a noi", "closePanel": "CHIUDI BACKUP", "exported": "File creato. Completa il download nel browser.", "noData": "Nessun dato salvato. Il file contiene le impostazioni attuali.", "choose": "Scegli un file di backup valido.", "tooLarge": "Il file è troppo grande.", "invalid": "Questo file non è un backup valido di Ramas Field Tool.", "version": "Questa versione del backup non è ancora supportata.", "importConfirm": "Questo backup sostituisce i dati locali. Se vuoi conservare i dati attuali, crea prima un backup. Continuare?", "imported": "Backup importato. Ricaricamento dell’app…", "failed": "Impossibile importare il backup."};
+  COPY.fr={"kicker": "SYSTÈME // LOCAL", "title": "DONNÉES & SAUVEGARDE", "summary": "Sauvegarder ou restaurer votre progression", "intro": "Enregistrez votre progression dans un fichier. L’import remplace les données locales après confirmation.", "open": "OUVRIR", "close": "FERMER", "export": "CRÉER UNE SAUVEGARDE", "import": "IMPORTER UNE SAUVEGARDE", "privacy": "Sans cloud · sans compte · aucun envoi à nous", "closePanel": "FERMER LA SAUVEGARDE", "exported": "Fichier créé. Terminez le téléchargement dans votre navigateur.", "noData": "Aucune donnée enregistrée. Le fichier contient les paramètres actuels.", "choose": "Choisissez un fichier de sauvegarde valide.", "tooLarge": "Le fichier est trop volumineux.", "invalid": "Ce fichier n’est pas une sauvegarde valide de Ramas Field Tool.", "version": "Cette version de sauvegarde n’est pas encore prise en charge.", "importConfirm": "Cette sauvegarde remplace uniquement les données présentes dans le fichier. Pour conserver les données actuelles, créez d’abord une sauvegarde. Continuer ?", "imported": "Sauvegarde importée. Rechargement de l’application…", "failed": "Impossible d’importer la sauvegarde."};
+  COPY.es={"kicker": "SISTEMA // LOCAL", "title": "DATOS Y COPIA DE SEGURIDAD", "summary": "Guardar o restaurar tu progreso", "intro": "Guarda tu progreso en un archivo. La importación reemplaza los datos locales tras confirmar.", "open": "ABRIR", "close": "CERRAR", "export": "CREAR COPIA DE SEGURIDAD", "import": "IMPORTAR COPIA DE SEGURIDAD", "privacy": "Sin nube · sin cuenta · no se nos envía nada", "closePanel": "CERRAR COPIA DE SEGURIDAD", "exported": "Archivo creado. Completa la descarga en tu navegador.", "noData": "No hay datos guardados. El archivo contiene la configuración actual.", "choose": "Elige un archivo de copia de seguridad válido.", "tooLarge": "El archivo es demasiado grande.", "invalid": "Este archivo no es una copia de seguridad válida de Ramas Field Tool.", "version": "Esta versión de copia de seguridad aún no es compatible.", "importConfirm": "Esta copia reemplaza solo los datos incluidos en el archivo. Si quieres conservar los datos actuales, crea primero una copia de seguridad. ¿Continuar?", "imported": "Copia importada. Recargando la aplicación…", "failed": "No se pudo importar la copia."};
+  COPY.it={"kicker": "SISTEMA // LOCALE", "title": "DATI E BACKUP", "summary": "Salva o ripristina i progressi", "intro": "Salva i progressi in un file. L’importazione sostituisce i dati locali dopo la conferma.", "open": "APRI", "close": "CHIUDI", "export": "CREA BACKUP", "import": "IMPORTA BACKUP", "privacy": "Nessun cloud · nessun account · nessun invio a noi", "closePanel": "CHIUDI BACKUP", "exported": "File creato. Completa il download nel browser.", "noData": "Nessun dato salvato. Il file contiene le impostazioni attuali.", "choose": "Scegli un file di backup valido.", "tooLarge": "Il file è troppo grande.", "invalid": "Questo file non è un backup valido di Ramas Field Tool.", "version": "Questa versione del backup non è ancora supportata.", "importConfirm": "Questo backup sostituisce solo i dati inclusi nel file. Se vuoi conservare i dati attuali, crea prima un backup. Continuare?", "imported": "Backup importato. Ricaricamento dell’app…", "failed": "Impossibile importare il backup."};
 
   const language=()=>localStorage.getItem('arcUiLanguage')||'en';
   const copy=()=>COPY[language()]||COPY.en;
@@ -113,11 +113,11 @@
     Object.entries(RULES).forEach(([key,rule])=>{
       const raw=localStorage.getItem(key);
       if(raw===null){data[key]=null;return}
-      if(rule.type==='string'){data[key]=rule.valid(raw)?raw:null;return}
+      if(rule.type==='string'){if(rule.valid(raw))data[key]=raw;return}
       try{
         const parsed=JSON.parse(raw);
-        data[key]=rule.valid(parsed)?parsed:null;
-      }catch{data[key]=null}
+        if(rule.valid(parsed))data[key]=parsed;
+      }catch{}
     });
     return data;
   }
@@ -151,21 +151,30 @@
     if(!SUPPORTED_FORMAT_VERSIONS.has(backup.formatVersion))throw new Error(c.version);
     const supplied=Object.keys(backup.data);
     const allowed=Object.keys(RULES);
-    if(!supplied.length||supplied.some(key=>!allowed.includes(key)))throw new Error(c.invalid);
-    supplied.forEach(key=>{
+    if(!supplied.some(key=>allowed.includes(key))||supplied.some(key=>blockedKeys.has(key)))throw new Error(c.invalid);
+    supplied.filter(key=>allowed.includes(key)).forEach(key=>{
       const value=backup.data[key];
       if(value!==null&&!RULES[key].valid(value))throw new Error(c.invalid);
     });
   }
 
-  function applyBackup(data){
-    // Replace supported data, but preserve Outpost when a legacy file omits it.
-    const preserveOutpost=!Object.prototype.hasOwnProperty.call(data,'arcOutpostBuildTasksV1');
-    data={...Object.fromEntries(Object.keys(RULES).map(key=>[key,null])),...data};
-    if(!data.arcUiLanguage)data.arcUiLanguage=data.arcLang||'en';
-    if(data.arcPlanningPersonal!==null)data.arcPlanningMigrationV1='1';
-    else data.arcPlanningMigrationV1=null;
-    const keys=Object.keys(RULES).filter(key=>!preserveOutpost||key!=='arcOutpostBuildTasksV1');
+  function applyBackup(backup){
+    const {data:source,formatVersion}=backup;
+    const has=key=>Object.prototype.hasOwnProperty.call(source,key);
+    const data=Object.fromEntries(Object.keys(RULES).filter(has).map(key=>[key,source[key]]));
+    if(formatVersion===1&&!has('arcPlanningPersonal')&&isRecord(data.arcNextRaid)){
+      const raw=localStorage.getItem('arcPlanningPersonal');
+      let current=null;
+      try{current=JSON.parse(raw??'{}')}catch{}
+      if(RULES.arcPlanningPersonal.valid(current)){
+        const additions=Object.entries(data.arcNextRaid).filter(([id,entry])=>entry.personal===true&&Number.isSafeInteger(entry.target)&&entry.target<=999999&&!Object.prototype.hasOwnProperty.call(current,id));
+        if(additions.length){
+          data.arcPlanningPersonal={...current,...Object.fromEntries(additions.map(([id,entry])=>[id,{itemId:id,target:entry.target,status:'active',source:'legacy-raid'}]))};
+          data.arcPlanningMigrationV1='1';
+        }
+      }
+    }
+    const keys=Object.keys(data);
     const previous=Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)]));
     const changed=[];
     try{
@@ -192,7 +201,7 @@
       const backup=JSON.parse(await file.text());
       validateBackup(backup);
       if(!window.confirm(c.importConfirm))return;
-      applyBackup(backup.data);
+      applyBackup(backup);
       setStatus(c.imported,'success');
       setTimeout(()=>location.reload(),900);
     }catch(error){

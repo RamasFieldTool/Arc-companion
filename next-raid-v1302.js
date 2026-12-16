@@ -467,6 +467,7 @@
     });
 
     try{
+      assertProgressWritable('arcOwned');
       if(typeof owned!=='undefined'&&owned&&typeof owned==='object'){
         const next=Object.assign(Object.create(null),owned);
         updates.forEach(({id,count})=>{next[id]=toCount(currentOwned(id)+count,0)});

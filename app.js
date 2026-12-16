@@ -21,18 +21,56 @@ try{lang=localStorage.getItem('arcLang')==='en'?'en':'de'}catch{}
 
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const damagedProgress=new Set();
+const progressCopy={
+  de:'Ein Teil deines gespeicherten Fortschritts ist nicht lesbar. Betroffene Daten lassen sich nicht überschreiben. Stelle sie unter „Daten & Backup“ aus einer intakten Datei wieder her.',
+  en:'Some saved progress could not be read. Affected data cannot be overwritten. Use Data & Backup to restore it from a valid file.',
+  fr:'Une partie de la progression enregistrée est illisible. Les données concernées sont protégées. Restaurez-les depuis un fichier valide dans Données et sauvegarde.',
+  es:'Parte del progreso guardado no se puede leer. Los datos afectados están protegidos. Restáuralos desde un archivo válido en Datos y copia de seguridad.',
+  it:'Parte dei progressi salvati non è leggibile. I dati interessati sono protetti. Ripristinali da un file valido in Dati e backup.'
+};
+function showProgressWarning(text){
+  let notice=document.getElementById('progressStorageWarning');
+  if(!notice){
+    notice=document.createElement('p');notice.id='progressStorageWarning';
+    notice.setAttribute('role','alert');notice.className='status warn';
+    document.querySelector('main').prepend(notice);
+  }
+  notice.textContent=text;
+}
+function renderProgressWarning(){
+  if(!damagedProgress.size)return;
+  let locale=lang;
+  try{locale=localStorage.getItem('arcUiLanguage')||lang}catch{}
+  showProgressWarning(progressCopy[locale]||progressCopy.en);
+}
+window.addEventListener('arc-language-change',renderProgressWarning);
 function readProgressRecord(key){
+  let raw=null;
   try{
-    const raw=localStorage.getItem(key);
+    raw=localStorage.getItem(key);
     if(raw===null)return {};
     const value=JSON.parse(raw);
-    if(value&&typeof value==='object'&&!Array.isArray(value)&&!Object.keys(value).some(k=>['__proto__','constructor','prototype'].includes(k)))return value;
+    const valid=(k,v)=>key==='arcOwned'?typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=1000000000:
+      key==='arcQuestStatus'?['open','active','done'].includes(v):
+      key==='arcActiveGoals'?v===true:
+      ['photo','materials','flying','bully'].includes(k)&&typeof v==='boolean';
+    if(value&&typeof value==='object'&&!Array.isArray(value)&&Object.entries(value).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&valid(k,v)))return value;
     throw new Error('Invalid progress record');
   }catch(error){
-    try{const raw=localStorage.getItem(key);if(raw!==null&&localStorage.getItem(key+'.recovery')===null)localStorage.setItem(key+'.recovery',raw)}catch{}
+    damagedProgress.add(key);
+    if(raw!==null)try{
+      const saved=localStorage.getItem(key+'.recovery');
+      if(saved===null)localStorage.setItem(key+'.recovery',raw);
+      else if(saved!==raw&&localStorage.getItem(key+'.recovery.latest')!==raw)localStorage.setItem(key+'.recovery.latest',raw);
+    }catch{}
+    renderProgressWarning();
     console.warn('Unable to read progress record',key,error);
     return {};
   }
+}
+function assertProgressWritable(...keys){
+  if(keys.some(key=>damagedProgress.has(key))){renderProgressWarning();throw new Error('Unreadable progress is protected')}
 }
 const owned=readProgressRecord('arcOwned');
 const active=readProgressRecord('arcActiveGoals');
@@ -144,16 +182,22 @@ function requirementMap(){
 function saveOwned(id,val){
   const amount=Number(val);if(!Number.isSafeInteger(amount)||amount<0)throw new Error('Invalid stock quantity');
   const next={...owned,[id]:amount};
-  const completed=window.RFTPlanning?window.RFTPlanning.commitStock(next):[];
-  if(!window.RFTPlanning)
-  {localStorage.setItem('arcOwned',JSON.stringify(next));Object.assign(owned,next)}
+  let completed;
+  try{
+    assertProgressWritable('arcOwned');
+    completed=window.RFTPlanning?window.RFTPlanning.commitStock(next):[];
+    if(!window.RFTPlanning){localStorage.setItem('arcOwned',JSON.stringify(next));Object.assign(owned,next)}
+  }catch{drawSummary();drawItems();return []}
   window.dispatchEvent(new Event('planning-changed'));
   drawSummary(); drawItems();return completed;
 }
 
 function toggleGoal(k,checked){
-  if(checked) active[k]=true; else delete active[k];
-  localStorage.setItem('arcActiveGoals',JSON.stringify(active));
+  const next={...active};
+  if(checked) next[k]=true; else delete next[k];
+  try{assertProgressWritable('arcActiveGoals');localStorage.setItem('arcActiveGoals',JSON.stringify(next))}
+  catch{drawGoals();return}
+  if(checked) active[k]=true;else delete active[k];
   drawSummary(); drawItems();
 }
 
@@ -187,7 +231,7 @@ function drawGoals(){
     </div>`).join('');
   goalsEl.querySelectorAll('[data-outpost-task]').forEach(el=>el.addEventListener('change',()=>{
     const next={...outpostTasks(),[el.dataset.outpostTask]:el.checked};
-    try{localStorage.setItem(OUTPOST_TASK_KEY,JSON.stringify(next));drawGoals()}catch{el.checked=!el.checked}
+    try{assertProgressWritable(OUTPOST_TASK_KEY);localStorage.setItem(OUTPOST_TASK_KEY,JSON.stringify(next));drawGoals()}catch{el.checked=!el.checked}
   }));
   goalsEl.querySelectorAll('input[data-key][type=checkbox]').forEach(el=>{
     el.addEventListener('change',e=>toggleGoal(e.target.dataset.key,e.target.checked));
@@ -341,7 +385,9 @@ function recyclingHtml(item){
 
 function setQuestState(id,state){
   if(state==='done'&&window.RFTCompletion){window.RFTCompletion.finish('quest',id,{allowIncomplete:true});return}
-  const next={...questStates,[id]:state};localStorage.setItem('arcQuestStatus',JSON.stringify(next));Object.assign(questStates,next);
+  const next={...questStates,[id]:state};
+  try{assertProgressWritable('arcQuestStatus');localStorage.setItem('arcQuestStatus',JSON.stringify(next))}catch{return}
+  Object.assign(questStates,next);
   window.dispatchEvent(new Event('planning-changed'));
   drawQuestHeader();
   drawQuests();
