@@ -327,7 +327,7 @@ renderDataStatus();
 function loadI18nV13017(){
   if(document.querySelector('script[data-arc-i18n-v13017]'))return;
   const script=document.createElement('script');
-  script.src='i18n-v13017.js?v=audit-language-20261205-1';
+  script.src='i18n-v13017.js?v=map-locales-1';
   script.dataset.arcI18nV13017='';
   script.async=false;
   document.body.append(script);

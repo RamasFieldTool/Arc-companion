@@ -138,6 +138,22 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await p.waitForTimeout(350);if(await p.locator('#pendolaDraftNotice strong').textContent()!==title)throw Error('Draft translation was overwritten');
  const zoo={en:'Zoom in',fr:'Zoom avant',es:'Acercar',it:'Ingrandisci',de:'Karte vergrößern'};
  if(await p.locator('#spawnZoomIn').getAttribute('aria-label')!==zoo[code])throw Error('Map controls not localized for '+code);
+ const select=p.locator('#spawnMapSelect'),button=p.locator('#layerRaiders');
+ const mapCopy={de:['Karte auswählen','Wähle oben','Möglicher Raider-Spawn','Kartenhinweis'],en:['Select map','Choose Raider','Possible Raider spawn','Map correction'],fr:['Choisir une carte','Choisissez une couche','Position de départ possible','Correction de carte'],es:['Elegir mapa','Elige una capa','Posición inicial posible','Corrección del mapa'],it:['Scegli la mappa','Scegli un livello','Possibile punto di partenza','Correzione della mappa']};
+ const [selectLabel,ready,markerLabel,mail]=mapCopy[code];
+ await select.selectOption('riven-tides');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='riven-tides');
+ if(await p.locator('#spawnMapSelectLabel').textContent()!==selectLabel)throw Error('Map selector not localized for '+code);
+ if(!(await p.locator('#spawnPendingBody').textContent()).startsWith(ready))throw Error('Ordinary map empty state not localized for '+code);
+ await button.click();
+ const marker=p.locator('#spawnMarkers .spawn-marker').first();
+ if(!(await marker.getAttribute('aria-label')).startsWith(markerLabel))throw Error('Marker label not localized for '+code);
+ await marker.evaluate(el=>el.click());
+ const draft=new URL(await p.locator('#spawnSelected .spawn-selected-report').getAttribute('href'));
+ if(!draft.searchParams.get('subject').startsWith(mail+': riven-tides'))throw Error('Draft subject not localized for '+code);
+ await select.selectOption('pendola-pass');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='pendola-pass');
+
 }
 await p.screenshot({path:`test-artifacts/pendola/${mobile?'mobile':'desktop'}-panel.png`});
 if(errors.length)throw Error(errors.join('\n'));

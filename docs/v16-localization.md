@@ -18,3 +18,5 @@ The screenshots and regressions cover only the named flows, not all runtime cont
 ### Live map conditions
 
 The local schedule and the 16 December 2026 live schedule had 18 distinct condition names between them. All have localized display names; these are editorial translations, not claims about strings in the game client. New names not in the glossary get a localized missing-translation label in non-English views rather than silently displaying English. Reminder identity, feed records and schedules still use their original identifiers and timestamps. Stella Montis and Riven Tides are shown as proper names. Sources: bundled `live-events.json`, the published `live-events-data` branch, and [Embark's map conditions page](https://arcraiders.com/map-conditions).
+
+The shared map view now owns its five-language selector, status, marker descriptions, attribution labels and correction-email draft instead of letting global FR/ES replacements overwrite the view. Map IDs, coordinates, source URLs and illustration images are unchanged. Map-specific overlays and labels printed into images are separate surfaces and are not claimed as complete.
