@@ -151,6 +151,23 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await marker.evaluate(el=>el.click());
  const draft=new URL(await p.locator('#spawnSelected .spawn-selected-report').getAttribute('href'));
  if(!draft.searchParams.get('subject').startsWith(mail+': riven-tides'))throw Error('Draft subject not localized for '+code);
+ if(code==='it'){
+  for(const [map,picker,toggle,layer,marker,markerText] of [
+   ['dam-battlegrounds','damBattlegroundsLayerPicker','layerDamBattlegrounds-elevators','Ascensori','#damBattlegroundsOverlayMarkers button','Ascensore del complesso nord'],
+   ['buried-city','buriedCityLayerPicker','layerBuriedCity-metro','Stazioni della metropolitana','#buriedCityOverlayMarkers button','Stazione ovest']
+  ]){
+   await select.selectOption(map);
+   const summary=p.locator(`#${picker} summary`);
+   await summary.waitFor();
+   if(!(await summary.textContent()).includes('Mostra sulla mappa'))throw Error('Overlay selector not localized: '+map);
+   await summary.click();
+   const overlayToggle=p.locator(`#${toggle}`);
+   if(!(await overlayToggle.textContent()).includes(layer))throw Error('Layer not localized: '+map);
+   await overlayToggle.click();
+   await p.waitForFunction(([selector,name])=>[...document.querySelectorAll(selector)].some(button=>button.getAttribute('aria-label')?.includes(name)),[marker,markerText]);
+  }
+ }
+
  await select.selectOption('pendola-pass');
  await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='pendola-pass');
 

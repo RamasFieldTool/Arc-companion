@@ -4,7 +4,8 @@
     de:{show:'Auf Karte anzeigen',count:n=>`${n} aktiv`,raiderLoot:'Raider & Loot',extraction:'Extraktion',major:'Große ARC',spawns:'Raider-Spawns',cases:'Waffenkisten',metro:'U-Bahn-Stationen',hatches:'Raider-Luken',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Keine Anzeige aktiv',review:'Community-Position zur Prüfung; Auftreten nicht garantiert.',metroNote:'U-Bahn-Abholung / Extraktion · Position zur Prüfung.',hatchNote:'Raider-Luke · Position zur Prüfung.',close:'Details schließen'},
     en:{show:'Show on map',count:n=>`${n} active`,raiderLoot:'Raider & loot',extraction:'Extraction',major:'Major ARC',spawns:'Raider spawns',cases:'Weapon crates',metro:'Metro stations',hatches:'Raider hatches',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Nothing active',review:'Community position for review; appearance is not guaranteed.',metroNote:'Metro extraction · position for review.',hatchNote:'Raider Hatch · position for review.',close:'Close details'},
     fr:{show:'Afficher sur la carte',count:n=>`${n} actifs`,raiderLoot:'Raider & butin',extraction:'Extraction',major:'ARC majeurs',spawns:'Apparitions Raider',cases:'Caisses d’armes',metro:'Stations de métro',hatches:'Trappes Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Aucun affichage actif',review:'Position communautaire à vérifier ; apparition non garantie.',metroNote:'Extraction par métro · position à vérifier.',hatchNote:'Trappe Raider · position à vérifier.',close:'Fermer les détails'},
-    es:{show:'Mostrar en el mapa',count:n=>`${n} activos`,raiderLoot:'Raider y botín',extraction:'Extracción',major:'ARC grandes',spawns:'Apariciones Raider',cases:'Cajas de armas',metro:'Estaciones de metro',hatches:'Escotillas Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Nada activo',review:'Posición comunitaria por revisar; aparición no garantizada.',metroNote:'Extracción de metro · posición por revisar.',hatchNote:'Escotilla Raider · posición por revisar.',close:'Cerrar detalles'}
+    es:{show:'Mostrar en el mapa',count:n=>`${n} activos`,raiderLoot:'Raider y botín',extraction:'Extracción',major:'ARC grandes',spawns:'Apariciones Raider',cases:'Cajas de armas',metro:'Estaciones de metro',hatches:'Escotillas Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Nada activo',review:'Posición comunitaria por revisar; aparición no garantizada.',metroNote:'Extracción de metro · posición por revisar.',hatchNote:'Escotilla Raider · posición por revisar.',close:'Cerrar detalles'},
+    it:{show:'Mostra sulla mappa',count:n=>`${n} attivi`,raiderLoot:'Raider e bottino',extraction:'Estrazione',major:'ARC di grandi dimensioni',spawns:'Punti di partenza dei Raider',cases:'Casse di armi',metro:'Stazioni della metropolitana',hatches:'Botole Raider',bastion:'Bastion',bombardier:'Bombardier',leaper:'Leaper',sentinel:'Sentinel',none:'Nessun livello attivo',review:'Posizione indicata dalla comunità, da verificare; comparsa non garantita.',metroNote:'Estrazione in metropolitana · posizione da verificare.',hatchNote:'Botola Raider · posizione da verificare.',close:'Chiudi i dettagli'}
   };
   const arcTypes=['bastion','bombardier','leaper','sentinel'];
   const arcCodes={bastion:'B',bombardier:'BO',leaper:'L',sentinel:'S'};
@@ -14,10 +15,10 @@
   const coreButtons=['layerRaiders','layerWeaponCases'].map(id=>document.getElementById(id)).filter(Boolean);
   const coreHomes=new Map(coreButtons.map(button=>[button,{parent:button.parentNode,next:button.nextSibling}]));
 
-  function language(){const l=(window.arcCurrentLanguage?.()||document.documentElement.lang||'de').slice(0,2).toLowerCase();return copy[l]?l:'de'}
+  function language(){const l=(window.RFTDataLabels?.language()||window.arcCurrentLanguage?.()||document.documentElement.lang||'de').slice(0,2).toLowerCase();return copy[l]?l:'de'}
   function t(){return copy[language()]}
   function isBuried(){return document.getElementById('spawnMapSelect')?.value==='buried-city'}
-  function label(value){if(!value)return'';if(typeof value==='string')return value;return value[language()]||value.en||value.de||''}
+  function label(value){if(!value)return'';if(typeof value==='string')return value;const locale=language();return window.RFTDataLabels?.translation(value.en,locale)||value[locale]||value.en||value.de||''}
   function groupId(key){return `buriedCityLayerGroup-${key}`}
 
   function ensurePicker(){
