@@ -26,6 +26,10 @@ try {
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
   await installItemCatalogRoute(page,items);
+  await page.route('https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json',route=>{
+   const snapshot=[{id:'magnetic_accelerator',name:{en:'Magnetic Accelerator',it:'Acceleratore Magnetico'}},...Array.from({length:499},(_,i)=>({id:'snapshot_fixture_'+i,name:{en:'Fixture '+i}}))];
+   return route.fulfill({json:{schema:'ramas-field-tool-item-snapshot',formatVersion:1,count:snapshot.length,items:snapshot}});
+  });
   await page.route('https://raw.githubusercontent.com/RaidTheory/arcraiders-data/*/bots.json',route=>route.fulfill({json:fixture.bots}));
   const questUrl='https://raw.githubusercontent.com/RaidTheory/arcraiders-data/main/quests/location_test.json';
   await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',route=>route.fulfill({json:[{name:'location_test.json',type:'file',download_url:questUrl}]}));
@@ -51,8 +55,8 @@ try {
    ['en','Magnetic Accelerator','Possible find locations','Dam Battlegrounds','Magnetic Accelerator'],
    ['fr','Accélérateur Magnétique','Lieux possibles','Champ de bataille du barrage','Accélérateur Magnétique'],
    ['es','Acelerador Magnético','Posibles lugares','Campos de batalla de la presa','Acelerador Magnético'],
-   // The fixture has no Italian item-name translation; keep that game data unchanged.
-   ['it','Magnetic Accelerator','Possibili luoghi','Campi di battaglia della diga','Magnetic Accelerator']
+   // English stays searchable; the controlled snapshot supplies the matching Italian name.
+   ['it','Magnetic Accelerator','Possibili luoghi','Campi di battaglia della diga','Acceleratore Magnetico']
   ]) {
    await page.locator('#appBack').click();
    await page.locator('#arcLanguageButton').click();await page.locator(`#arcLanguageMenu [data-arc-language="${language}"]`).click();
@@ -76,6 +80,12 @@ try {
    }
 
   }
+  await q.fill('Mini Pump');
+  await expect(page.locator('.card[data-item-id=mini_pump]')).toContainText('Nome originale · traduzione mancante');
+  await q.fill('Basic Camera');
+  const camera=page.locator('.card[data-item-id=basic_camera]');
+  await expect(camera.locator('.desc')).toContainText('Descrizione non ancora disponibile in italiano.');
+  await expect(camera.locator('.desc')).not.toContainText('Workbench');
   await q.fill('');await expect(page.locator('#out .card')).toHaveCount(0);
   await q.fill('Wires');const plain=page.locator('#out .card[data-item-id="wires"]');await expect(plain).toBeVisible();
   // Existing UX deliberately shows a localized no-data message rather than hiding the section.

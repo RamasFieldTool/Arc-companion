@@ -138,6 +138,20 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await p.waitForTimeout(350);if(await p.locator('#pendolaDraftNotice strong').textContent()!==title)throw Error('Draft translation was overwritten');
  const zoo={en:'Zoom in',fr:'Zoom avant',es:'Acercar',it:'Ingrandisci',de:'Karte vergrößern'};
  if(await p.locator('#spawnZoomIn').getAttribute('aria-label')!==zoo[code])throw Error('Map controls not localized for '+code);
+ const freight={de:'Frachtterminal',en:'Freight Terminal',fr:'Terminal de fret',es:'Terminal de carga',it:'Terminal merci'}[code];
+ await p.waitForFunction(label=>[...document.querySelectorAll('#pendolaOverlay text')].some(n=>n.textContent===label),freight);
+ const telescope={de:'Weltraumteleskop',en:'Space Telescope',fr:'Télescope spatial',es:'Telescopio espacial',it:'Telescopio spaziale'}[code];
+ if(!(await p.locator('#pendolaPlaceNames p').textContent()).includes(telescope))throw Error('Landmark list not localized for '+code);
+ if(code==='it'||code==='de'){
+  const picker=p.locator('#pendolaLayerPicker'),toggle=p.locator('[data-pendola-layer=cases]');
+  if(!await picker.getAttribute('open')&&!await toggle.isVisible())await picker.locator('summary').click();
+  if(await toggle.getAttribute('aria-pressed')!=='true')await toggle.click();
+  const marker=p.locator('#pendolaLocationMarkers .pendola-cases').first(),label=code==='it'?'Cassa di armi':'Waffenkiste';
+  if(!(await marker.getAttribute('aria-label')).startsWith(label))throw Error('Case marker not localized for '+code);
+  await marker.evaluate(b=>b.click());
+  if(!(await p.locator('#pendolaLocationDetails strong').textContent()).startsWith(label))throw Error('Case details not localized for '+code);
+ }
+
  const select=p.locator('#spawnMapSelect'),button=p.locator('#layerRaiders');
  const mapCopy={de:['Karte auswählen','Wähle oben','Möglicher Raider-Spawn','Kartenhinweis'],en:['Select map','Choose Raider','Possible Raider spawn','Map correction'],fr:['Choisir une carte','Choisissez une couche','Position de départ possible','Correction de carte'],es:['Elegir mapa','Elige una capa','Posición inicial posible','Corrección del mapa'],it:['Scegli la mappa','Scegli un livello','Possibile punto di partenza','Correzione della mappa']};
  const [selectLabel,ready,markerLabel,mail]=mapCopy[code];
