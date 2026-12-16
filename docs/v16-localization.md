@@ -22,3 +22,8 @@ The local schedule and the 16 December 2026 live schedule had 18 distinct condit
 The shared map view now owns its five-language selector, status, marker descriptions, attribution labels and correction-email draft instead of letting global FR/ES replacements overwrite the view. Map IDs, coordinates, source URLs and illustration images are unchanged. Map-specific overlays and labels printed into images are separate surfaces and are not claimed as complete.
 
 Dam Battlegrounds and Buried City now localize the layer controls in Italian instead of falling back to German. Dam's untranslated extraction names and descriptive ARC locations use editorial equivalents; Italian also has the existing Buried City station, hatch and marker notes. These are presentation changes only. Coordinates, source metadata, IDs and verification status are unchanged.
+
+### Follow-up: live item card language
+The description and recycling hint now use the selected UI language instead of the older German/English search engine toggle. When the source has descriptive text but no translation for the selected language, the card explicitly says the translation is unavailable; an item with no description still shows none. Structured recycling data and explicit non-recyclability are kept distinct. No source records, IDs, recipes, quantities or saved progress are rewritten.
+
+Open: matching missing live item names against the existing verified catalog snapshot, without guessing names or losing the ability to search by the original form. Community content and remaining map text are separate checks.

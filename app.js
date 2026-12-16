@@ -134,7 +134,31 @@ function itemName(i){
   if(lang==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
 }
-function itemDesc(i){return i?.description?text(i.description):(i?.rftUse?text(i.rftUse):i?.use||'')}
+const catalogTextCopy={
+  de:{description:'Beschreibung noch nicht auf Deutsch verfügbar.',recycle:'Recyclinghinweis noch nicht auf Deutsch verfügbar.',noRecycle:'Keine Recyclingdaten',notRecyclable:'Nicht recycelbar'},
+  en:{description:'Description not available in English yet.',recycle:'Recycling note not available in English yet.',noRecycle:'No recycling data',notRecyclable:'Not recyclable'},
+  fr:{description:'Description pas encore disponible en français.',recycle:'Note de recyclage pas encore disponible en français.',noRecycle:'Aucune donnée de recyclage',notRecyclable:'Non recyclable'},
+  es:{description:'Descripción aún no disponible en español.',recycle:'Nota de reciclaje aún no disponible en español.',noRecycle:'No hay datos de reciclaje',notRecyclable:'No reciclable'},
+  it:{description:'Descrizione non ancora disponibile in italiano.',recycle:'Nota sul riciclo non ancora disponibile in italiano.',noRecycle:'Nessun dato sul riciclo',notRecyclable:'Non riciclabile'}
+};
+function catalogLocale(){return window.RFTDataLabels?.language()||lang}
+function itemCatalogCopy(locale=catalogLocale()){return catalogTextCopy[locale]||catalogTextCopy.en}
+function hasCatalogText(value){return typeof value==='string'&&value.trim()!==''&&value.trim()!=='—'}
+function localizedCatalogField(value,locale){
+  if(typeof value==='string')return locale==='en'&&hasCatalogText(value)?value:'';
+  const exact=value?.[locale];
+  return hasCatalogText(exact)?exact:'';
+}
+function hasAnyCatalogText(value){
+  return hasCatalogText(value)||Boolean(value&&typeof value==='object'&&Object.values(value).some(hasCatalogText));
+}
+function itemDesc(i){
+  const locale=catalogLocale();
+  const legacy=(locale==='de'?(i?.use||i?.useDe||i?.use_de):locale==='en'?(i?.useEn||i?.use_en):'');
+  return localizedCatalogField(i?.description,locale)||localizedCatalogField(i?.rftUse,locale)||
+    (hasCatalogText(legacy)?legacy:'')||
+    ([i?.description,i?.rftUse,i?.use,i?.useDe,i?.use_de,i?.useEn,i?.use_en].some(hasAnyCatalogText)?itemCatalogCopy(locale).description:'');
+}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
 let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
@@ -275,17 +299,19 @@ function goalDecision(i){
 }
 
 function recyclingText(i){
-  if(i.recyclingPending)return text(i.description);
+  const locale=catalogLocale(),copy=itemCatalogCopy(locale);
+  if(i.recyclingPending)return itemDesc(i);
   const rec=i.recyclesInto;
-  if(i.recyclable===false)return ({de:'Nicht recycelbar',en:'Not recyclable',fr:'Non recyclable',es:'No reciclable',it:'Non riciclabile'})[window.RFTDataLabels?.language()||lang]||'Not recyclable';
+  if(i.recyclable===false)return copy.notRecyclable;
   if(rec && typeof rec==='object' && Object.keys(rec).length){
     return Object.entries(rec).map(([id,n])=>{
       const target=itemById(id);
       return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
     }).join(' · ');
   }
-  if(i.recycle && i.recycle!=='—') return i.recycle;
-  return tr('noRecycle');
+  const legacy=locale==='de'?(i.recycle||i.recycleDe||i.recycle_de):locale==='en'?(i.recycleEn||i.recycle_en):'';
+  if(hasCatalogText(legacy))return legacy;
+  return [i.recycle,i.recycleDe,i.recycle_de,i.recycleEn,i.recycle_en].some(hasCatalogText)?copy.recycle:copy.noRecycle;
 }
 
 // One recipe presentation for every regular item, independent of release date or type.

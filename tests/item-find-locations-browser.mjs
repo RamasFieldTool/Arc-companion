@@ -4,7 +4,16 @@ import { installItemCatalogRoute } from './helpers/item-catalog.mjs';
 const base=process.env.BASE_URL||'http://127.0.0.1:4173/';
 const fixture=JSON.parse(await readFile(new URL('./fixtures/item-find-locations.json',import.meta.url),'utf8'));
 const local=JSON.parse(await readFile(new URL('../items.json',import.meta.url),'utf8'));
-const items=[...fixture.items,local.find(item=>item.id==='wires')];
+const descriptionCopy={
+ de:['Prüfbeschreibung DE','Beschreibung noch nicht auf Deutsch verfügbar.','Nicht recycelbar'],
+ en:['Fixture description EN','Description not available in English yet.','Not recyclable'],
+ fr:['Description de test FR','Description pas encore disponible en français.','Non recyclable'],
+ es:['Descripción de prueba ES','Descripción aún no disponible en español.','No reciclable'],
+ it:['Descrizione di prova IT','Descrizione non ancora disponibile in italiano.','Non riciclabile']
+};
+const fullFixture={id:'locale_full_probe',name:Object.fromEntries(Object.keys(descriptionCopy).map(code=>[code,'Locale Full Probe'])),description:Object.fromEntries(Object.entries(descriptionCopy).map(([code,copy])=>[code,copy[0]])),recyclable:false};
+const partialFixture={id:'locale_partial_probe',name:{en:'Locale Partial Probe'},description:{de:'Nur deutscher Ausgangstext'},recyclable:false};
+const items=[...fixture.items,local.find(item=>item.id==='wires'),fullFixture,partialFixture];
 const browser=await chromium.launch({headless:true});
 try {
  await mkdir('test-artifacts/ui',{recursive:true});
@@ -53,6 +62,18 @@ try {
    await q.fill(query);await expect(card).toBeVisible();await expect(details.locator('summary')).toHaveText(title);
    await expect(details.locator('.find-locations-body')).toBeVisible();await expect(details).toContainText(map);
    await expect(card.locator('h3')).toHaveText(label);
+   if(theme==='dark'&&viewport.width===360){
+    const [translated,unavailable,notRecyclable]=descriptionCopy[language];
+    await q.fill('locale full probe');
+    const full=page.locator('.card[data-item-id="locale_full_probe"]');
+    await expect(full.locator('.desc')).toContainText(translated);
+    await expect(full.locator('.recycle')).toContainText(notRecyclable);
+    await q.fill('locale partial probe');
+    const partial=page.locator('.card[data-item-id="locale_partial_probe"]');
+    await expect(partial.locator('.desc')).toContainText(language==='de'?'Nur deutscher Ausgangstext':unavailable);
+    if(language!=='de')await expect(partial.locator('.desc')).not.toContainText('Nur deutscher Ausgangstext');
+   }
+
   }
   await q.fill('');await expect(page.locator('#out .card')).toHaveCount(0);
   await q.fill('Wires');const plain=page.locator('#out .card[data-item-id="wires"]');await expect(plain).toBeVisible();

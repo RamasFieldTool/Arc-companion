@@ -75,36 +75,6 @@ function recyclingMatchText(i,query){
   return hits.join(' · ');
 }
 
-// Avoid German legacy fallback strings leaking into English mode.
-itemDesc=function(i){
-  if(i?.rftConfirmedUpdate)return text(i.description);
-  if(i?.description){
-    if(lang==='en') return i.description.en || '';
-    return i.description.de || i.description.en || '';
-  }
-  if(lang==='en') return i?.useEn || i?.use_en || '';
-  return i?.use || i?.useDe || i?.use_de || '';
-};
-
-recyclingText=function(i){
-  if(i?.recyclingPending)return text(i.description);
-  const rec=i?.recyclesInto;
-  if(rec && typeof rec==='object' && Object.keys(rec).length){
-    return Object.entries(rec).map(([id,n])=>{
-      const target=itemById(id);
-      return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
-    }).join(' · ');
-  }
-
-  if(lang==='en'){
-    const english=i?.recycleEn || i?.recycle_en;
-    return english && english!=='—' ? english : tr('noRecycle');
-  }
-
-  const german=i?.recycle || i?.recycleDe || i?.recycle_de;
-  return german && german!=='—' ? german : tr('noRecycle');
-};
-
 const SEARCH_RESULT_COPY={
   de:{directHits:'Direkte Treffer',recycleSources:'Durch Recycling erhältlich',recycleSourceHint:'Diese Items enthalten den gesuchten Gegenstand beim Zerlegen.',yields:'Ergibt'},
   en:{directHits:'Direct matches',recycleSources:'Available through recycling',recycleSourceHint:'These items yield the searched item when recycled.',yields:'Yields'},
