@@ -198,6 +198,15 @@ function itemById(id){
   }
   return itemIndex.get(id);
 }
+const missingItemLabel={de:'Gegenstandsname fehlt',en:'Item name unavailable',fr:'Nom de l’objet indisponible',es:'Nombre del objeto no disponible',it:'Nome dell’oggetto non disponibile'};
+// Keep the ID visible for identification, but do not turn it into an English-looking name.
+function referenceItemName(id,names,locale=catalogLocale()){
+  const item=itemById(id);
+  if(item)return itemName(item);
+  const translated=window.RFTWeaponCopy?.item(id,locale)||names?.[id]?.[locale];
+  return hasCatalogText(translated)?translated:`${missingItemLabel[locale]||missingItemLabel.en} [${id}]`;
+}
+
 function key(goalId,level){return `${goalId}:${level}`}
 function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
 function getQuestState(id){return questStates[id]||'open'}
@@ -299,8 +308,7 @@ function drawSummary(){
     return;
   }
   summaryEl.innerHTML=entries.map(([id,r])=>{
-    const i=itemById(id);
-    const name=i?itemName(i):id.replaceAll('_',' ');
+    const name=referenceItemName(id);
     const have=owned[id]||0;
     const missing=Math.max(0,r.total-have);
     return `<div class="sumrow">
@@ -333,8 +341,7 @@ function recyclingText(i){
   if(i.recyclable===false)return copy.notRecyclable;
   if(rec && typeof rec==='object' && Object.keys(rec).length){
     return Object.entries(rec).map(([id,n])=>{
-      const target=itemById(id);
-      return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
+      return `${n}× ${referenceItemName(id)}`;
     }).join(' · ');
   }
   const legacy=locale==='de'?(i.recycle||i.recycleDe||i.recycle_de):locale==='en'?(i.recycleEn||i.recycle_en):'';
@@ -349,7 +356,7 @@ function itemRecipeHtml(i){
   if(!materials.length)return '';
   const locale=window.RFTDataLabels?.language()||lang;
   const labels={de:['Herstellung','Bauplan erforderlich','API-dokumentiert · noch nicht im Spiel bestätigt','Quelle'],en:['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'],fr:['Fabrication','Plan requis','Documenté par l’API · non confirmé en jeu','Source'],es:['Fabricación','Plano necesario','Documentado por la API · sin confirmar en el juego','Fuente'],it:['Creazione','Progetto richiesto','Documentato dall’API · non confermato nel gioco','Fonte']}[locale]||['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'];
-  const materialName=id=>{const target=itemById(id);return target?itemName(target):i.rftRecipeMaterialNames?.[id]?.[locale]||i.rftRecipeMaterialNames?.[id]?.en||id.replaceAll('_',' ')};
+  const materialName=id=>referenceItemName(id,i.rftRecipeMaterialNames,locale);
   const bench=i.craftBench?String(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):i.craftBench).replaceAll('_',' '):'';
   const evidence=i.rftRecipeEvidence;
   const url=evidence?.source&&/^https:\/\//.test(evidence.source)?evidence.source:null;
@@ -429,20 +436,18 @@ function drawItems(){
 function questItemsText(arr){
   if(!Array.isArray(arr)||!arr.length) return '';
   return arr.map(r=>{
-    const i=itemById(r.itemId);
-    return `${r.quantity}× ${i?itemName(i):r.itemId.replaceAll('_',' ')}`;
+    return `${r.quantity}× ${referenceItemName(r.itemId)}`;
   }).join(' · ');
 }
 
 function questItemsHtml(arr){
   return (Array.isArray(arr)?arr:[]).map(row=>{
-    const item=itemById(row.itemId);
-    return window.RFTItemImages.label(row.itemId,`${row.quantity}× ${item?itemName(item):row.itemId.replaceAll('_',' ')}`);
+    return window.RFTItemImages.label(row.itemId,`${row.quantity}× ${referenceItemName(row.itemId)}`);
   }).join(' · ');
 }
 function recyclingHtml(item){
   if(!item.recyclingPending&&item.recyclable!==false&&item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
-    return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${itemById(id)?itemName(itemById(id)):id.replaceAll('_',' ')}`)).join(' · ');
+    return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${referenceItemName(id)}`)).join(' · ');
   }
   return escapeHtml(recyclingText(item));
 }

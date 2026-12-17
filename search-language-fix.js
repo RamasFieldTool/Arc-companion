@@ -69,8 +69,7 @@ function recyclingMatchText(i,query){
     const corpus={normal,compact:normal.replace(/\s+/g,'')};
     return corpusMatches(corpus,terms);
   }).map(([id,n])=>{
-    const target=itemById(id);
-    return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
+    return `${n}× ${referenceItemName(id)}`;
   });
   return hits.join(' · ');
 }

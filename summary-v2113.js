@@ -96,8 +96,7 @@
   drawSummary=function(){
     const req=combinedRequirementMap();
     const rows=Object.entries(req).map(([id,r])=>{
-      const item=itemById(id);
-      const name=item?itemName(item):id.replaceAll('_',' ');
+      const name=referenceItemName(id);
       const have=owned[id]||0;
       const missing=Math.max(0,r.total-have);
       return {id,r,name,have,missing};
