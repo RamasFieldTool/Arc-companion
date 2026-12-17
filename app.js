@@ -350,19 +350,27 @@ function itemRecipeHtml(i){
   const locale=window.RFTDataLabels?.language()||lang;
   const labels={de:['Herstellung','Bauplan erforderlich','API-dokumentiert · noch nicht im Spiel bestätigt','Quelle'],en:['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'],fr:['Fabrication','Plan requis','Documenté par l’API · non confirmé en jeu','Source'],es:['Fabricación','Plano necesario','Documentado por la API · sin confirmar en el juego','Fuente'],it:['Creazione','Progetto richiesto','Documentato dall’API · non confermato nel gioco','Fonte']}[locale]||['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'];
   const materialName=id=>{const target=itemById(id);return target?itemName(target):i.rftRecipeMaterialNames?.[id]?.[locale]||i.rftRecipeMaterialNames?.[id]?.en||id.replaceAll('_',' ')};
-  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?'Gunsmith':i.craftBench).replaceAll('_',' '):'';
+  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):i.craftBench).replaceAll('_',' '):'';
   const evidence=i.rftRecipeEvidence;
   const url=evidence?.source&&/^https:\/\//.test(evidence.source)?evidence.source:null;
   return `<details class="item-recipe" data-item-recipe><summary>${escapeHtml(labels[0])}</summary>${bench?`<p>${escapeHtml(bench)}</p>`:''}${i.blueprintLocked===true?`<p>${escapeHtml(labels[1])}</p>`:''}<ul>${materials.map(([id,n])=>`<li>${formatNum(n)}× ${escapeHtml(materialName(id))}</li>`).join('')}</ul>${evidence?`<small>${escapeHtml(labels[2])}</small>`:''}${url?`<p><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels[3])}</a></p>`:''}</details>`;
 }
 
+const amplifiedCardCopy={
+  de:{legendary:'Legendäre verstärkte Variante',tier:'Verstärkt: 5. Qualitätsstufe',note:'Modulklasse nach Seltenheit; Kosten und Werte noch nicht bestätigt.',options:'Aufwertungsoptionen (Community, unbestätigt)',open:'Waffenplaner öffnen'},
+  en:{legendary:'Legendary amplified variant',tier:'Amplified: 5th quality tier',note:'Module class by rarity; costs and stats not yet confirmed.',options:'Upgrade options (community, unverified)',open:'Open weapon planner'},
+  fr:{legendary:'Variante amplifiée légendaire',tier:'Amplifiée : 5e niveau de qualité',note:'Classe de module selon la rareté ; coûts et caractéristiques non confirmés.',options:'Options d’amélioration (communauté, non confirmées)',open:'Ouvrir le planificateur d’armes'},
+  es:{legendary:'Variante amplificada legendaria',tier:'Amplificada: 5.º nivel de calidad',note:'Clase del módulo según la rareza; costes y estadísticas sin confirmar.',options:'Opciones de mejora (comunidad, sin confirmar)',open:'Abrir el planificador de armas'},
+  it:{legendary:'Variante potenziata leggendaria',tier:'Potenziata: 5º grado di qualità',note:'Classe del modulo in base alla rarità; costi e statistiche non ancora confermati.',options:'Opzioni di miglioramento (community, non verificate)',open:'Apri il pianificatore delle armi'}
+};
+
 function card(i){
   const amplified=window.RFTAmplified?.byId?.[i.id]||window.RFTAmplified?.data?.families?.find(f=>i.id===f.id+'_amplified');
-  const amplifiedLabel=['aphelion','equalizer','jupiter'].includes(amplified?.family||amplified?.id)?(lang==='de'?'Legendäre Amplified-Variante':'Legendary amplified variant'):(lang==='de'?'Amplified: 5. Qualitätsstufe':'Amplified: 5th quality tier');
-  const amplifiedNote=lang==='de'?'Modulklasse nach Seltenheit; Kosten und Werte noch nicht bestätigt.':'Module class by rarity; costs and stats not yet confirmed.';
+  const locale=catalogLocale();
+  const copy=amplifiedCardCopy[locale]||amplifiedCardCopy.en;
+  const amplifiedLabel=['aphelion','equalizer','jupiter'].includes(amplified?.family||amplified?.id)?copy.legendary:copy.tier;
   const amplifiedOptions=amplified?.researchedUpgradeOptions||[];
-  const optionHeading=lang==='de'?'Upgrade-Optionen (Community, unbestätigt)':'Upgrade options (community, unverified)';
-  const optionHtml=amplifiedOptions.length?`<div class="amplified-search-note"><strong>${escapeHtml(optionHeading)}</strong><ul>${amplifiedOptions.map(option=>`<li>${escapeHtml(option.name)}</li>`).join('')}</ul></div>`:'';
+  const optionHtml=amplifiedOptions.length?`<div class="amplified-search-note"><strong>${escapeHtml(copy.options)}</strong><ul>${amplifiedOptions.map(option=>`<li>${escapeHtml(window.RFTAmplified.optionName(option.name,locale))}</li>`).join('')}</ul></div>`:'';
   const type=typeName(i.type);
   const rarity=rarityName(i.rarity||'');
   const desc=itemDesc(i);
@@ -383,9 +391,9 @@ function card(i){
       <div class="fact"><span>${tr('weight')}</span><b>${itemWeight(i)==null?'—':formatNum(itemWeight(i))+' kg'}</b></div>
       <div class="fact"><span>${tr('stack')}</span><b>${formatNum(itemStack(i))}</b></div>
     </div>
-    ${amplified?`<div class="amplified-search-note"><strong>${escapeHtml(amplifiedLabel)}</strong> · MK ${escapeHtml(amplified.moduleMark)}<small>${escapeHtml(amplifiedNote)}</small></div>`:''}
+    ${amplified?`<div class="amplified-search-note"><strong>${escapeHtml(amplifiedLabel)}</strong> · MK ${escapeHtml(amplified.moduleMark)}<small>${escapeHtml(copy.note)}</small></div>`:''}
     ${optionHtml}
-    ${amplified?`<button type="button" class="rft-amplified-open" data-amplified-family="${escapeHtml(amplified.family||amplified.id)}">${lang==='de'?'Waffenplaner öffnen':'Open weapon planner'}</button>`:''}
+    ${amplified?`<button type="button" class="rft-amplified-open" data-amplified-family="${escapeHtml(amplified.family||amplified.id)}">${escapeHtml(copy.open)}</button>`:''}
     ${itemRecipeHtml(i)}
     ${window.RFTAmplified?.materialUseHtml(i.id)||''}
     ${desc?`<div class="desc"><b>${escapeHtml(tr('use'))}:</b> ${escapeHtml(desc)}</div>`:''}
