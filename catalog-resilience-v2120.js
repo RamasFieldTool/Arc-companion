@@ -20,6 +20,7 @@
   const GITHUB_BATCH_SIZE=12;
   let preferredBackup=null;
   let snapshotCatalogPromise=null;
+  let snapshotGeneratedAt=null;
   let githubCatalogPromise=null;
 
   // Session-only diagnostics: no personal data, URLs with query parameters or saved user state.
@@ -118,7 +119,7 @@
       const items=validateCatalogItems(snapshot.items,'Ramas snapshot',500);
       if(Number(snapshot.count)!==items.length) throw new Error(`Ramas snapshot: count mismatch ${snapshot.count}/${items.length}`);
       record('snapshot','valid',{count:items.length});
-      setMeta('snapshot',false,{total:items.length,generatedAt:snapshot.generatedAt||null});
+      snapshotGeneratedAt=snapshot.generatedAt||null;
       return items;
     })().catch(error=>{
       snapshotCatalogPromise=null;
@@ -126,6 +127,12 @@
     });
     return snapshotCatalogPromise;
   }
+
+  // A names-only view of the existing validated snapshot. Unlike source selection,
+  // this query does not change the active catalog, freshness status or saved data.
+  window.RFTReadSnapshotItemNames=async()=>Object.fromEntries((await loadSnapshotCatalog())
+    .filter(item=>item.name&&typeof item.name==='object'&&typeof item.name.en==='string')
+    .map(item=>[item.id,Object.fromEntries(['de','en','fr','es','it'].filter(code=>typeof item.name[code]==='string').map(code=>[code,item.name[code]]))]));
 
   async function fetchGithubItem(file){
     const response=await fetchWithTimeout(file.download_url,{cache:'no-store'},GITHUB_TIMEOUT_MS);
@@ -210,6 +217,7 @@
 
   async function snapshotResponseFor(input){
     const catalog=await loadSnapshotCatalog();
+    setMeta('snapshot',false,{total:catalog.length,generatedAt:snapshotGeneratedAt});
     return responseForCatalog(input,catalog,'Ramas-Snapshot');
   }
 
@@ -223,7 +231,8 @@
   async function selectBackup(reason){
     let snapshotError;
     try{
-      await loadSnapshotCatalog();
+      const catalog=await loadSnapshotCatalog();
+      setMeta('snapshot',false,{total:catalog.length,generatedAt:snapshotGeneratedAt});
       preferredBackup='snapshot';
       record('selection','snapshot');
       console.warn('Using validated Ramas catalog snapshot.',reason);

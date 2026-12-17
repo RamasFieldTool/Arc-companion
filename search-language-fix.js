@@ -27,7 +27,7 @@ function directItemSearchCorpus(i){
   const values=[
     i?.id,
     i?.name?.de,i?.name?.en,i?.name?.fr,i?.name?.es,i?.name?.it,
-    i?.de,i?.en
+    i?.de,i?.en,...Object.values(snapshotNamesFor(i)||{}),localizedItemName(i)
   ];
   const normal=searchNorm(values.filter(Boolean).join(' '));
   return {normal,compact:normal.replace(/\s+/g,'')};
@@ -69,41 +69,10 @@ function recyclingMatchText(i,query){
     const corpus={normal,compact:normal.replace(/\s+/g,'')};
     return corpusMatches(corpus,terms);
   }).map(([id,n])=>{
-    const target=itemById(id);
-    return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
+    return `${n}× ${referenceItemName(id)}`;
   });
   return hits.join(' · ');
 }
-
-// Avoid German legacy fallback strings leaking into English mode.
-itemDesc=function(i){
-  if(i?.rftConfirmedUpdate)return text(i.description);
-  if(i?.description){
-    if(lang==='en') return i.description.en || '';
-    return i.description.de || i.description.en || '';
-  }
-  if(lang==='en') return i?.useEn || i?.use_en || '';
-  return i?.use || i?.useDe || i?.use_de || '';
-};
-
-recyclingText=function(i){
-  if(i?.recyclingPending)return text(i.description);
-  const rec=i?.recyclesInto;
-  if(rec && typeof rec==='object' && Object.keys(rec).length){
-    return Object.entries(rec).map(([id,n])=>{
-      const target=itemById(id);
-      return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
-    }).join(' · ');
-  }
-
-  if(lang==='en'){
-    const english=i?.recycleEn || i?.recycle_en;
-    return english && english!=='—' ? english : tr('noRecycle');
-  }
-
-  const german=i?.recycle || i?.recycleDe || i?.recycle_de;
-  return german && german!=='—' ? german : tr('noRecycle');
-};
 
 const SEARCH_RESULT_COPY={
   de:{directHits:'Direkte Treffer',recycleSources:'Durch Recycling erhältlich',recycleSourceHint:'Diese Items enthalten den gesuchten Gegenstand beim Zerlegen.',yields:'Ergibt'},
@@ -146,6 +115,7 @@ drawItems=function(){
     return;
   }
 
+  requestCatalogNameTranslations();
   const direct=items.filter(i=>matchesDirectItemSearch(i,query));
   const directIds=new Set(direct.map(i=>i.id));
   const recycling=items.filter(i=>!directIds.has(i.id)&&matchesRecyclingOutput(i,query));
@@ -164,6 +134,22 @@ drawItems=function(){
     ${direct.length?`<section class="search-result-group"><div class="search-group-head"><b>${copy.directHits}</b><span>${direct.length}</span></div><div class="search-group-list">${direct.map(card).join('')}</div></section>`:''}
     ${recycling.length?`<section class="search-result-group recycle-group"><div class="search-group-head"><div><b>${copy.recycleSources}</b><small>${copy.recycleSourceHint}</small></div><span>${recycling.length}</span></div><div class="recycle-source-list">${recycling.map(i=>recyclingSourceCard(i,query)).join('')}</div></section>`:''}
   `;
+};
+
+// A background name refresh must not close a recipe or upgrade the reader
+// just opened. Keep the state per result group and stable item ID.
+window.RFTRefreshSearchNames=()=>{
+  const open=new Set();
+  const pair=node=>{
+    const card=node.closest('.card[data-item-id]');
+    if(!card)return '';
+    const kind=node.hasAttribute('data-amplified-use')?'amplified:'+node.dataset.amplifiedUse:
+      node.hasAttribute('data-item-recipe')?'recipe':'';
+    return kind?JSON.stringify([card.dataset.itemId,Boolean(card.closest('.recycle-source-card')),kind]):'';
+  };
+  out.querySelectorAll('details[open]').forEach(node=>{const id=pair(node);if(id)open.add(id)});
+  drawItems();
+  out.querySelectorAll('details').forEach(node=>{if(open.has(pair(node)))node.open=true});
 };
 
 // Replace the listener captured by app.js instead of rendering every keystroke twice.

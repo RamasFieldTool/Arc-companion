@@ -138,6 +138,20 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await p.waitForTimeout(350);if(await p.locator('#pendolaDraftNotice strong').textContent()!==title)throw Error('Draft translation was overwritten');
  const zoo={en:'Zoom in',fr:'Zoom avant',es:'Acercar',it:'Ingrandisci',de:'Karte vergrößern'};
  if(await p.locator('#spawnZoomIn').getAttribute('aria-label')!==zoo[code])throw Error('Map controls not localized for '+code);
+ const freight={de:'Frachtterminal',en:'Freight Terminal',fr:'Terminal de fret',es:'Terminal de carga',it:'Terminal merci'}[code];
+ await p.waitForFunction(label=>[...document.querySelectorAll('#pendolaOverlay text')].some(n=>n.textContent===label),freight);
+ const telescope={de:'Weltraumteleskop',en:'Space Telescope',fr:'Télescope spatial',es:'Telescopio espacial',it:'Telescopio spaziale'}[code];
+ if(!(await p.locator('#pendolaPlaceNames p').textContent()).includes(telescope))throw Error('Landmark list not localized for '+code);
+ if(code==='it'||code==='de'){
+  const picker=p.locator('#pendolaLayerPicker'),toggle=p.locator('[data-pendola-layer=cases]');
+  if(!await picker.getAttribute('open')&&!await toggle.isVisible())await picker.locator('summary').click();
+  if(await toggle.getAttribute('aria-pressed')!=='true')await toggle.click();
+  const marker=p.locator('#pendolaLocationMarkers .pendola-cases').first(),label=code==='it'?'Cassa di armi':'Waffenkiste';
+  if(!(await marker.getAttribute('aria-label')).startsWith(label))throw Error('Case marker not localized for '+code);
+  await marker.evaluate(b=>b.click());
+  if(!(await p.locator('#pendolaLocationDetails strong').textContent()).startsWith(label))throw Error('Case details not localized for '+code);
+ }
+
  const select=p.locator('#spawnMapSelect'),button=p.locator('#layerRaiders');
  const mapCopy={de:['Karte auswählen','Wähle oben','Möglicher Raider-Spawn','Kartenhinweis'],en:['Select map','Choose Raider','Possible Raider spawn','Map correction'],fr:['Choisir une carte','Choisissez une couche','Position de départ possible','Correction de carte'],es:['Elegir mapa','Elige una capa','Posición inicial posible','Corrección del mapa'],it:['Scegli la mappa','Scegli un livello','Possibile punto di partenza','Correzione della mappa']};
  const [selectLabel,ready,markerLabel,mail]=mapCopy[code];
@@ -151,6 +165,60 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await marker.evaluate(el=>el.click());
  const draft=new URL(await p.locator('#spawnSelected .spawn-selected-report').getAttribute('href'));
  if(!draft.searchParams.get('subject').startsWith(mail+': riven-tides'))throw Error('Draft subject not localized for '+code);
+ const caseCopy={
+   de:['Mögliche Waffenkiste','Position ungefähr','Kartierte mögliche Positionen'],
+   en:['Possible Weapon Case','Approximate position','Mapped possible locations'],
+   fr:['Caisse d’armes possible','Position approximative','Emplacements possibles cartographiés'],
+   es:['Posible caja de armas','Posición aproximada','Ubicaciones posibles cartografiadas'],
+   it:['Possibile cassa di armi','Posizione approssimativa','Posizioni possibili mappate']
+ }[code];
+ await select.selectOption('dam-battlegrounds');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='dam-battlegrounds');
+ await p.locator('#layerWeaponCases').click();
+ const caseMarker=p.locator('#weaponCaseMarkers button').first();
+ await caseMarker.waitFor({state:'visible'});
+ if(!(await caseMarker.getAttribute('aria-label')).startsWith(caseCopy[0]))throw Error('Weapon Case map marker not localized for '+code);
+ await caseMarker.evaluate(el=>el.click());
+ if(!(await p.locator('#spawnSelected').textContent()).includes(caseCopy[1]))throw Error('Weapon Case confidence not localized for '+code);
+ if(!(await p.locator('#spawnPendingBody').textContent()).startsWith(caseCopy[2]))throw Error('Weapon Case map summary not localized for '+code);
+ const arcCopy={
+   de:['Auf Karte anzeigen','Bastion · bei den Triebwerken','Details schliessen'],
+   en:['Show on map','Bastion · near the thrusters','Close details'],
+   fr:['Afficher sur la carte','Bastion · près des propulseurs','Fermer les détails'],
+   es:['Mostrar en el mapa','Bastion · cerca de los propulsores','Cerrar detalles'],
+   it:['Mostra sulla mappa','Bastion · vicino ai propulsori','Chiudi i dettagli']
+ }[code];
+ await select.selectOption('spaceport');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='spaceport');
+ const arcPicker=p.locator('#spaceportLayerPicker');
+ await arcPicker.locator('summary').click();
+ if(await arcPicker.locator('#spaceportLayerPickerTitle').textContent()!==arcCopy[0])throw Error('Spaceport layer picker not localized for '+code);
+ await arcPicker.locator('#layerSpaceportArc-bastion').click();
+ const arc=p.locator('[data-arc-id="BA-01"]');
+ if(!(await arc.getAttribute('aria-label')).startsWith(arcCopy[1]))throw Error('Spaceport marker not localized for '+code);
+ await arc.evaluate(el=>el.click());
+ const arcClose=p.locator('#spaceportArcDetails button');
+ if(await arcClose.getAttribute('aria-label')!==arcCopy[2])throw Error('Spaceport close button not localized for '+code);
+ await arcClose.click();
+ await p.locator('#spaceportArcDetails').waitFor({state:'hidden'});
+ if(code==='it'){
+  for(const [button,id,text] of [
+   ['layerSpaceportSpawns','RS-01','Punto di partenza segnalato dalla comunità 1'],
+   ['layerSpaceportCases','WC-01','Cassa di armi 1'],
+   ['layerSpaceportFreight','FE-01','Piazzale nord'],
+   ['layerSpaceportHatches','RH-01','Presso gli hangar a nord']
+  ]){
+   await arcPicker.locator('#'+button).click();
+   const mark=p.locator(`[data-freight-id="${id}"]`);
+   if(!(await mark.getAttribute('aria-label')).includes(text))throw Error('Missing Italian Spaceport location '+id);
+   await mark.evaluate(el=>el.click());
+   const detail=p.locator('#spaceportFreightDetails');
+   if(!(await detail.locator('strong').textContent()).includes(text))throw Error('Missing Italian Spaceport detail '+id);
+   await detail.locator('button').click();
+  }
+ }
+
+
  if(code==='it'){
   for(const [map,picker,toggle,layer,marker,markerText] of [
    ['dam-battlegrounds','damBattlegroundsLayerPicker','layerDamBattlegrounds-elevators','Ascensori','#damBattlegroundsOverlayMarkers button','Ascensore del complesso nord'],

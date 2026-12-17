@@ -127,14 +127,64 @@ const typeDE={
 
 function tr(k){return T[lang][k]}
 function text(obj){if(typeof obj==='string')return obj;const ui=window.RFTDataLabels?.language()||lang;return obj?.[ui]||obj?.en||obj?.de||''}
-function itemName(i){
-  const localized=window.RFTWeaponCopy?.item(i?.id,window.RFTDataLabels?.language()||lang);if(localized)return localized;
-  const original=i?.name?text(i.name):(lang==='de'?(i?.de||i?.en):(i?.en||i?.de))||i?.id||'';
-  // Keep stable IDs and saved player data unchanged; correct legacy German display only.
-  if(lang==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
+let catalogNameSnapshot=null,catalogNameRequest=null,catalogNameAttempt=0;
+const normalizedItemIdentity=value=>typeof value==='string'?value.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase():'';
+function snapshotNamesFor(i){
+  if(!i?.id||!catalogNameSnapshot||!Object.hasOwn(catalogNameSnapshot,i.id))return null;
+  const source=catalogNameSnapshot[i.id],english=normalizedItemIdentity(i.name?.en||i.en);
+  return english&&english===normalizedItemIdentity(source.en)?source:null;
+}
+function exactItemName(i,locale){
+  const local=window.RFTWeaponCopy?.item(i?.id,locale);
+  return [local,i?.name?.[locale],i?.[locale]].find(hasCatalogText)||'';
+}
+function localizedItemName(i,locale=catalogLocale()){
+  return exactItemName(i,locale)||snapshotNamesFor(i)?.[locale]?.trim()||'';
+}
+function requestCatalogNameTranslations(){
+  if(catalogNameSnapshot||catalogNameRequest||Date.now()-catalogNameAttempt<300000||!window.RFTReadSnapshotItemNames)return;
+  const locale=catalogLocale();
+  if(locale==='en'||!items.some(item=>!exactItemName(item,locale)&&normalizedItemIdentity(item.name?.en||item.en)))return;
+  catalogNameAttempt=Date.now();
+  catalogNameRequest=window.RFTReadSnapshotItemNames().then(index=>{
+    catalogNameSnapshot=index;
+    if(q.value.trim())window.RFTRefreshSearchNames?.();
+  }).catch(()=>{}).finally(()=>{catalogNameRequest=null});
+}
+function itemName(i,locale=catalogLocale()){
+  const original=localizedItemName(i,locale)||(i?.name?text(i.name):(i?.en||i?.de))||i?.id||'';
+  if(locale==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
 }
-function itemDesc(i){return i?.description?text(i.description):(i?.rftUse?text(i.rftUse):i?.use||'')}
+function itemNameNotice(i,locale=catalogLocale()){
+  if(locale==='en'||localizedItemName(i,locale))return '';
+  return {de:'Originalname · Übersetzung fehlt',fr:'Nom d’origine · traduction manquante',es:'Nombre original · falta traducción',it:'Nome originale · traduzione mancante'}[locale]||'';
+}
+const catalogTextCopy={
+  de:{description:'Beschreibung noch nicht auf Deutsch verfügbar.',recycle:'Recyclinghinweis noch nicht auf Deutsch verfügbar.',noRecycle:'Keine Recyclingdaten',notRecyclable:'Nicht recycelbar'},
+  en:{description:'Description not available in English yet.',recycle:'Recycling note not available in English yet.',noRecycle:'No recycling data',notRecyclable:'Not recyclable'},
+  fr:{description:'Description pas encore disponible en français.',recycle:'Note de recyclage pas encore disponible en français.',noRecycle:'Aucune donnée de recyclage',notRecyclable:'Non recyclable'},
+  es:{description:'Descripción aún no disponible en español.',recycle:'Nota de reciclaje aún no disponible en español.',noRecycle:'No hay datos de reciclaje',notRecyclable:'No reciclable'},
+  it:{description:'Descrizione non ancora disponibile in italiano.',recycle:'Nota sul riciclo non ancora disponibile in italiano.',noRecycle:'Nessun dato sul riciclo',notRecyclable:'Non riciclabile'}
+};
+function catalogLocale(){return window.RFTDataLabels?.language()||lang}
+function itemCatalogCopy(locale=catalogLocale()){return catalogTextCopy[locale]||catalogTextCopy.en}
+function hasCatalogText(value){return typeof value==='string'&&value.trim()!==''&&value.trim()!=='—'}
+function localizedCatalogField(value,locale){
+  if(typeof value==='string')return locale==='en'&&hasCatalogText(value)?value:'';
+  const exact=value?.[locale];
+  return hasCatalogText(exact)?exact:'';
+}
+function hasAnyCatalogText(value){
+  return hasCatalogText(value)||Boolean(value&&typeof value==='object'&&Object.values(value).some(hasCatalogText));
+}
+function itemDesc(i){
+  const locale=catalogLocale();
+  const legacy=(locale==='de'?(i?.use||i?.useDe||i?.use_de):locale==='en'?(i?.useEn||i?.use_en):'');
+  return localizedCatalogField(i?.description,locale)||localizedCatalogField(i?.rftUse,locale)||
+    (hasCatalogText(legacy)?legacy:'')||
+    ([i?.description,i?.rftUse,i?.use,i?.useDe,i?.use_de,i?.useEn,i?.use_en].some(hasAnyCatalogText)?itemCatalogCopy(locale).description:'');
+}
 function itemWeight(i){return i?.weightKg ?? i?.weight ?? null}
 function itemStack(i){return i?.stackSize ?? i?.stack ?? null}
 let itemIndexSource=null,itemIndexLength=-1,itemIndex=new Map();
@@ -146,10 +196,51 @@ function itemById(id){
   }
   return itemIndex.get(id);
 }
+const missingStationLabel={de:'Stationsname nicht verfügbar',en:'Station name unavailable',fr:'Nom de l’atelier indisponible',es:'Nombre de la estación no disponible',it:'Nome della stazione non disponibile'};
+const missingItemLabel={de:'Gegenstandsname fehlt',en:'Item name unavailable',fr:'Nom de l’objet indisponible',es:'Nombre del objeto no disponible',it:'Nome dell’oggetto non disponibile'};
+// Keep the ID visible for identification, but do not turn it into an English-looking name.
+function referenceItemName(id,names,locale=catalogLocale()){
+  const item=itemById(id);
+  if(item&&localizedItemName(item,locale))return itemName(item,locale);
+  const translated=window.RFTWeaponCopy?.item(id,locale)||names?.[id]?.[locale];
+  if(hasCatalogText(translated))return translated;
+  if(item){
+    const name=itemName(item,locale),notice=itemNameNotice(item,locale);
+    return notice?`${name} (${notice})`:name;
+  }
+  return `${missingItemLabel[locale]||missingItemLabel.en} [${id}]`;
+}
+
 function key(goalId,level){return `${goalId}:${level}`}
-function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
+const QUEST_SOURCE_COPY={
+  de:['Originaltitel · Übersetzung fehlt','Originalziel · Übersetzung fehlt','Quest ohne Titel'],
+  en:['Original title · translation unavailable','Original objective · translation unavailable','Untitled quest'],
+  fr:['Titre original · traduction indisponible','Objectif original · traduction indisponible','Quête sans titre'],
+  es:['Título original · traducción no disponible','Objetivo original · traducción no disponible','Misión sin título'],
+  it:['Titolo originale · traduzione non disponibile','Obiettivo originale · traduzione non disponibile','Missione senza titolo']
+};
+function questDisplayText(raw,kind){
+  const locale=window.RFTDataLabels?.language()||lang;
+  const copy=QUEST_SOURCE_COPY[locale]||QUEST_SOURCE_COPY.en;
+  if(typeof raw==='string'&&raw.trim())return locale==='en'?raw:`${raw} (${copy[kind]})`;
+  const local=raw?.[locale];
+  if(typeof local==='string'&&local.trim())return local;
+  for(const source of ['en','de','fr','es','it']){
+    const original=raw?.[source];
+    if(typeof original==='string'&&original.trim())return `${original} (${copy[kind]})`;
+  }
+  return '';
+}
+function questName(x){
+  const label=questDisplayText(x?.name,0);
+  const locale=window.RFTDataLabels?.language()||lang;
+  if(label||!x?.id)return label;
+  return `${(QUEST_SOURCE_COPY[locale]||QUEST_SOURCE_COPY.en)[2]} [${x.id}]`;
+}
 function getQuestState(id){return questStates[id]||'open'}
 
+function goalExtras(level){const copy=level?.otherByLocale?.[catalogLocale()]??level?.other;return Array.isArray(copy)?copy.filter(Boolean):[]}
+function goalExtrasLabel(){return {de:'Zusätzliche Anforderungen',en:'Additional requirements',fr:'Conditions supplémentaires',es:'Requisitos adicionales',it:'Requisiti aggiuntivi'}[catalogLocale()]}
 function goalName(g){const ui=window.RFTDataLabels?.language()||lang;return g[ui]||g.en||g.de||g.id}
 function rarityName(r){return window.RFTDataLabels?.value(r,'rarity')||r}
 function typeName(type){return window.RFTDataLabels?.value(type,'type')||type||''}
@@ -247,8 +338,7 @@ function drawSummary(){
     return;
   }
   summaryEl.innerHTML=entries.map(([id,r])=>{
-    const i=itemById(id);
-    const name=i?itemName(i):id.replaceAll('_',' ');
+    const name=referenceItemName(id);
     const have=owned[id]||0;
     const missing=Math.max(0,r.total-have);
     return `<div class="sumrow">
@@ -275,17 +365,18 @@ function goalDecision(i){
 }
 
 function recyclingText(i){
-  if(i.recyclingPending)return text(i.description);
+  const locale=catalogLocale(),copy=itemCatalogCopy(locale);
+  if(i.recyclingPending)return itemDesc(i);
   const rec=i.recyclesInto;
-  if(i.recyclable===false)return ({de:'Nicht recycelbar',en:'Not recyclable',fr:'Non recyclable',es:'No reciclable',it:'Non riciclabile'})[window.RFTDataLabels?.language()||lang]||'Not recyclable';
+  if(i.recyclable===false)return copy.notRecyclable;
   if(rec && typeof rec==='object' && Object.keys(rec).length){
     return Object.entries(rec).map(([id,n])=>{
-      const target=itemById(id);
-      return `${n}× ${target?itemName(target):id.replaceAll('_',' ')}`;
+      return `${n}× ${referenceItemName(id)}`;
     }).join(' · ');
   }
-  if(i.recycle && i.recycle!=='—') return i.recycle;
-  return tr('noRecycle');
+  const legacy=locale==='de'?(i.recycle||i.recycleDe||i.recycle_de):locale==='en'?(i.recycleEn||i.recycle_en):'';
+  if(hasCatalogText(legacy))return legacy;
+  return [i.recycle,i.recycleDe,i.recycle_de,i.recycleEn,i.recycle_en].some(hasCatalogText)?copy.recycle:copy.noRecycle;
 }
 
 // One recipe presentation for every regular item, independent of release date or type.
@@ -295,20 +386,29 @@ function itemRecipeHtml(i){
   if(!materials.length)return '';
   const locale=window.RFTDataLabels?.language()||lang;
   const labels={de:['Herstellung','Bauplan erforderlich','API-dokumentiert · noch nicht im Spiel bestätigt','Quelle'],en:['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'],fr:['Fabrication','Plan requis','Documenté par l’API · non confirmé en jeu','Source'],es:['Fabricación','Plano necesario','Documentado por la API · sin confirmar en el juego','Fuente'],it:['Creazione','Progetto richiesto','Documentato dall’API · non confermato nel gioco','Fonte']}[locale]||['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'];
-  const materialName=id=>{const target=itemById(id);return target?itemName(target):i.rftRecipeMaterialNames?.[id]?.[locale]||i.rftRecipeMaterialNames?.[id]?.en||id.replaceAll('_',' ')};
-  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?'Gunsmith':i.craftBench).replaceAll('_',' '):'';
+  const materialName=id=>referenceItemName(id,i.rftRecipeMaterialNames,locale);
+  const station=goals.find(goal=>goal.id===i.craftBench);
+  const bench=i.craftBench?(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):station?.[locale]||`${missingStationLabel[locale]||missingStationLabel.en} [${i.craftBench}]`):'';
   const evidence=i.rftRecipeEvidence;
   const url=evidence?.source&&/^https:\/\//.test(evidence.source)?evidence.source:null;
   return `<details class="item-recipe" data-item-recipe><summary>${escapeHtml(labels[0])}</summary>${bench?`<p>${escapeHtml(bench)}</p>`:''}${i.blueprintLocked===true?`<p>${escapeHtml(labels[1])}</p>`:''}<ul>${materials.map(([id,n])=>`<li>${formatNum(n)}× ${escapeHtml(materialName(id))}</li>`).join('')}</ul>${evidence?`<small>${escapeHtml(labels[2])}</small>`:''}${url?`<p><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels[3])}</a></p>`:''}</details>`;
 }
 
+const amplifiedCardCopy={
+  de:{legendary:'Legendäre verstärkte Variante',tier:'Verstärkt: 5. Qualitätsstufe',note:'Modulklasse nach Seltenheit; Kosten und Werte noch nicht bestätigt.',options:'Aufwertungsoptionen (Community, unbestätigt)',open:'Waffenplaner öffnen'},
+  en:{legendary:'Legendary amplified variant',tier:'Amplified: 5th quality tier',note:'Module class by rarity; costs and stats not yet confirmed.',options:'Upgrade options (community, unverified)',open:'Open weapon planner'},
+  fr:{legendary:'Variante amplifiée légendaire',tier:'Amplifiée : 5e niveau de qualité',note:'Classe de module selon la rareté ; coûts et caractéristiques non confirmés.',options:'Options d’amélioration (communauté, non confirmées)',open:'Ouvrir le planificateur d’armes'},
+  es:{legendary:'Variante amplificada legendaria',tier:'Amplificada: 5.º nivel de calidad',note:'Clase del módulo según la rareza; costes y estadísticas sin confirmar.',options:'Opciones de mejora (comunidad, sin confirmar)',open:'Abrir el planificador de armas'},
+  it:{legendary:'Variante potenziata leggendaria',tier:'Potenziata: 5º grado di qualità',note:'Classe del modulo in base alla rarità; costi e statistiche non ancora confermati.',options:'Opzioni di miglioramento (community, non verificate)',open:'Apri il pianificatore delle armi'}
+};
+
 function card(i){
   const amplified=window.RFTAmplified?.byId?.[i.id]||window.RFTAmplified?.data?.families?.find(f=>i.id===f.id+'_amplified');
-  const amplifiedLabel=['aphelion','equalizer','jupiter'].includes(amplified?.family||amplified?.id)?(lang==='de'?'Legendäre Amplified-Variante':'Legendary amplified variant'):(lang==='de'?'Amplified: 5. Qualitätsstufe':'Amplified: 5th quality tier');
-  const amplifiedNote=lang==='de'?'Modulklasse nach Seltenheit; Kosten und Werte noch nicht bestätigt.':'Module class by rarity; costs and stats not yet confirmed.';
+  const locale=catalogLocale();
+  const copy=amplifiedCardCopy[locale]||amplifiedCardCopy.en;
+  const amplifiedLabel=['aphelion','equalizer','jupiter'].includes(amplified?.family||amplified?.id)?copy.legendary:copy.tier;
   const amplifiedOptions=amplified?.researchedUpgradeOptions||[];
-  const optionHeading=lang==='de'?'Upgrade-Optionen (Community, unbestätigt)':'Upgrade options (community, unverified)';
-  const optionHtml=amplifiedOptions.length?`<div class="amplified-search-note"><strong>${escapeHtml(optionHeading)}</strong><ul>${amplifiedOptions.map(option=>`<li>${escapeHtml(option.name)}</li>`).join('')}</ul></div>`:'';
+  const optionHtml=amplifiedOptions.length?`<div class="amplified-search-note"><strong>${escapeHtml(copy.options)}</strong><ul>${amplifiedOptions.map(option=>`<li>${escapeHtml(window.RFTAmplified.optionName(option.name,locale))}</li>`).join('')}</ul></div>`:'';
   const type=typeName(i.type);
   const rarity=rarityName(i.rarity||'');
   const desc=itemDesc(i);
@@ -318,6 +418,7 @@ function card(i){
         ${window.RFTItemImages?.thumbnail(i)||''}
         <div class="item-title">
         <h3>${escapeHtml(itemName(i))}</h3>
+        ${itemNameNotice(i)?`<small class="item-type">${escapeHtml(itemNameNotice(i))}</small>`:''}
         ${type?`<div class="item-type">${escapeHtml(type)}</div>`:''}
         </div>
       </div>
@@ -328,9 +429,9 @@ function card(i){
       <div class="fact"><span>${tr('weight')}</span><b>${itemWeight(i)==null?'—':formatNum(itemWeight(i))+' kg'}</b></div>
       <div class="fact"><span>${tr('stack')}</span><b>${formatNum(itemStack(i))}</b></div>
     </div>
-    ${amplified?`<div class="amplified-search-note"><strong>${escapeHtml(amplifiedLabel)}</strong> · MK ${escapeHtml(amplified.moduleMark)}<small>${escapeHtml(amplifiedNote)}</small></div>`:''}
+    ${amplified?`<div class="amplified-search-note"><strong>${escapeHtml(amplifiedLabel)}</strong> · MK ${escapeHtml(amplified.moduleMark)}<small>${escapeHtml(copy.note)}</small></div>`:''}
     ${optionHtml}
-    ${amplified?`<button type="button" class="rft-amplified-open" data-amplified-family="${escapeHtml(amplified.family||amplified.id)}">${lang==='de'?'Waffenplaner öffnen':'Open weapon planner'}</button>`:''}
+    ${amplified?`<button type="button" class="rft-amplified-open" data-amplified-family="${escapeHtml(amplified.family||amplified.id)}">${escapeHtml(copy.open)}</button>`:''}
     ${itemRecipeHtml(i)}
     ${window.RFTAmplified?.materialUseHtml(i.id)||''}
     ${desc?`<div class="desc"><b>${escapeHtml(tr('use'))}:</b> ${escapeHtml(desc)}</div>`:''}
@@ -366,20 +467,18 @@ function drawItems(){
 function questItemsText(arr){
   if(!Array.isArray(arr)||!arr.length) return '';
   return arr.map(r=>{
-    const i=itemById(r.itemId);
-    return `${r.quantity}× ${i?itemName(i):r.itemId.replaceAll('_',' ')}`;
+    return `${r.quantity}× ${referenceItemName(r.itemId)}`;
   }).join(' · ');
 }
 
 function questItemsHtml(arr){
   return (Array.isArray(arr)?arr:[]).map(row=>{
-    const item=itemById(row.itemId);
-    return window.RFTItemImages.label(row.itemId,`${row.quantity}× ${item?itemName(item):row.itemId.replaceAll('_',' ')}`);
+    return window.RFTItemImages.label(row.itemId,`${row.quantity}× ${referenceItemName(row.itemId)}`);
   }).join(' · ');
 }
 function recyclingHtml(item){
   if(!item.recyclingPending&&item.recyclable!==false&&item.recyclesInto&&typeof item.recyclesInto==='object'&&Object.keys(item.recyclesInto).length){
-    return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${itemById(id)?itemName(itemById(id)):id.replaceAll('_',' ')}`)).join(' · ');
+    return Object.entries(item.recyclesInto).map(([id,quantity])=>window.RFTItemImages.label(id,`${quantity}× ${referenceItemName(id)}`)).join(' · ');
   }
   return escapeHtml(recyclingText(item));
 }
@@ -408,7 +507,7 @@ function drawQuestHeader(){
 
 function questCard(x){
   const st=getQuestState(x.id);
-  const objectives=(x.objectives||[]).map(o=>text(o)).filter(Boolean);
+  const objectives=(x.objectives||[]).map(o=>questDisplayText(o,1)).filter(Boolean);
   const required=questItemsText(x.requiredItemIds);
   const rewards=questItemsText(x.rewardItemIds);
   const granted=questItemsText(x.grantedItemIds);

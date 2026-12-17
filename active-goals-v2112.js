@@ -37,9 +37,9 @@
   }
 
   function extraCost(level){
-    const values=Array.isArray(level?.other)?level.other.filter(Boolean):[];
-    if(!values.length) return '';
-    return `<small class="goal-extra"><span>${T[lang].additionalCost}:</span> ${values.join(' · ')}</small>`;
+    const values=goalExtras(level);
+    if(!values.length)return '';
+    return `<small class="goal-extra"><span>${escapeHtml(goalExtrasLabel())}:</span> ${values.map(escapeHtml).join(' · ')}</small>`;
   }
 
   const WORKSHOP_COPY={
@@ -57,8 +57,7 @@
   }
   function materials(level){
     return `<ul class="workshop-materials">${(level.requirements||[]).map(req=>{
-      const item=itemById(req.itemId);
-      return `<li><span>${window.RFTItemImages.label(req.itemId,item?itemName(item):req.itemId)}</span><b>${escapeHtml(req.quantity)} ×</b></li>`;
+      return `<li><span>${window.RFTItemImages.label(req.itemId,referenceItemName(req.itemId))}</span><b>${escapeHtml(req.quantity)} ×</b></li>`;
     }).join('')}</ul>`;
   }
   window.RFTWorkshopDisplay={materials,feedback};

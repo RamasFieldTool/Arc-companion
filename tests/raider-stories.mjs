@@ -76,13 +76,13 @@ const originalHash='7ab9b61aa40f645f6304258baaffdc878cafd7c55eef508d200cd1d67607
 const imageHash='028adc01c3ac543acc0850b0bb91fb9e21505dc610be963190549bd35e8aef14';
 assert.equal(createHash('sha256').update(await readFile(new URL('../assets/stories/versteckspiel-chris-fenzelino.jpg',import.meta.url))).digest('hex'),imageHash);
 const labels={
-  de:['Story lesen','← Zurück zu Raider Stories','← Zurück zu Fan Creations'],
+  de:['Geschichte lesen','← Zurück zu den Geschichten','← Zurück zu den Fanwerken'],
   en:['Read story','← Back to Raider Stories','← Back to Fan Creations'],
-  fr:['Lire l’histoire','← Retour à Raider Stories','← Retour à Fan Creations'],
-  es:['Leer historia','← Volver a Raider Stories','← Volver a Fan Creations']
+  fr:['Lire l’histoire','← Retour aux récits','← Retour aux créations des fans'],
+  es:['Leer historia','← Volver a las historias','← Volver a las creaciones de fans']
 };
 const storyExpected={
-  de:{title:'Versteckspiel',summary:'Drei gegen einen. Geduldig warten sie im Dunkeln auf ihr Opfer.',first:'Ich warte. Warte bis endlich jemand kommt.',last:'Sie machen es uns so einfach…',credit:'Community Story von Chris Fenzelino'},
+  de:{title:'Versteckspiel',summary:'Drei gegen einen. Geduldig warten sie im Dunkeln auf ihr Opfer.',first:'Ich warte. Warte bis endlich jemand kommt.',last:'Sie machen es uns so einfach…',credit:'Geschichte von Chris Fenzelino'},
   en:{title:'Hide and Seek',summary:'Three against one. They wait patiently in the darkness for their victim.',first:'I wait. I wait for someone to finally come.',last:'They make it so easy for us…',credit:'Community Story by Chris Fenzelino'},
   fr:{title:'Cache-cache',summary:'Trois contre un. Ils attendent patiemment leur victime dans l’obscurité.',first:'J’attends. J’attends que quelqu’un finisse enfin par arriver.',last:'Ils nous rendent les choses tellement faciles…',credit:'Histoire de la communauté par Chris Fenzelino'},
   es:{title:'El escondite',summary:'Tres contra uno. Esperan pacientemente a su víctima en la oscuridad.',first:'Espero. Espero hasta que por fin aparezca alguien.',last:'Nos lo ponen demasiado fácil…',credit:'Historia de la comunidad de Chris Fenzelino'}
@@ -201,7 +201,9 @@ try{
     await installRoutes(page);
     await page.goto(BASE_URL,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(l=>document.documentElement.lang===l&&typeof window.arcSetLanguage==='function',language);
-    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),'Fan Creations');
+    const hubName=({de:'Fanwerke',en:'Fan Creations',fr:'Créations des fans',es:'Creaciones de fans',it:'Creazioni dei fan'})[language];
+    await page.waitForFunction(expected=>document.querySelector('#raiderRadio')?.getAttribute('aria-label')===expected,hubName);
+    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),hubName);
     await page.locator('[data-app-target="raiderRadio"]').tap();
     await visible(page,'.fan-creations-hub');
     await page.locator('[data-fan-view="stories"]').tap();
@@ -274,9 +276,9 @@ try{
     await checkText(page,language);
     // A real language switch must update the story title, summary/prose and credit too.
     await page.evaluate(()=>window.arcSetLanguage('fr'));await page.waitForFunction(()=>document.documentElement.lang==='fr');
-    await page.waitForFunction(()=>document.querySelector('.fan-story-view>.fan-view-back').textContent==='← Retour à Raider Stories');
+    await page.waitForFunction(()=>document.querySelector('.fan-story-view>.fan-view-back').textContent==='← Retour aux récits');
     await checkText(page,'fr');
-    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),'Fan Creations');
+    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),'Créations des fans');
     // Zoe's story follows the selected app language, including a switch while open.
     await page.goto(BASE_URL+'#raiderRadio/stories/captain-defib',{waitUntil:'domcontentloaded'});
     await visible(page,'.fan-story-detail');
@@ -391,13 +393,25 @@ try{
             document.querySelector('.fan-story-hero>img')?.naturalWidth>0?actual:false;
         },{
           lang:expectedLanguage,title:expected.title,content:expected.content,
-          back:language==='it'?'← Torna a Raider Stories':null,
+          back:language==='it'?'← Torna ai racconti':null,
           credit:language==='it'?`Racconto della community di ${story.author}`:null,
         })).jsonValue();
         assert.equal(detail.title,expected.title);
         assert.equal(detail.prose,expected.content);
+        const originalNotice=page.locator('.fan-story-detail .fan-story-language-note');
+        if(language==='it'&&expectedLanguage!=='it'){
+          await originalNotice.waitFor({state:'visible'});
+          assert.equal(await originalNotice.textContent(),'Versione originale · traduzione italiana non disponibile');
+          assert.equal(await originalNotice.getAttribute('lang'),'it');
+          if(story.id==='spitzhacken-therapie'){
+            assert.equal(await page.locator('.fan-story-editorial-note').textContent(),'Titolo redazionale – titolo originale non indicato');
+          }
+        }else if(expectedLanguage===language){
+          assert.equal(await originalNotice.count(),0,'A translated story must not be marked untranslated');
+        }
+
         if(language==='it'){
-          assert.equal(detail.back,'← Torna a Raider Stories');
+          assert.equal(detail.back,'← Torna ai racconti');
           assert.equal(detail.credit,`Racconto della community di ${story.author}`);
           await checkLayout(page,story.id==='leaper'||story.id==='der-letzte-schlag'||story.id==='spitzhacken-therapie'?'rgb(242, 241, 230)':story.id==='captain-defib'?'rgb(255, 240, 217)':'rgb(238, 231, 220)');
           if(story.id==='captain-defib'){

@@ -329,12 +329,38 @@ window.RFTCommunityStories=Object.freeze([
   const stories=window.RFTCommunityStories||[];
   const supported=new Set(['de','en','fr','es','it']);
   const chrome={
-    de:{kicker:'Community Story',credit:'Community Story von ',permission:'Mit Erlaubnis veröffentlicht.'},
+    de:{kicker:'Geschichte aus der Community',credit:'Geschichte von ',permission:'Mit Erlaubnis veröffentlicht.'},
     en:{kicker:'Community Story',credit:'Community Story by ',permission:'Published with permission.'},
     fr:{kicker:'Histoire de la communauté',credit:'Histoire de la communauté par ',permission:'Publiée avec autorisation.'},
     es:{kicker:'Historia de la comunidad',credit:'Historia de la comunidad de ',permission:'Publicada con permiso.'},
     it:{kicker:'Racconto della community',credit:'Racconto della community di ',permission:'Pubblicato con il permesso dell’autore.'}
   };
+  const originalCopy={
+    de:'Originalfassung · keine deutsche Übersetzung vorhanden',
+    en:'Original version · no English translation available',
+    fr:'Version originale · pas de traduction française disponible',
+    es:'Versión original · no hay traducción al español',
+    it:'Versione originale · traduzione italiana non disponibile'
+  };
+  const titleNotSupplied={
+    de:'Redaktioneller Titel – Originaltitel nicht angegeben',
+    en:'Editorial title – original title not supplied',
+    fr:'Titre rédactionnel – titre original non indiqué',
+    es:'Título editorial – título original no indicado',
+    it:'Titolo redazionale – titolo originale non indicato'
+  };
+  function markOriginal(parent,display,locale){
+    if(!parent)return;
+    let notice=parent.querySelector('.fan-story-language-note');
+    if(display.lang===locale){notice?.remove();return}
+    if(!notice){
+      notice=document.createElement('small');
+      notice.className='fan-story-language-note';
+      parent.append(notice);
+    }
+    notice.lang=locale;
+    notice.textContent=originalCopy[locale];
+  }
   function activeLanguage(){
     const lang=document.documentElement.lang;
     return supported.has(lang)?lang:'en';
@@ -367,7 +393,7 @@ window.RFTCommunityStories=Object.freeze([
     document.querySelectorAll('.fan-story-card[data-story-id]').forEach(card=>{
       const story=stories.find(entry=>entry.id===card.dataset.storyId);
       if(!story)return;
-      const local=localized(story,lang).text;
+      const display=localized(story,lang),local=display.text;
       const title=card.querySelector('.fan-story-card-title');
       const summary=card.querySelector('.fan-story-summary');
       const read=card.querySelector('.fan-story-read');
@@ -379,7 +405,7 @@ window.RFTCommunityStories=Object.freeze([
     const story=storyFromHash();
     const detail=document.querySelector('.fan-story-detail');
     if(!story||!detail||!detail.childElementCount)return;
-    const local=localized(story,lang).text;
+    const display=localized(story,lang),local=display.text;
     const labels=chrome[lang]||chrome.en;
     const title=detail.querySelector('.fan-story-title');
     const kicker=detail.querySelector('.fan-story-kicker');
@@ -388,7 +414,12 @@ window.RFTCommunityStories=Object.freeze([
     if(title){title.textContent=local.title;title.lang=localized(story,lang).lang;}
     if(kicker)kicker.textContent=labels.kicker;
     const note=detail.querySelector('.fan-story-editorial-note');
-    if(note){note.textContent=local.editorialNote||story.editorialNote;note.lang=localized(story,lang).lang;}
+    if(note){
+      const editorLocalized=story.editorialNote===titleNotSupplied.de?titleNotSupplied[lang]:null;
+      note.textContent=editorLocalized||local.editorialNote||story.editorialNote;
+      note.lang=editorLocalized?lang:display.lang;
+    }
+    markOriginal(detail.querySelector('.fan-story-hero-copy'),display,lang);
     if(body){
       replaceBody(body,local.content,localized(story,lang).lang);
       if(story.theme==='rust-legend'){

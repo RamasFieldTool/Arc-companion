@@ -27,6 +27,7 @@ await mkdir(new URL('../test-artifacts/radio/',import.meta.url),{recursive:true}
 const expected=['https://suno.com/s/vbkPccvrI66ij4gJ','https://suno.com/s/trsx9nLKROxaw5fW','https://suno.com/s/vkAaYpLp5LkJyuVz','https://suno.com/s/xqxasdeSvRKfs74o'];
 const labels={de:'▶ Auf Suno anhören',en:'▶ Listen on Suno',fr:'▶ Écouter sur Suno',es:'▶ Escuchar en Suno',it:'▶ Ascolta su Suno'};
 try{
+const hubNames={de:'Fanwerke',en:'Fan Creations',fr:'Créations des fans',es:'Creaciones de fans',it:'Creazioni dei fan'};
 for(const width of [320,412,1280])for(const surface of ['light','black'])for(const language of ['en','de','fr','es','it']){
   console.log(`Radio case ${width}px ${surface} ${language}`);
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600,reducedMotion:'reduce'});
@@ -48,9 +49,10 @@ for(const width of [320,412,1280])for(const surface of ['light','black'])for(con
   await page.waitForFunction(l=>document.documentElement.lang===l&&typeof window.arcSetLanguage==='function'&&Boolean(document.querySelector('.fan-creations-hub')),language);
   await page.evaluate(s=>document.documentElement.dataset.surface=s,surface);
   const tile=page.locator('[data-app-target="raiderRadio"]');
-  assert.equal(await tile.locator('b').innerText(),'Fan Creations');
+  assert.equal(await tile.locator('b').innerText(),hubNames[language]);
   await tile.click();
   await page.locator('#raiderRadio').waitFor({state:'visible'});
+  assert.equal(await page.locator('#raiderRadio').getAttribute('aria-label'),hubNames[language]);
   const contestTile=page.locator('[data-fan-view="contests"]');
   const contestTileCopy={
     de:['Wettbewerbsbilder','Gewinnerbilder aus Community-Wettbewerben'],
@@ -194,7 +196,7 @@ for(const width of [320,412,1280])for(const surface of ['light','black'])for(con
     for(const code of ['de','fr','es','it','en']){
       await page.locator('#arcLanguageButton').click();
       await page.locator(`#arcLanguageMenu [data-arc-language="${code}"]`).click();
-      await page.waitForFunction(code=>document.documentElement.lang===code&&document.querySelector('[data-app-target="raiderRadio"] b')?.textContent==='Fan Creations',code);
+      await page.waitForFunction(({code,heading})=>document.documentElement.lang===code&&document.querySelector('[data-app-target="raiderRadio"] b')?.textContent===heading,{code,heading:hubNames[code]});
       assert.equal(await ralf.locator('h3').textContent(),'Against the Steel Titans');
       assert.equal(await ralf.locator('.radio-artist').textContent(),'Jack Rodeo');
       assert.equal(await player.getAttribute('src'),'assets/music/ralf/against-the-steel-titans.mp3');

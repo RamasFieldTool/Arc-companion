@@ -83,6 +83,146 @@
     es:['Mostrar en el mapa','Raider y botín','Extracción','ARC','Extracciones','activos','Nada activo','Cerrar detalles'],
     it:['Mostra sulla mappa','Raider e bottino','Estrazione','ARC','Estrazioni','attivi','Nessuna visualizzazione attiva','Chiudi dettagli']
   };
+  // Editorial display labels; original point IDs, source titles and coordinates stay intact.
+  const placeNames={
+  "Nördliche Gleise": [
+    "Northern Tracks",
+    "Voies du nord",
+    "Vías del norte",
+    "Binari settentrionali"
+  ],
+  "Dorf Almatera": [
+    "Almatera Village",
+    "Village d’Almatera",
+    "Aldea de Almatera",
+    "Villaggio di Almatera"
+  ],
+  "Frachtterminal": [
+    "Freight Terminal",
+    "Terminal de fret",
+    "Terminal de carga",
+    "Terminal merci"
+  ],
+  "Südlicher Pass": [
+    "Southern Pass",
+    "Col du sud",
+    "Paso del sur",
+    "Passo meridionale"
+  ],
+  "Forscherunterkünfte": [
+    "Researcher Quarters",
+    "Logements des chercheurs",
+    "Alojamientos de investigadores",
+    "Alloggi dei ricercatori"
+  ],
+  "Einsatzturm": [
+    "Operations Tower",
+    "Tour des opérations",
+    "Torre de operaciones",
+    "Torre operativa"
+  ],
+  "Weltraumteleskop": [
+    "Space Telescope",
+    "Télescope spatial",
+    "Telescopio espacial",
+    "Telescopio spaziale"
+  ],
+  "Cielo Sereno-Observatorium": [
+    "Cielo Sereno Observatory",
+    "Observatoire Cielo Sereno",
+    "Observatorio Cielo Sereno",
+    "Osservatorio Cielo Sereno"
+  ],
+  "Überfrorener Fluss": [
+    "Frozen River",
+    "Rivière gelée",
+    "Río helado",
+    "Fiume ghiacciato"
+  ],
+  "Almatera-Station": [
+    "Almatera Station",
+    "Gare d’Almatera",
+    "Estación de Almatera",
+    "Stazione di Almatera"
+  ],
+  "Militärsupermarkt": [
+    "Commissary Supermarket",
+    "Supermarché militaire",
+    "Supermercado militar",
+    "Supermercato militare"
+  ],
+  "Bahnknotenpunkt": [
+    "Railroad Junction",
+    "Nœud ferroviaire",
+    "Cruce ferroviario",
+    "Nodo ferroviario"
+  ],
+  "Wetterstation": [
+    "Weather Station",
+    "Station météo",
+    "Estación meteorológica",
+    "Stazione meteorologica"
+  ],
+  "Kontrollierte Empfangsanlage": [
+    "Controlled Reception Facility",
+    "Centre d’accueil contrôlé",
+    "Centro de recepción controlado",
+    "Centro di accoglienza controllato"
+  ],
+  "Bahnhof": [
+    "Railway Station",
+    "Gare ferroviaire",
+    "Estación de tren",
+    "Stazione ferroviaria"
+  ],
+  "Transittunnel": [
+    "Transit Tunnel",
+    "Tunnel de transit",
+    "Túnel de tránsito",
+    "Galleria di transito"
+  ],
+  "Ladeplattformen": [
+    "Loading Platforms",
+    "Quais de chargement",
+    "Plataformas de carga",
+    "Piattaforme di carico"
+  ],
+  "Raststätte": [
+    "Rest Stop",
+    "Aire de repos",
+    "Área de descanso",
+    "Area di sosta"
+  ],
+  "Umspannwerk": [
+    "Electrical Substation",
+    "Poste électrique",
+    "Subestación eléctrica",
+    "Sottostazione elettrica"
+  ],
+  "Altstadt": [
+    "Old Town",
+    "Vieille ville",
+    "Casco antiguo",
+    "Centro storico"
+  ]
+};
+  const placeLabel=(point,l)=>l==='de'?point.de:placeNames[point.de]?.[['en','fr','es','it'].indexOf(l)]||point.de;
+  const areaLabel=(name,l)=>{
+    const de=Object.keys(placeNames).find(key=>placeNames[key][0]===name);
+    return de?placeLabel({de},l):name;
+  };
+  const pointTitles={
+    cases:{de:'Waffenkiste',en:'Weapon Case',fr:'Caisse d’armes',es:'Caja de armas',it:'Cassa di armi'},
+    arcs:{de:'Möglicher ARC-Startpunkt',en:'Possible ARC spawn point',fr:'Point d’apparition ARC possible',es:'Posible punto de aparición ARC',it:'Possibile punto di comparsa ARC'},
+    areas:{de:'Mögliches ARC-Gebiet',en:'Possible ARC spawn area',fr:'Zone d’apparition ARC possible',es:'Posible zona de aparición ARC',it:'Possibile zona di comparsa ARC'}
+  };
+  const arcNames={'sentinel-spawn-points':'Sentinel','turret-spawn-points':null,'arc-turbine-spawn-points':'ARC Turbine','snitch-spawn-points':'Snitch','hydra-spawn-points':'Hydra'};
+  const turret={de:'Geschützturm',en:'Turret',fr:'Tourelle',es:'Torreta',it:'Torretta'};
+  const pointTitle=(p,l)=>{
+    if(l==='en'||!pointTitles[p.group])return p.title;
+    const name=p.category==='turret-spawn-points'?turret[l]:arcNames[p.category];
+    return pointTitles[p.group][l]+(name?' · '+name:'');
+  };
   let selectedLocation=null;
   function alignLocationLayer(){
     const layer=document.getElementById('pendolaLocationMarkers'),canvas=document.getElementById('spawnCanvas'),img=document.getElementById('spawnMapImage');
@@ -100,7 +240,7 @@
     controls.hidden=false;controls.querySelector('p').textContent=locationError?c[8]:c[3];controls.querySelector('[data-player-source]').textContent='MetaForge · '+(playerLabels[l]||playerLabels.en);
     const points=locationPoints();points.filter(p=>p.group==='players').forEach(p=>p.title=playerLabels[l]||playerLabels.en);
     const inside=points.filter(p=>p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100),outside=points.filter(p=>!inside.includes(p));
-    const excluded=controls.querySelector('details');excluded.hidden=!outside.length;excluded.querySelector('summary').textContent=c[4]+' ('+outside.length+')';const list=excluded.querySelector('ul');list.replaceChildren();outside.forEach(p=>{const li=document.createElement('li');li.textContent=p.title+' · '+(p.area||c[7])+(p.conditional?' · '+c[5]:'');list.appendChild(li)});
+    const excluded=controls.querySelector('details');excluded.hidden=!outside.length;excluded.querySelector('summary').textContent=c[4]+' ('+outside.length+')';const list=excluded.querySelector('ul');list.replaceChildren();outside.forEach(p=>{const li=document.createElement('li');li.textContent=pointTitle(p,l)+' · '+(areaLabel(p.area,l)||c[7])+(p.conditional?' · '+c[5]:'');list.appendChild(li)});
     let picker=document.getElementById('pendolaLayerPicker');
     if(!picker){picker=document.createElement('details');picker.id='pendolaLayerPicker';picker.className='buried-city-layer-picker';picker.innerHTML='<summary><span></span><span class="buried-city-layer-count"></span></summary><div class="buried-city-layer-groups"></div>';document.querySelector('.map-layer-controls')?.prepend(picker)}
     picker.hidden=false;picker.querySelector('summary span').textContent=pc[0];picker.querySelector('.buried-city-layer-count').textContent=Object.values(enabled).filter(Boolean).length+' '+pc[5];
@@ -114,7 +254,7 @@
     const all=inside.concat(extractions.map(p=>({...p,group:'extractions',title:pc[4]})));
     const numbers={cases:0,players:0,arcs:0,areas:0,extractions:0};
     let details=document.getElementById('pendolaLocationDetails');if(!details){details=document.createElement('div');details.id='pendolaLocationDetails';details.className='spaceport-freight-details pendola-selection';document.getElementById('spawnViewport')?.after(details)}details.hidden=!selectedLocation;
-    all.forEach(p=>{const n=++numbers[p.group];if(!enabled[p.group])return;const b=document.createElement('button');b.type='button';b.dataset.location=p.id;b.className='spaceport-freight-marker pendola-loot-marker pendola-'+p.group+(p.group==='players'?' spaceport-spawn-marker':p.group==='cases'?' spaceport-case-marker':p.group==='arcs'||p.group==='areas'?' buried-city-marker is-arc':'');b.style.left=p.x+'%';b.style.top=p.y+'%';b.textContent=p.group==='players'?'S'+n:p.group==='cases'?'W'+n:p.group==='extractions'?'↕ '+n:p.group==='areas'?'?':({'sentinel-spawn-points':'S','turret-spawn-points':'T','arc-turbine-spawn-points':'TU','snitch-spawn-points':'SN','hydra-spawn-points':'H'}[p.category]||'ARC');b.setAttribute('aria-label',p.title+' '+n+' · '+(p.area||c[7])+' · '+c[6]);b.setAttribute('aria-pressed',String(selectedLocation===p.id));b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();selectedLocation=p.id;details.hidden=false;details.replaceChildren();layer.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',pc[7]);close.addEventListener('click',()=>{selectedLocation=null;details.hidden=true;b.setAttribute('aria-pressed','false');b.focus({preventScroll:true})});const title=document.createElement('strong');title.textContent=p.title+' '+n+(p.area?' · '+p.area:'');const body=document.createElement('span');body.textContent=c[6]+'. '+c[3]+(p.conditional?' '+c[5]:'');details.append(close,title,body);if(p.group!=='extractions'){const link=document.createElement('a');link.href=p.sourcePage||locationEvidence.sourcePage;link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.group==='players'?'MetaForge':'AllThingsHow';details.appendChild(link)}});layer.appendChild(b)});
+    all.forEach(p=>{const n=++numbers[p.group];if(!enabled[p.group])return;const b=document.createElement('button');b.type='button';b.dataset.location=p.id;b.className='spaceport-freight-marker pendola-loot-marker pendola-'+p.group+(p.group==='players'?' spaceport-spawn-marker':p.group==='cases'?' spaceport-case-marker':p.group==='arcs'||p.group==='areas'?' buried-city-marker is-arc':'');b.style.left=p.x+'%';b.style.top=p.y+'%';b.textContent=p.group==='players'?'S'+n:p.group==='cases'?'W'+n:p.group==='extractions'?'↕ '+n:p.group==='areas'?'?':({'sentinel-spawn-points':'S','turret-spawn-points':'T','arc-turbine-spawn-points':'TU','snitch-spawn-points':'SN','hydra-spawn-points':'H'}[p.category]||'ARC');b.setAttribute('aria-label',pointTitle(p,l)+' '+n+' · '+(areaLabel(p.area,l)||c[7])+' · '+c[6]);b.setAttribute('aria-pressed',String(selectedLocation===p.id));b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();selectedLocation=p.id;details.hidden=false;details.replaceChildren();layer.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',pc[7]);close.addEventListener('click',()=>{selectedLocation=null;details.hidden=true;b.setAttribute('aria-pressed','false');b.focus({preventScroll:true})});const title=document.createElement('strong');title.textContent=pointTitle(p,l)+' '+n+(p.area?' · '+areaLabel(p.area,l):'');const body=document.createElement('span');body.textContent=c[6]+'. '+c[3]+(p.conditional?' '+c[5]:'');details.append(close,title,body);if(p.group!=='extractions'){const link=document.createElement('a');link.href=p.sourcePage||locationEvidence.sourcePage;link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.group==='players'?'MetaForge':'AllThingsHow';details.appendChild(link)}});layer.appendChild(b)});
     alignLocationLayer();
   }
   const viewport=document.getElementById('spawnViewport');
@@ -143,10 +283,10 @@
     if(data?.map==='pendola-pass'){
       if(!overlay){overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.id='pendolaOverlay';overlay.setAttribute('viewBox','0 0 1448 1086');overlay.setAttribute('preserveAspectRatio','xMidYMid meet');overlay.setAttribute('role','group');document.getElementById('spawnCanvas')?.appendChild(overlay)}
       overlay.hidden=false;overlay.style.display='';overlay.setAttribute('aria-label',c.unavailable);
-      const signature=JSON.stringify([data.areaLabels,data.landmarks,data.layers.extractions,c.unavailable]);
+      const signature=JSON.stringify([data.areaLabels,data.landmarks,data.layers.extractions,l,c.unavailable]);
       if(overlay.dataset.signature!==signature){
         const ns='http://www.w3.org/2000/svg',nodes=[];
-        function label(p,cls){const n=document.createElementNS(ns,'text');n.setAttribute('x',p.x*14.48);n.setAttribute('y',p.y*10.86);n.setAttribute('text-anchor','middle');n.setAttribute('class',cls);n.textContent=p.de;nodes.push(n)}
+        function label(p,cls){const n=document.createElementNS(ns,'text');n.setAttribute('x',p.x*14.48);n.setAttribute('y',p.y*10.86);n.setAttribute('text-anchor','middle');n.setAttribute('class',cls);n.textContent=placeLabel(p,l);nodes.push(n)}
         (data.areaLabels||[]).forEach(p=>label(p,'pendola-area'));
         (data.landmarks||[]).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).forEach(p=>label(p,'pendola-place'));
 
@@ -163,7 +303,7 @@
     let names=document.getElementById('pendolaPlaceNames');
     if(!names){names=document.createElement('details');names.id='pendolaPlaceNames';names.innerHTML='<summary></summary><p></p>';document.querySelector('.spawn-data-details-body')?.appendChild(names)}
     names.hidden=false;const heading=names.querySelector('summary');if(heading.textContent!==c.names)heading.textContent=c.names;
-    const text=(typeof spawnData!=='undefined'?spawnData?.landmarks:[])?.map(p=>p.de).join(' · ')||'';const body=names.querySelector('p');if(body.textContent!==text)body.textContent=text;
+    const text=(typeof spawnData!=='undefined'?spawnData?.landmarks:[])?.map(p=>placeLabel(p,l)).join(' · ')||'';const body=names.querySelector('p');if(body.textContent!==text)body.textContent=text;
   }
   // A gesture may begin on any marker, including its enlarged touch target.
   // Keep taps for selection; suppress marker activation after a drag.

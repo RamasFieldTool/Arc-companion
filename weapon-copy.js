@@ -3,6 +3,9 @@
   'use strict';
   const locales=['de','en','fr','es','it'];
   const terms={
+    'Gunsmith':['Waffenschmied','Gunsmith','Armurier','Armero','Armaiolo'],
+    'Straight Bolt':['Gerader Verschluss','Straight Bolt','Culasse droite','Cerrojo recto','Otturatore diritto'],
+    'Incendiary Grenade':['Brandgranate','Incendiary Grenade','Grenade incendiaire','Granada incendiaria','Granata incendiaria'],
     'Amplified':['Verstärkt','Amplified','Amplifié','Amplificada','Potenziata'],
     'Pressure Regulator':['Druckregler','Pressure Regulator','Régulateur de pression','Regulador de presión','Regolatore di pressione'],
     'Propellant Valve Assembly':['Treibstoffventil-Baugruppe','Propellant Valve Assembly','Ensemble de vannes de propergol','Conjunto de válvulas de propelente','Gruppo valvola del propellente'],

@@ -59,6 +59,9 @@
     'Metal Crate':['Metallkiste','Caisse métallique','Caja metálica','Cassa di metallo'],
     'Anywhere':['Überall','Partout','En cualquier lugar','Ovunque'],
     'Condition only':['Nur bei entsprechender Bedingung','Uniquement sous cette condition','Solo con esta condición','Solo con questa condizione'],
+    'Material':['Material','Matériau','Material','Materiale'],
+    'Design':['Entwurf','Modèle','Diseño','Progetto'],
+    'Outpost Furniture':['Aussenposten-Möbel','Mobilier d’avant-poste','Mobiliario del puesto avanzado','Arredi dell’avamposto'],
     'Blueprint':['Bauplan','Plan','Plano','Progetto'],
     'Basic Material':['Grundmaterial','Matériau de base','Material básico','Materiale di base'],
     'Topside Material':['Oberflächenmaterial','Matériau de surface','Material de superficie','Materiale di superficie'],
@@ -148,6 +151,10 @@
   };
   const index={de:0,fr:1,es:2,it:3};
   const pending=new Set();
+  const missingCatalogLabel={
+    type:['Kategorie nicht übersetzt','Catégorie non traduite','Categoría sin traducir','Categoria non tradotta'],
+    rarity:['Seltenheit nicht übersetzt','Rareté non traduite','Rareza sin traducir','Rarità non tradotta']
+  };
   function language(){return localStorage.getItem('arcUiLanguage')||localStorage.getItem('arcLang')||'en'}
   const translation=(raw,locale=language())=>Object.hasOwn(rows,raw)?rows[raw][index[locale]]:undefined;
   function value(raw,field='',locale=language()){
@@ -161,7 +168,9 @@
       return (field==='condition'?conditions:any)[index[locale]]||raw;
     }
     if(raw==='Stella Montis'||raw==='Riven Tides'||raw==='Exodus')return raw;
-    pending.add(`${locale}:${field}:${raw}`);return raw;
+    if(!raw.trim())return raw;
+    pending.add(`${locale}:${field}:${raw}`);
+    return Object.hasOwn(missingCatalogLabel,field)?missingCatalogLabel[field][index[locale]]||raw:raw;
   }
   window.RFTDataLabels={value,translation,language,untranslated:()=>[...pending].sort()};
 })();

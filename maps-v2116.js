@@ -122,7 +122,7 @@
     document.head.appendChild(style);
   }
   const script=document.createElement('script');
-  script.src='spaceport-v2.js?v=v16-map-layer-help-1';
+  script.src='spaceport-v2.js?v=spaceport-labels-1';
   script.defer=true;
   script.dataset.spaceportV2Loader='true';
   script.addEventListener('load',()=>{
@@ -135,7 +135,7 @@
     }
     if(document.querySelector('script[data-spaceport-major-arcs-loader]'))return;
     const arcScript=document.createElement('script');
-    arcScript.src='spaceport-major-arcs.js?v=major-arcs-review-3';
+    arcScript.src='spaceport-major-arcs.js?v=major-arcs-locales-1';
     arcScript.defer=true;
     arcScript.dataset.spaceportMajorArcsLoader='true';
     document.head.appendChild(arcScript);

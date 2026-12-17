@@ -4,6 +4,13 @@ import {installItemCatalogRoute} from './helpers/item-catalog.mjs';
 
 const browser=await chromium.launch({headless:true});
 const labels={de:'Aufwertungsoptionen',en:'Upgrade options',fr:'Options',es:'Opciones',it:'Opzioni'};
+const itemCards={
+ de:['Verstärkt: 5. Qualitätsstufe','X-Munition','Waffenplaner öffnen','Waffenschmied'],
+ en:['Amplified: 5th quality tier','X Rounds','Open weapon planner','Gunsmith'],
+ fr:['Amplifiée : 5e niveau de qualité','Munitions X','Ouvrir le planificateur d’armes','Armurier'],
+ es:['Amplificada: 5.º nivel de calidad','Munición X','Abrir el planificador de armas','Armero'],
+ it:['Potenziata: 5º grado di qualità','Munizioni X','Apri il pianificatore delle armi','Armaiolo']
+};
 const localized={
  de:['Verstärkte Waffen','Anvil-Spalter','Strahlresonanztechnik','Ansteigender Schaden'],
  en:['Amplified weapons','Anvil Splitter','Beam Resonance Tech','Ramping Damage'],
@@ -24,7 +31,8 @@ try{
    },language);
    const page=await context.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await installItemCatalogRoute(page,[{id:'anvil_i',name:{de:'Amboss I',en:'Anvil I'},type:'Hand Cannon',rarity:'Rare',value:1,weightKg:1,stackSize:1},{id:'queen_reactor',name:{de:'Queen Reactor',en:'Queen Reactor'},type:'Material',rarity:'Legendary',value:999,weightKg:1,stackSize:1,description:{de:'Bestehende Beschreibung',en:'Existing description'}}]);
+   await installItemCatalogRoute(page,[{id:'anvil_i',name:{de:'Amboss I',en:'Anvil I'},type:'Hand Cannon',rarity:'Rare',value:1,weightKg:1,stackSize:1,craftBench:'weapon_bench',recipe:{queen_reactor:1}},{id:'queen_reactor',name:{de:'Queen Reactor',en:'Queen Reactor'},type:'Material',rarity:'Legendary',value:999,weightKg:1,stackSize:1,description:{de:'Bestehende Beschreibung',en:'Existing description'}}]);
+   await page.route('https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json',route=>route.fulfill({status:503,body:'Name snapshot unavailable in planner fixture'}));
    await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',route=>route.fulfill({json:[]}));
    await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.querySelectorAll('#outpostAmplifiedWeapons .amplified-family').length===15);
@@ -57,6 +65,14 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'mobile overflow');
    await page.locator('#appBack').click();
    await page.locator('[data-app-target="itemsSection"]').click();
+   await page.locator('#q').fill('Anvil I');
+   const anvil=page.locator('.card[data-item-id="anvil_i"]').first();
+   const [tier,option,button,bench]=itemCards[language];
+   assert.ok((await anvil.locator('.amplified-search-note').first().innerText()).includes(tier));
+   assert.ok((await anvil.locator('.amplified-search-note li').allTextContents()).includes(option));
+   assert.equal(await anvil.locator('.rft-amplified-open').innerText(),button);
+   await anvil.locator('[data-item-recipe] summary').click();
+   assert.equal(await anvil.locator('[data-item-recipe] p').first().innerText(),bench);
    await page.locator('#q').fill('Queen Reactor');
    const material=page.locator('.card[data-item-id="queen_reactor"]').first();
    await material.locator('[data-amplified-use="upgrade"] > summary').click();

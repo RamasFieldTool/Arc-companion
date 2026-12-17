@@ -122,7 +122,9 @@ jobs:
       - name: Run item find-location browser regression
         env:
           BASE_URL: http://127.0.0.1:4173/
-        run: node tests/item-find-locations-browser.mjs
+        run: |
+          node tests/item-find-locations-browser.mjs
+          node tests/catalog-name-localization-browser.mjs
       - name: Run logo home-button regression
         env:
           BASE_URL: http://127.0.0.1:4173/
@@ -204,8 +206,23 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173/
         run: |
-          node tests/item-images.mjs
-          node tests/item-images-all-lists.mjs
+          run_image_test() {
+            local script="$1" output exit_code
+            if output=$(node "$script" 2>&1); then
+              printf '%s\n' "$output"
+            else
+              exit_code=$?
+              printf '%s\n' "$output"
+              output=$(printf '%s\n' "$output" | tail -c 5500)
+              output=${output//\%/%25}
+              output=${output//$'\r'/%0D}
+              output=${output//$'\n'/%0A}
+              printf '::error file=%s::%s\n' "$script" "$output"
+              return "$exit_code"
+            fi
+          }
+          run_image_test tests/item-images.mjs
+          run_image_test tests/item-images-all-lists.mjs
       - name: Run backup, restore, migration and connection-loss tests
         env:
           BASE_URL: http://127.0.0.1:4173/
@@ -230,7 +247,7 @@ jobs:
           retention-days: 14
       - name: Show server log on failure
         if: failure()
-        run: cat /tmp/arc-http.log || true
+        run: tail -n 120 /tmp/arc-http.log || true
 
   community-media-network:
     name: Live external dependencies (opt-in diagnostic)
