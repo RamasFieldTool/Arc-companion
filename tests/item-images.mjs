@@ -35,11 +35,15 @@ for(const locale of ['de','en','fr','es','it'])for(const width of [360,1280]){
  await context.addInitScript(locale=>{localStorage.setItem('arcUiLanguage',locale);localStorage.setItem('arcLang',locale==='de'?'de':'en');localStorage.setItem('arcLanguageOnboardingPending','0')},locale);
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await installItemCatalogRoute(page,items);
+ // Keep this image fixture independent of the real name snapshot. A separate
+ // browser regression holds and releases that response during an active search.
+ await page.route('https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json',r=>r.fulfill({status:503,body:'Name snapshot unavailable in image fixture'}));
  await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',r=>r.fulfill({json:[]}));
  let wireRequests=0;
  await page.route('https://cdn.arctracker.io/items/v2/**',r=>{if(r.request().url().includes('/wires.')){wireRequests++;return r.fulfill({status:404,body:'missing'})}return r.fulfill({contentType:'image/svg+xml',body:svg})});
  await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>!!window.RFTPlanningUI);
+ await page.waitForFunction(()=>window.RFTPlanningUI&&window.RFTCatalogBooting===false&&questLoadState!=='loading'&&window.__arcCatalogMeta?.source==='mahcks'&&itemById('wires')?.imageFilename);
+ await page.evaluate(()=>window.RFTAmplified?.ready.then(()=>null));
  await page.locator('[data-app-target="itemsSection"]').click();
  await page.locator('#q').fill('metal');
  const card=page.locator('article.card[data-item-id="metal_parts"]').first();
