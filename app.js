@@ -151,14 +151,12 @@ function requestCatalogNameTranslations(){
     if(q.value.trim())window.RFTRefreshSearchNames?.();
   }).catch(()=>{}).finally(()=>{catalogNameRequest=null});
 }
-function itemName(i){
-  const locale=catalogLocale();
+function itemName(i,locale=catalogLocale()){
   const original=localizedItemName(i,locale)||(i?.name?text(i.name):(i?.en||i?.de))||i?.id||'';
   if(locale==='de'&&/^anvil_(i|ii|iii|iv)$/.test(i?.id||''))return original.replace(/^Amboss\b/i,'Anvil');
   return original;
 }
-function itemNameNotice(i){
-  const locale=catalogLocale();
+function itemNameNotice(i,locale=catalogLocale()){
   if(locale==='en'||localizedItemName(i,locale))return '';
   return {de:'Originalname · Übersetzung fehlt',fr:'Nom d’origine · traduction manquante',es:'Nombre original · falta traducción',it:'Nome originale · traduzione mancante'}[locale]||'';
 }
@@ -198,13 +196,19 @@ function itemById(id){
   }
   return itemIndex.get(id);
 }
+const missingStationLabel={de:'Stationsname nicht verfügbar',en:'Station name unavailable',fr:'Nom de l’atelier indisponible',es:'Nombre de la estación no disponible',it:'Nome della stazione non disponibile'};
 const missingItemLabel={de:'Gegenstandsname fehlt',en:'Item name unavailable',fr:'Nom de l’objet indisponible',es:'Nombre del objeto no disponible',it:'Nome dell’oggetto non disponibile'};
 // Keep the ID visible for identification, but do not turn it into an English-looking name.
 function referenceItemName(id,names,locale=catalogLocale()){
   const item=itemById(id);
-  if(item)return itemName(item);
+  if(item&&localizedItemName(item,locale))return itemName(item,locale);
   const translated=window.RFTWeaponCopy?.item(id,locale)||names?.[id]?.[locale];
-  return hasCatalogText(translated)?translated:`${missingItemLabel[locale]||missingItemLabel.en} [${id}]`;
+  if(hasCatalogText(translated))return translated;
+  if(item){
+    const name=itemName(item,locale),notice=itemNameNotice(item,locale);
+    return notice?`${name} (${notice})`:name;
+  }
+  return `${missingItemLabel[locale]||missingItemLabel.en} [${id}]`;
 }
 
 function key(goalId,level){return `${goalId}:${level}`}
@@ -360,7 +364,7 @@ function itemRecipeHtml(i){
   const labels={de:['Herstellung','Bauplan erforderlich','API-dokumentiert · noch nicht im Spiel bestätigt','Quelle'],en:['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'],fr:['Fabrication','Plan requis','Documenté par l’API · non confirmé en jeu','Source'],es:['Fabricación','Plano necesario','Documentado por la API · sin confirmar en el juego','Fuente'],it:['Creazione','Progetto richiesto','Documentato dall’API · non confermato nel gioco','Fonte']}[locale]||['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'];
   const materialName=id=>referenceItemName(id,i.rftRecipeMaterialNames,locale);
   const station=goals.find(goal=>goal.id===i.craftBench);
-  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):station?.[locale]||i.craftBench).replaceAll('_',' '):'';
+  const bench=i.craftBench?(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):station?.[locale]||`${missingStationLabel[locale]||missingStationLabel.en} [${i.craftBench}]`):'';
   const evidence=i.rftRecipeEvidence;
   const url=evidence?.source&&/^https:\/\//.test(evidence.source)?evidence.source:null;
   return `<details class="item-recipe" data-item-recipe><summary>${escapeHtml(labels[0])}</summary>${bench?`<p>${escapeHtml(bench)}</p>`:''}${i.blueprintLocked===true?`<p>${escapeHtml(labels[1])}</p>`:''}<ul>${materials.map(([id,n])=>`<li>${formatNum(n)}× ${escapeHtml(materialName(id))}</li>`).join('')}</ul>${evidence?`<small>${escapeHtml(labels[2])}</small>`:''}${url?`<p><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels[3])}</a></p>`:''}</details>`;

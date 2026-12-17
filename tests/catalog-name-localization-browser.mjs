@@ -6,9 +6,10 @@ const base=process.env.BASE_URL||'http://127.0.0.1:4173/';
 const upstream='https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/catalog-data/items-full-snapshot.json';
 const item=(id,name)=>({id,name,type:'Topside Material',value:123,weightKg:0.25,stackSize:9});
 const live=[
-  {...item('translation_probe',{en:'Translation Probe'}),recipe:{translation_priority:2,missing_recipe_part:7},recyclesInto:{missing_recycling_part:3},type:'New English Category',rarity:'Future Rank'},
+  {...item('translation_probe',{en:'Translation Probe'}),craftBench:'untranslated_station',recipe:{translation_priority:2,original_material:5,missing_recipe_part:7},recyclesInto:{missing_recycling_part:3,original_material:4},type:'New English Category',rarity:'Future Rank'},
   item('translation_conflict',{en:'New Item Identity'}),
-  item('translation_priority',{en:'Priority Probe',it:'Nome dal catalogo attivo'})
+  item('translation_priority',{en:'Priority Probe',it:'Nome dal catalogo attivo'}),
+  item('original_material',{en:'Original Material'})
 ];
 const reference=[
   item('translation_probe',{en:'Translation Probe',it:'Nome di prova italiano'}),
@@ -52,6 +53,9 @@ try {
     await expect(card.locator('.rarity')).toHaveText('Rarità non tradotta');
     await expect(card.locator('[data-item-recipe] li').last()).toHaveText('7× Nome dell’oggetto non disponibile [missing_recipe_part]');
     await expect(card.locator('.recycle')).toContainText('3× Nome dell’oggetto non disponibile [missing_recycling_part]');
+    await expect(card.locator('[data-item-recipe] p').first()).toHaveText('Nome della stazione non disponibile [untranslated_station]');
+    await expect(card.locator('[data-item-recipe] li').nth(1)).toHaveText('5× Original Material (Nome originale · traduzione mancante)');
+    await expect(card.locator('.recycle')).toContainText('4× Original Material (Nome originale · traduzione mancante)');
     const rawLabels=await page.evaluate(()=>['de','en','fr','es','it'].map(locale=>RFTDataLabels.value('New English Category','type',locale)));
     assert.deepEqual(rawLabels,['Kategorie nicht übersetzt','New English Category','Catégorie non traduite','Categoría sin traducir','Categoria non tradotta']);
 
