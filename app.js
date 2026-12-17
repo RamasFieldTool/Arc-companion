@@ -357,7 +357,8 @@ function itemRecipeHtml(i){
   const locale=window.RFTDataLabels?.language()||lang;
   const labels={de:['Herstellung','Bauplan erforderlich','API-dokumentiert · noch nicht im Spiel bestätigt','Quelle'],en:['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'],fr:['Fabrication','Plan requis','Documenté par l’API · non confirmé en jeu','Source'],es:['Fabricación','Plano necesario','Documentado por la API · sin confirmar en el juego','Fuente'],it:['Creazione','Progetto richiesto','Documentato dall’API · non confermato nel gioco','Fonte']}[locale]||['Crafting','Blueprint required','API-documented · not yet confirmed in-game','Source'];
   const materialName=id=>referenceItemName(id,i.rftRecipeMaterialNames,locale);
-  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):i.craftBench).replaceAll('_',' '):'';
+  const station=goals.find(goal=>goal.id===i.craftBench);
+  const bench=i.craftBench?String(i.craftBench==='weapon_bench'?window.RFTWeaponCopy.label('Gunsmith',locale):station?.[locale]||i.craftBench).replaceAll('_',' '):'';
   const evidence=i.rftRecipeEvidence;
   const url=evidence?.source&&/^https:\/\//.test(evidence.source)?evidence.source:null;
   return `<details class="item-recipe" data-item-recipe><summary>${escapeHtml(labels[0])}</summary>${bench?`<p>${escapeHtml(bench)}</p>`:''}${i.blueprintLocked===true?`<p>${escapeHtml(labels[1])}</p>`:''}<ul>${materials.map(([id,n])=>`<li>${formatNum(n)}× ${escapeHtml(materialName(id))}</li>`).join('')}</ul>${evidence?`<small>${escapeHtml(labels[2])}</small>`:''}${url?`<p><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels[3])}</a></p>`:''}</details>`;

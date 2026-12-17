@@ -17,7 +17,31 @@
   const weaponDescription=detail=>Object.fromEntries(languages.map(lang=>[lang,`${lang==='en'?detail:weaponDetails[detail][['de','fr','es','it'].indexOf(lang)]} ${screenshot[lang]} ${pending[lang]}`]));
   const grappleEvidence={checkedAt:'2026-10-10',status:'published-game-screenshot',source:'https://beebom.com/arc-raiders-grappling-hook-guide/'};
   const gunsmithEvidence={checkedAt:'2026-10-10',status:'published-game-screenshot',source:'https://gameshorizon.com/guides/how-to-unlock-upgrade-amplified-weapons-in-arc-raiders-frozen-trail/'};
-  const grappleDescription={de:'Herstellung: Utility Station I, Blueprint erforderlich. 2 Rope · 1 Cable Stripper · 1 Mechanical Components. Blueprint bei Pass-Stufe 12 abgebildet. Veröffentlichte Spielscreens geprüft am 10.10.2026; nicht selbst im Spiel getestet. Unbekannte Werte bleiben offen.',en:'Crafting: Utility Station I, blueprint required. 2 Rope · 1 Cable Stripper · 1 Mechanical Components. Blueprint shown at pass level 12. Published game screenshots checked on 2026-10-10; not personally tested in-game. Unknown values remain open.',fr:'Fabrication : Utility Station I, plan requis. 2 Rope · 1 Cable Stripper · 1 Mechanical Components. Plan visible au niveau 12 du pass. Captures publiées vérifiées le 10/10/2026 ; non testé personnellement en jeu. Valeurs inconnues non renseignées.',es:'Fabricación: Utility Station I, plano necesario. 2 Rope · 1 Cable Stripper · 1 Mechanical Components. Plano visible en el nivel 12 del pase. Capturas publicadas revisadas el 10/10/2026; sin prueba personal en el juego. Valores desconocidos pendientes.',it:'Creazione: Utility Station I, progetto richiesto. 2 Rope · 1 Cable Stripper · 1 Mechanical Components. Progetto visibile al livello 12 del pass. Schermate pubblicate verificate il 10/10/2026; nessuna prova personale nel gioco. Valori sconosciuti non compilati.'};
+  // Editorial display labels, not a claim about the exact in-game strings.
+  const grappleTerms={
+    de:['Kletterhaken','Gebrauchsgegenstand-Station','Seil','Abisolierzange','Mechanische Komponenten','Bauplan'],
+    en:['Grappling Hook','Utility Station','Rope','Cable Stripper','Mechanical Components','blueprint'],
+    fr:['Grappin','Atelier utilitaire','Corde','Pince à dénuder','Composants mécaniques','plan'],
+    es:['Gancho de escalada','Estación de utilidades','Cuerda','Pelacables','Componentes mecánicos','plano'],
+    it:['Rampino','Stazione utilitaria','Corda','Spelafili','Componenti meccanici','progetto']
+  };
+  const grappleText=index=>Object.fromEntries(languages.map(locale=>[locale,grappleTerms[locale][index]]));
+  const grappleDescription=Object.fromEntries(languages.map(locale=>{
+    const [,station,rope,stripper,components]=grappleTerms[locale];
+    const recipe=`${station} I · 2 × ${rope} · 1 × ${stripper} · 1 × ${components}`;
+    const provenance={
+      de:`Bauplan erforderlich; bei Pass-Stufe 12 abgebildet. Veröffentlichte Spielscreens geprüft am 10.10.2026; nicht selbst im Spiel getestet. Unbekannte Werte bleiben offen.`,
+      en:`Blueprint required; shown at pass level 12. Published game screenshots checked on 2026-10-10; not personally tested in-game. Unknown values remain open.`,
+      fr:`Plan requis, visible au niveau 12 du pass. Captures publiées vérifiées le 10/10/2026 ; non testé personnellement en jeu. Valeurs inconnues non renseignées.`,
+      es:`Plano necesario, visible en el nivel 12 del pase. Capturas publicadas revisadas el 10/10/2026; sin prueba personal en el juego. Valores desconocidos pendientes.`,
+      it:`Progetto richiesto, visibile al livello 12 del pass. Schermate pubblicate verificate il 10/10/2026; nessuna prova personale nel gioco. Valori sconosciuti non compilati.`
+    };
+    return [locale,`${recipe}. ${provenance[locale]}`];
+  }));
+  const grappleGoal=Object.fromEntries(languages.map(locale=>{
+    const [hook,station,,,,blueprint]=grappleTerms[locale], action={de:'1 herstellen',en:'craft 1',fr:'fabriquer 1',es:'fabricar 1',it:'crea 1'}[locale];
+    return [locale,`${hook} – ${action} (${blueprint} + ${station} I)`];
+  }));
   // Official 2.0 patch notes confirm these item names, but not their numeric
   // crafting/recycling/trader values. Do not fabricate fields or overwrite upstream.
   const officialEquipmentEvidence={checkedAt:'2026-10-10',status:'official-patch-notes',source:'https://arcraiders.com/news/frozen-trail-2-0-update'};
@@ -50,8 +74,8 @@
       {id:'stencil_parts',en:'Stencil Parts',usage:'Used to apply weapon stencils'},
       {id:'amplified_fragments',en:'Amplified Fragments',usage:'Used to repair amplified weapons'}
     ].map(({id,en,usage})=>({id,name:names(en),description:({en:usage+'. Crafting and recycling amounts not yet verified.'}),rftEvidence:officialEquipmentEvidence})),
-    {id:'grappling_hook',name:names('Grappling Hook'),type:'Quick Use',rarity:'Uncommon',recipe:{rope:2,cable_stripper:1,mechanical_components:1},description:grappleDescription,rftEvidence:grappleEvidence},
-    ...['rope','cable_stripper','mechanical_components'].map(id=>({id,name:names({rope:'Rope',cable_stripper:'Cable Stripper',mechanical_components:'Mechanical Components'}[id]),rftEvidence:grappleEvidence})),
+    {id:'grappling_hook',name:grappleText(0),type:'Quick Use',rarity:'Uncommon',recipe:{rope:2,cable_stripper:1,mechanical_components:1},description:grappleDescription,rftEvidence:grappleEvidence},
+    ...['rope','cable_stripper','mechanical_components'].map((id,index)=>({id,name:grappleText(index+2),rftEvidence:grappleEvidence})),
     ...['radial_press','magnetic_accelerator','emperor_modulator'].map(id=>({id,name:names({radial_press:'Radial Press',magnetic_accelerator:'Magnetic Accelerator',emperor_modulator:'Emperor Modulator'}[id]),rftEvidence:gunsmithEvidence})),
     {id:'planks',name:names('Planks'),type:'Basic Material',rarity:'Common',weightKg:0.1,stackSize:50,value:100,description:material,rftEvidence:{checkedAt:'2026-10-09',status:'community-table',source:'https://arcraiders.wiki/wiki/Planks'}},
     {id:'sheet_metal',name:names('Sheet Metal'),type:'Basic Material',rarity:'Common',weightKg:0.1,stackSize:50,value:100,description:material,rftEvidence:{checkedAt:'2026-10-09',status:'community-table',source:'https://arcraiders.wiki/wiki/Sheet_Metal'}},
@@ -90,7 +114,7 @@
   const goalDefinitions=[
     {id:'rft_outpost_materials',de:'Outpost errichten – Materialphase',en:'Build Outpost – materials phase',fr:'Construire Outpost – matériaux',es:'Construir Outpost – materiales',it:'Costruire Outpost – materiali',type:'hideout',rftEvidence:{checkedAt:'2026-10-09',status:'corroborated-community',source:'https://arcraiders.wiki/wiki/Outpost'},levels:[{level:1,other:['Blue Gate / Ruined Homestead: Farmhaus fotografieren (Kamera mitnehmen) / Photograph the farmhouse'],requirements:[{itemId:'planks',quantity:3},{itemId:'sheet_metal',quantity:5},{itemId:'arc_alloy',quantity:10},{itemId:'advanced_electrical_components',quantity:3}]},{level:2,other:['800 Schaden an fliegenden ARC / Deal 800 damage to flying ARC','300 Schaden an einem Bully / Deal 300 damage to a Bully'],requirements:[]}]},
     {id:'rft_research_station',de:'Research Station – Stufen I–IV',en:'Research Station – levels I–IV',fr:'Research Station – niveaux I–IV',es:'Research Station – niveles I–IV',it:'Research Station – livelli I–IV',type:'hideout',rftEvidence:{checkedAt:'2026-10-11',status:'community-data-not-in-game-verified',source:'https://thearcraiders.com/workshop/'},levels:[{level:1,requirements:[{itemId:'planks',quantity:35},{itemId:'battered_paperback',quantity:5},{itemId:'mini_pump',quantity:3}]},{level:2,requirements:[{itemId:'calculator',quantity:3},{itemId:'raider_logbook',quantity:3},{itemId:'skulker_targeter',quantity:5}]},{level:3,requirements:[{itemId:'differential_microphone',quantity:3},{itemId:'exodus_technical_handbook',quantity:3},{itemId:'bully_fragmenter',quantity:6}]},{level:4,requirements:[{itemId:'thermal_shaker',quantity:3},{itemId:'arc_data_module',quantity:3},{itemId:'frigate_inductor',quantity:1}]}]},
-    {id:'rft_grappling_hook_craft',de:'Grappling Hook – 1 herstellen (Blueprint + Utility Station I)',en:'Grappling Hook – craft 1 (blueprint + Utility Station I)',fr:'Grappling Hook – fabriquer 1 (plan + Utility Station I)',es:'Grappling Hook – fabricar 1 (plano + Utility Station I)',it:'Grappling Hook – crea 1 (progetto + Utility Station I)',type:'hideout',rftEvidence:grappleEvidence,levels:[{level:1,requirements:[{itemId:'rope',quantity:2},{itemId:'cable_stripper',quantity:1},{itemId:'mechanical_components',quantity:1}]}]}
+    {id:'rft_grappling_hook_craft',...grappleGoal,type:'hideout',rftEvidence:grappleEvidence,levels:[{level:1,requirements:[{itemId:'rope',quantity:2},{itemId:'cable_stripper',quantity:1},{itemId:'mechanical_components',quantity:1}]}]}
   ];
   const IDENTITY_KEY='arcFrozenTrailIdentities';
   const safeId=id=>typeof id==='string'&&/^[a-z0-9_-]{1,180}$/i.test(id)&&!['__proto__','constructor','prototype'].includes(id);
