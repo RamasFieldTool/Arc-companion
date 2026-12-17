@@ -181,6 +181,27 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await caseMarker.evaluate(el=>el.click());
  if(!(await p.locator('#spawnSelected').textContent()).includes(caseCopy[1]))throw Error('Weapon Case confidence not localized for '+code);
  if(!(await p.locator('#spawnPendingBody').textContent()).startsWith(caseCopy[2]))throw Error('Weapon Case map summary not localized for '+code);
+ const arcCopy={
+   de:['Auf Karte anzeigen','Bastion · bei den Triebwerken','Details schliessen'],
+   en:['Show on map','Bastion · near the thrusters','Close details'],
+   fr:['Afficher sur la carte','Bastion · près des propulseurs','Fermer les détails'],
+   es:['Mostrar en el mapa','Bastion · cerca de los propulsores','Cerrar detalles'],
+   it:['Mostra sulla mappa','Bastion · vicino ai propulsori','Chiudi i dettagli']
+ }[code];
+ await select.selectOption('spaceport');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='spaceport');
+ const arcPicker=p.locator('#spaceportLayerPicker');
+ await arcPicker.locator('summary').click();
+ if(await arcPicker.locator('#spaceportLayerPickerTitle').textContent()!==arcCopy[0])throw Error('Spaceport layer picker not localized for '+code);
+ await arcPicker.locator('#layerSpaceportArc-bastion').click();
+ const arc=p.locator('[data-arc-id="BA-01"]');
+ if(!(await arc.getAttribute('aria-label')).startsWith(arcCopy[1]))throw Error('Spaceport marker not localized for '+code);
+ await arc.evaluate(el=>el.click());
+ const arcClose=p.locator('#spaceportArcDetails button');
+ if(await arcClose.getAttribute('aria-label')!==arcCopy[2])throw Error('Spaceport close button not localized for '+code);
+ await arcClose.click();
+ await p.locator('#spaceportArcDetails').waitFor({state:'hidden'});
+
  if(code==='it'){
   for(const [map,picker,toggle,layer,marker,markerText] of [
    ['dam-battlegrounds','damBattlegroundsLayerPicker','layerDamBattlegrounds-elevators','Ascensori','#damBattlegroundsOverlayMarkers button','Ascensore del complesso nord'],

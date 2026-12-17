@@ -135,7 +135,7 @@
     }
     if(document.querySelector('script[data-spaceport-major-arcs-loader]'))return;
     const arcScript=document.createElement('script');
-    arcScript.src='spaceport-major-arcs.js?v=major-arcs-review-3';
+    arcScript.src='spaceport-major-arcs.js?v=major-arcs-locales-1';
     arcScript.defer=true;
     arcScript.dataset.spaceportMajorArcsLoader='true';
     document.head.appendChild(arcScript);
