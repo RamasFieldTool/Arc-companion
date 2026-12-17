@@ -201,7 +201,9 @@ try{
     await installRoutes(page);
     await page.goto(BASE_URL,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(l=>document.documentElement.lang===l&&typeof window.arcSetLanguage==='function',language);
-    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),({de:'Fanwerke',en:'Fan Creations',fr:'Créations des fans',es:'Creaciones de fans',it:'Creazioni dei fan'})[language]);
+    const hubName=({de:'Fanwerke',en:'Fan Creations',fr:'Créations des fans',es:'Creaciones de fans',it:'Creazioni dei fan'})[language];
+    await page.waitForFunction(expected=>document.querySelector('#raiderRadio')?.getAttribute('aria-label')===expected,hubName);
+    assert.equal(await page.locator('[data-app-target="raiderRadio"] b').textContent(),hubName);
     await page.locator('[data-app-target="raiderRadio"]').tap();
     await visible(page,'.fan-creations-hub');
     await page.locator('[data-fan-view="stories"]').tap();
