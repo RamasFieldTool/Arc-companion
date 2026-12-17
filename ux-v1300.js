@@ -9,10 +9,9 @@
   }
 
   function extraCost(level){
-    const values=Array.isArray(level?.other)?level.other.filter(Boolean):[];
+    const values=goalExtras(level);
     if(!values.length)return '';
-    const label=lang==='en'?'Additional cost':'Zusätzliche Kosten';
-    return `<small class="goal-extra"><span>${label}:</span> ${values.join(' · ')}</small>`;
+    return `<small class="goal-extra"><span>${uxEscape(goalExtrasLabel())}:</span> ${values.map(uxEscape).join(' · ')}</small>`;
   }
 
   function refreshGoalSummary(){

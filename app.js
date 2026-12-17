@@ -211,6 +211,8 @@ function key(goalId,level){return `${goalId}:${level}`}
 function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
 function getQuestState(id){return questStates[id]||'open'}
 
+function goalExtras(level){const copy=level?.otherByLocale?.[catalogLocale()]??level?.other;return Array.isArray(copy)?copy.filter(Boolean):[]}
+function goalExtrasLabel(){return {de:'Zusätzliche Anforderungen',en:'Additional requirements',fr:'Conditions supplémentaires',es:'Requisitos adicionales',it:'Requisiti aggiuntivi'}[catalogLocale()]}
 function goalName(g){const ui=window.RFTDataLabels?.language()||lang;return g[ui]||g.en||g.de||g.id}
 function rarityName(r){return window.RFTDataLabels?.value(r,'rarity')||r}
 function typeName(type){return window.RFTDataLabels?.value(type,'type')||type||''}
