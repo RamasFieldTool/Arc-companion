@@ -35,7 +35,7 @@ try{
   const body=mail.searchParams.get('body')||'';if(!body.includes('publication is not guaranteed')||!body.includes('Translations or edits require separate permission'))throw new Error('Email draft omitted review or separate translation permission terms');
   const after=await page.evaluate(()=>({submissions:localStorage.getItem('arcCommunitySubmissions'),raid:localStorage.getItem('arcNextRaid'),goals:localStorage.getItem('arcPlanningPersonal')}));if(JSON.stringify(before)!==JSON.stringify(after))throw new Error('Contribution consent changed local player data or stored submission data');
   console.log('PASS email draft requires explicit authorship, display and privacy confirmations and stores no submission data');
-  const labels={de:'Dein Werk in Fan Creations',en:'Share your work in Fan Creations',fr:'Partagez votre création dans Fan Creations',es:'Comparte tu creación en Fan Creations',it:'Condividi la tua creazione in Fan Creations'};
+  const labels={de:'Dein Werk bei den Fanwerken',en:'Share your work in Fan Creations',fr:'Partagez votre œuvre dans les créations des fans',es:'Comparte tu obra en las creaciones de fans',it:'Condividi la tua opera nelle creazioni dei fan'};
   for(const [language,label]of Object.entries(labels)){
     await page.evaluate(value=>{document.documentElement.lang=value;window.dispatchEvent(new CustomEvent('arc-language-change',{detail:{language:value}}))},language);
     await page.waitForFunction(expected=>document.querySelector('.fan-contribute>summary')?.textContent===expected,label);
