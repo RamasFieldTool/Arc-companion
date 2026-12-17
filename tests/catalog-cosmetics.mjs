@@ -18,6 +18,16 @@ for(const name of stencilNames){
   assert.equal(rows[0].recipe,undefined);
   assert.equal(rows[0].value,undefined);
   assert.equal(rows[0].rftEvidence.status,'community-index-name-only');
+  for(const [locale,prefix,phrase] of [
+    ['de','Schablone: ','Kosmetische Waffenschablone'],
+    ['fr','Pochoir : ','Pochoir cosmétique pour arme'],
+    ['es','Plantilla: ','Plantilla cosmética para armas'],
+    ['it','Stencil per armi: ','Stencil cosmetico per armi']
+  ]){
+    assert.equal(rows[0].name[locale],prefix+name,'Preserve the proper name and translate the type');
+    assert.ok(rows[0].description[locale].startsWith(phrase),'Use locale-specific description');
+    assert.notEqual(rows[0].description[locale],rows[0].description.en);
+  }
 }
 assert.equal(result.items.some(item=>item.name?.en==='Wreck Set'),false,'skin sets must stay out of the general item catalog');
 assert.equal(new Set(result.items.map(item=>item.id)).size,result.items.length);
@@ -31,10 +41,14 @@ const preserved=context.window.RFTFrozenTrailData.extend([upstream],[]).items.fi
 assert.equal(preserved.length,1);
 assert.equal(preserved[0].id,'api-slipstream');
 assert.equal(preserved[0].value,4321);
+const alias={id:'api-stencil-tortoise',name:{en:'Stencil: Tortoise'},value:1234};
+const aliasResult=context.window.RFTFrozenTrailData.extend([alias],[]).items;
+assert.equal(aliasResult.filter(item=>['tortoise_stencil',alias.id].includes(item.id)).length,1);
+assert.equal(aliasResult.find(item=>item.id===alias.id).value,1234);
 
 const status=await read('../status-v1300.js');
 const index=await read('../index.html');
 assert.match(status,/const APP_VERSION='16\.00\.00'/);
 assert.match(index,/<title>ARC Companion V16\.00\.00<\/title>/);
-assert.match(index,/catalog-cosmetics-v1500\.js\?v=v15-stencils-only-20261105-1/);
+assert.match(index,/catalog-cosmetics-v1500\.js\?v=stencil-five-locales-1/);
 console.log('PASS V15 stencil supplement: 14 searchable weapon stencils, no skin set in the general item catalog, no invented values, deduplication, immutability and version');
