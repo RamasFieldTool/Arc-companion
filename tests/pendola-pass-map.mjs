@@ -165,6 +165,22 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  await marker.evaluate(el=>el.click());
  const draft=new URL(await p.locator('#spawnSelected .spawn-selected-report').getAttribute('href'));
  if(!draft.searchParams.get('subject').startsWith(mail+': riven-tides'))throw Error('Draft subject not localized for '+code);
+ const caseCopy={
+   de:['Mögliche Waffenkiste','Position ungefähr','Kartierte mögliche Positionen'],
+   en:['Possible Weapon Case','Approximate position','Mapped possible locations'],
+   fr:['Caisse d’armes possible','Position approximative','Emplacements possibles cartographiés'],
+   es:['Posible caja de armas','Posición aproximada','Ubicaciones posibles cartografiadas'],
+   it:['Possibile cassa di armi','Posizione approssimativa','Posizioni possibili mappate']
+ }[code];
+ await select.selectOption('dam-battlegrounds');
+ await p.waitForFunction(()=>document.querySelector('#spawnViewport').dataset.map==='dam-battlegrounds');
+ await p.locator('#layerWeaponCases').click();
+ const caseMarker=p.locator('#weaponCaseMarkers button').first();
+ await caseMarker.waitFor({state:'visible'});
+ if(!(await caseMarker.getAttribute('aria-label')).startsWith(caseCopy[0]))throw Error('Weapon Case map marker not localized for '+code);
+ await caseMarker.evaluate(el=>el.click());
+ if(!(await p.locator('#spawnSelected').textContent()).includes(caseCopy[1]))throw Error('Weapon Case confidence not localized for '+code);
+ if(!(await p.locator('#spawnPendingBody').textContent()).startsWith(caseCopy[2]))throw Error('Weapon Case map summary not localized for '+code);
  if(code==='it'){
   for(const [map,picker,toggle,layer,marker,markerText] of [
    ['dam-battlegrounds','damBattlegroundsLayerPicker','layerDamBattlegrounds-elevators','Ascensori','#damBattlegroundsOverlayMarkers button','Ascensore del complesso nord'],
