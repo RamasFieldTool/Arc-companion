@@ -66,7 +66,7 @@ function questObjectiveEntries(quest){
     const identity=objectiveIdentity(raw),occurrence=occurrences.get(identity)||0;
     occurrences.set(identity,occurrence+1);
     const locale=window.RFTDataLabels?.language();
-    const curated=quest.rftSupplement&&locale&&!raw?.[locale]?window.RFTDataLabels.value(raw?.en,'quest-objective',locale):'';
+    const curated=quest.rftSupplement&&locale&&!raw?.[locale]?window.RFTDataLabels.translation(raw?.en,locale):'';
     const label=curated||questDisplayText(raw,1);
     return {label,key:`${identity}-${occurrence}`};
   }).filter(entry=>entry.label);

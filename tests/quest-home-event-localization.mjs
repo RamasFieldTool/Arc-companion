@@ -89,6 +89,14 @@ try {
     const keys=await fixtureQuest.locator('[data-objective-key]').evaluateAll(inputs=>inputs.map(input=>input.dataset.objectiveKey));
     objectiveKeys??=keys;
     assert.deepEqual(keys,objectiveKeys,'Locale changes must not change objective identities');
+    const [unknown,known]=await page.evaluate(()=>questObjectiveEntries({
+      rftSupplement:true,
+      objectives:[{en:'Check the tower'},{en:'Locate the Nomad Camp below the Railyard.'}]
+    }).map(entry=>entry.label));
+    assert.equal(unknown,objectiveLabels[1],'Untranslated supplement text must be marked, not silently displayed');
+    const curated=await page.evaluate(locale=>window.RFTDataLabels.translation('Locate the Nomad Camp below the Railyard.',locale),code);
+    assert.equal(known,code==='en'?'Locate the Nomad Camp below the Railyard.':curated,'Keep the curated supplement translation');
+
     assert.deepEqual(await progress(),before,'Opening the quest tracker must not change saved progress');
     await home();
     await page.waitForFunction(()=>document.activeElement?.id==='launcherQuestShortcut');
