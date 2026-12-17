@@ -201,6 +201,23 @@ for(const [code,title] of [['en','Pendola Pass – work in progress'],['fr','Pen
  if(await arcClose.getAttribute('aria-label')!==arcCopy[2])throw Error('Spaceport close button not localized for '+code);
  await arcClose.click();
  await p.locator('#spaceportArcDetails').waitFor({state:'hidden'});
+ if(code==='it'){
+  for(const [button,id,text] of [
+   ['layerSpaceportSpawns','RS-01','Punto di partenza segnalato dalla comunità 1'],
+   ['layerSpaceportCases','WC-01','Cassa di armi 1'],
+   ['layerSpaceportFreight','FE-01','Piazzale nord'],
+   ['layerSpaceportHatches','RH-01','Presso gli hangar a nord']
+  ]){
+   await arcPicker.locator('#'+button).click();
+   const mark=p.locator(`[data-freight-id="${id}"]`);
+   if(!(await mark.getAttribute('aria-label')).includes(text))throw Error('Missing Italian Spaceport location '+id);
+   await mark.evaluate(el=>el.click());
+   const detail=p.locator('#spaceportFreightDetails');
+   if(!(await detail.locator('strong').textContent()).includes(text))throw Error('Missing Italian Spaceport detail '+id);
+   await detail.locator('button').click();
+  }
+ }
+
 
  if(code==='it'){
   for(const [map,picker,toggle,layer,marker,markerText] of [

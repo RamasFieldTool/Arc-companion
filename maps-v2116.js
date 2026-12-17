@@ -122,7 +122,7 @@
     document.head.appendChild(style);
   }
   const script=document.createElement('script');
-  script.src='spaceport-v2.js?v=v16-map-layer-help-1';
+  script.src='spaceport-v2.js?v=spaceport-labels-1';
   script.defer=true;
   script.dataset.spaceportV2Loader='true';
   script.addEventListener('load',()=>{

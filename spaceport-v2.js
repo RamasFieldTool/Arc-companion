@@ -82,6 +82,14 @@
     return copy[l]?l:'de';
   }
   function t(){return copy[language()]}
+  function pointLabel(point){
+    const l=language(),label=point.label;
+    if(label?.[l])return label[l];
+    const original=label?.en||label?.de||label?.fr||label?.es||label?.it;
+    const note={de:'Originaltext · Übersetzung fehlt',en:'Original text · translation unavailable',fr:'Texte original · traduction indisponible',es:'Texto original · traducción no disponible',it:'Testo originale · traduzione non disponibile'};
+    return original?`${original} (${note[l]})`:point.id;
+  }
+
   function isSpaceport(){return document.getElementById('spawnMapSelect')?.value==='spaceport'}
   function visiblePoints(){
     return [
@@ -220,7 +228,7 @@
     card.hidden=!isSpaceport()||!point;
     card.replaceChildren();
     if(card.hidden)return;
-    const title=document.createElement('strong');title.textContent=`${point.id} · ${point.label[language()]||point.label.en}`;
+    const title=document.createElement('strong');title.textContent=`${point.id} · ${pointLabel(point)}`;
     const note=document.createElement('span');note.textContent=pointNote(point);
     const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t().close);
     close.addEventListener('click',()=>{selectedId=null;renderMarkers();document.querySelector(`[data-freight-id="${point.id}"]`)?.focus()});
@@ -243,7 +251,7 @@
       marker.style.left=`${point.x}%`;marker.style.top=`${point.y}%`;
       marker.textContent=kind==='spawn'?`S${number}`:kind==='case'?`W${number}`:kind==='hatch'?String(number):`↕ ${number}`;
       const label=kind==='spawn'?t().spawns:kind==='case'?t().cases:kind==='hatch'?t().hatches:t().freight;
-      marker.setAttribute('aria-label',`${label} ${number}: ${point.label[language()]||point.label.en}. ${pointNote(point)}`);
+      marker.setAttribute('aria-label',`${label} ${number}: ${pointLabel(point)}. ${pointNote(point)}`);
       marker.setAttribute('aria-pressed',String(selectedId===point.id));
       marker.addEventListener('pointerdown',event=>event.stopPropagation());
       marker.addEventListener('click',event=>{
@@ -306,7 +314,7 @@
   img?.addEventListener('load',applySpaceport);
   img?.addEventListener('error',applySpaceport);
 
-  fetch('spaceport-fresh-v2.json?v=source-audit-1',{cache:'no-store'})
+  fetch('spaceport-fresh-v2.json?v=spaceport-labels-1',{cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Spaceport data unavailable');return response.json()})
     .then(data=>{
       const valid=p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100;
