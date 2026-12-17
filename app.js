@@ -212,7 +212,31 @@ function referenceItemName(id,names,locale=catalogLocale()){
 }
 
 function key(goalId,level){return `${goalId}:${level}`}
-function questName(x){return text(x?.name)||x?.id?.replaceAll('_',' ')||''}
+const QUEST_SOURCE_COPY={
+  de:['Originaltitel · Übersetzung fehlt','Originalziel · Übersetzung fehlt','Quest ohne Titel'],
+  en:['Original title · translation unavailable','Original objective · translation unavailable','Untitled quest'],
+  fr:['Titre original · traduction indisponible','Objectif original · traduction indisponible','Quête sans titre'],
+  es:['Título original · traducción no disponible','Objetivo original · traducción no disponible','Misión sin título'],
+  it:['Titolo originale · traduzione non disponibile','Obiettivo originale · traduzione non disponibile','Missione senza titolo']
+};
+function questDisplayText(raw,kind){
+  const locale=window.RFTDataLabels?.language()||lang;
+  const copy=QUEST_SOURCE_COPY[locale]||QUEST_SOURCE_COPY.en;
+  if(typeof raw==='string'&&raw.trim())return locale==='en'?raw:`${raw} (${copy[kind]})`;
+  const local=raw?.[locale];
+  if(typeof local==='string'&&local.trim())return local;
+  for(const source of ['en','de','fr','es','it']){
+    const original=raw?.[source];
+    if(typeof original==='string'&&original.trim())return `${original} (${copy[kind]})`;
+  }
+  return '';
+}
+function questName(x){
+  const label=questDisplayText(x?.name,0);
+  const locale=window.RFTDataLabels?.language()||lang;
+  if(label||!x?.id)return label;
+  return `${(QUEST_SOURCE_COPY[locale]||QUEST_SOURCE_COPY.en)[2]} [${x.id}]`;
+}
 function getQuestState(id){return questStates[id]||'open'}
 
 function goalExtras(level){const copy=level?.otherByLocale?.[catalogLocale()]??level?.other;return Array.isArray(copy)?copy.filter(Boolean):[]}
@@ -483,7 +507,7 @@ function drawQuestHeader(){
 
 function questCard(x){
   const st=getQuestState(x.id);
-  const objectives=(x.objectives||[]).map(o=>text(o)).filter(Boolean);
+  const objectives=(x.objectives||[]).map(o=>questDisplayText(o,1)).filter(Boolean);
   const required=questItemsText(x.requiredItemIds);
   const rewards=questItemsText(x.rewardItemIds);
   const granted=questItemsText(x.grantedItemIds);

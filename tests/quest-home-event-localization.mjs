@@ -16,6 +16,13 @@ const labels = {
   es:['Misiones','Estado de la misión','CONDICIÓN PRINCIPAL','Norteamérica','10 min antes','ID de origen'],
   it:['Missioni','Stato della missione','CONDIZIONE PRINCIPALE','Nord America','10 min prima','ID di origine']
 };
+const questCopy={
+  de:['Testquest','Laufen','Check the tower (Originalziel · Übersetzung fehlt)'],
+  en:['Test quest','Go','Check the tower'],
+  fr:['Test quest (Titre original · traduction indisponible)','Aller','Check the tower (Objectif original · traduction indisponible)'],
+  es:['Test quest (Título original · traducción no disponible)','Ir','Check the tower (Objetivo original · traducción no disponible)'],
+  it:['Test quest (Titolo originale · traduzione non disponibile)','Vai','Check the tower (Obiettivo originale · traduzione non disponibile)']
+};
 const eventNames={
   de:['Waffenruhe','Pendola-Pass','Kartenbedingung ohne Übersetzung','Karte ohne Übersetzung'],
   en:['Ceasefire','Pendola Pass','Test Original Event','Test Original Map'],
@@ -34,7 +41,7 @@ try {
   await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/items?ref=main',route=>route.fulfill({status:503,body:'{}'}));
   const questUrl='https://raw.githubusercontent.com/RaidTheory/arcraiders-data/main/quests/test-shortcut.json';
   await page.route('https://api.github.com/repos/RaidTheory/arcraiders-data/contents/quests?ref=main',route=>route.fulfill({json:[{name:'test-shortcut.json',type:'file',download_url:questUrl}]}));
-  await page.route(questUrl,route=>route.fulfill({json:{id:'quest-home-test',name:{en:'Test quest',de:'Testquest'},trader:'Celeste',objectives:[{en:'Go',de:'Laufen'}],requiredItemIds:[{itemId:'unknown_test_required',quantity:1}],rewardItemIds:[],grantedItemIds:[]}}));
+  await page.route(questUrl,route=>route.fulfill({json:{id:'quest-home-test',name:{en:'Test quest',de:'Testquest'},trader:'Celeste',objectives:[{en:'Go',de:'Laufen',fr:'Aller',es:'Ir',it:'Vai'},{en:'Check the tower'}],requiredItemIds:[{itemId:'unknown_test_required',quantity:1}],rewardItemIds:[],grantedItemIds:[]}}));
   const liveFeed='https://raw.githubusercontent.com/RamasFieldTool/Arc-companion/live-events-data/live-events.json';
   const recently=new Date(Date.now()-60000).toISOString();
   const later=new Date(Date.now()+7200000).toISOString();
@@ -60,6 +67,7 @@ try {
     await page.locator('#arcLanguageButton').click();
     await page.locator('#arcLanguageMenu [data-arc-language="'+code+'"]').click();
   };
+  let objectiveKeys;
   for (const [code,[name,status,event,region,lead,idLabel]] of Object.entries(labels)) {
     if(code!=='de')await changeLanguage(code);
     await shortcut.waitFor();
@@ -74,6 +82,13 @@ try {
     assert.equal(await fixtureQuest.locator('.quest-state').getAttribute('aria-label'),status);
     assert.equal(await fixtureQuest.locator('.quest-state [data-state="open"]').getAttribute('aria-pressed'),'true');
     assert((await fixtureQuest.locator('.quest-localized-item').innerText()).includes(idLabel),'Missing source-ID fallback label');
+    const [questTitle,...objectiveLabels]=questCopy[code];
+    assert.equal(await fixtureQuest.locator('h3').innerText(),questTitle);
+    await fixtureQuest.locator('summary').tap();
+    assert.deepEqual(await fixtureQuest.locator('.quest-objective > span').allTextContents(),objectiveLabels);
+    const keys=await fixtureQuest.locator('[data-objective-key]').evaluateAll(inputs=>inputs.map(input=>input.dataset.objectiveKey));
+    objectiveKeys??=keys;
+    assert.deepEqual(keys,objectiveKeys,'Locale changes must not change objective identities');
     assert.deepEqual(await progress(),before,'Opening the quest tracker must not change saved progress');
     await home();
     await page.waitForFunction(()=>document.activeElement?.id==='launcherQuestShortcut');
