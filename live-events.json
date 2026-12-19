@@ -1,402 +1,6 @@
 {
   "conditions": [
     {
-      "type": "minor",
-      "conditionName": "Bird City",
-      "mapDisplayName": "Buried City",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T13:00:00.000Z",
-          "end": "2026-12-19T14:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T19:00:00.000Z",
-          "end": "2026-12-19T20:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T08:00:00.000Z",
-          "end": "2026-12-19T09:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T04:00:00.000Z",
-          "end": "2026-12-19T05:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Ceasefire",
-      "mapDisplayName": "Stella Montis",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T13:00:00.000Z",
-          "end": "2026-12-19T14:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T19:00:00.000Z",
-          "end": "2026-12-19T20:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T08:00:00.000Z",
-          "end": "2026-12-19T09:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Night Raid",
-      "mapDisplayName": "Riven Tides",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T13:00:00.000Z",
-          "end": "2026-12-19T14:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T19:00:00.000Z",
-          "end": "2026-12-19T20:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T08:00:00.000Z",
-          "end": "2026-12-19T09:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/night-raid.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Harvester",
-      "mapDisplayName": "Spaceport",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T13:00:00.000Z",
-          "end": "2026-12-19T14:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T19:00:00.000Z",
-          "end": "2026-12-19T20:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T08:00:00.000Z",
-          "end": "2026-12-19T09:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T04:00:00.000Z",
-          "end": "2026-12-19T05:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Hidden Bunker",
-      "mapDisplayName": "Spaceport",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T13:00:00.000Z",
-          "end": "2026-12-19T14:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T19:00:00.000Z",
-          "end": "2026-12-19T20:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T08:00:00.000Z",
-          "end": "2026-12-19T09:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T04:00:00.000Z",
-          "end": "2026-12-19T05:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/hidden-bunker.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Ceasefire",
-      "mapDisplayName": "Buried City",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T14:00:00.000Z",
-          "end": "2026-12-19T15:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T09:00:00.000Z",
-          "end": "2026-12-19T10:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "ARC Frigate",
-      "mapDisplayName": "Pendola Pass",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T14:00:00.000Z",
-          "end": "2026-12-19T15:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T09:00:00.000Z",
-          "end": "2026-12-19T10:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T05:00:00.000Z",
-          "end": "2026-12-19T06:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/arc-frigate.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Launch Tower Loot",
-      "mapDisplayName": "Spaceport",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T14:00:00.000Z",
-          "end": "2026-12-19T15:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T09:00:00.000Z",
-          "end": "2026-12-19T10:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/launch-tower-loot.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Cold Snap",
-      "mapDisplayName": "Spaceport",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T14:00:00.000Z",
-          "end": "2026-12-19T15:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T09:00:00.000Z",
-          "end": "2026-12-19T10:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/cold-snap.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Matriarch",
-      "mapDisplayName": "Dam Battlegrounds",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T14:00:00.000Z",
-          "end": "2026-12-19T15:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T09:00:00.000Z",
-          "end": "2026-12-19T10:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T05:00:00.000Z",
-          "end": "2026-12-19T06:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/matriarch.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Bird City",
-      "mapDisplayName": "Buried City",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T15:00:00.000Z",
-          "end": "2026-12-19T16:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T10:00:00.000Z",
-          "end": "2026-12-19T11:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T06:00:00.000Z",
-          "end": "2026-12-19T07:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Snowblind",
-      "mapDisplayName": "Pendola Pass",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T15:00:00.000Z",
-          "end": "2026-12-19T16:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T10:00:00.000Z",
-          "end": "2026-12-19T11:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T06:00:00.000Z",
-          "end": "2026-12-19T07:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/snowblind.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Night Raid",
-      "mapDisplayName": "Stella Montis",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T15:00:00.000Z",
-          "end": "2026-12-19T16:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T10:00:00.000Z",
-          "end": "2026-12-19T11:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T06:00:00.000Z",
-          "end": "2026-12-19T07:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/night-raid.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Harvester",
-      "mapDisplayName": "The Blue Gate",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T15:00:00.000Z",
-          "end": "2026-12-19T16:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T10:00:00.000Z",
-          "end": "2026-12-19T11:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T06:00:00.000Z",
-          "end": "2026-12-19T07:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Ceasefire",
-      "mapDisplayName": "The Blue Gate",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T15:00:00.000Z",
-          "end": "2026-12-19T16:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T21:00:00.000Z",
-          "end": "2026-12-19T22:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T10:00:00.000Z",
-          "end": "2026-12-19T11:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
-    },
-    {
       "type": "major",
       "conditionName": "Cold Snap",
       "mapDisplayName": "Buried City",
@@ -945,18 +549,6 @@
       "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
     },
     {
-      "type": "major",
-      "conditionName": "Ceasefire",
-      "mapDisplayName": "Riven Tides",
-      "regions": {
-        "oceania": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
-    },
-    {
       "type": "minor",
       "conditionName": "Launch Tower Loot",
       "mapDisplayName": "Spaceport",
@@ -1035,18 +627,6 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/matriarch.svg"
-    },
-    {
-      "type": "major",
-      "conditionName": "Hurricane",
-      "mapDisplayName": "Dam Battlegrounds",
-      "regions": {
-        "oceania": {
-          "start": "2026-12-19T20:00:00.000Z",
-          "end": "2026-12-19T21:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/hurricane.svg"
     },
     {
       "type": "minor",
@@ -1203,34 +783,6 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
-    },
-    {
-      "type": "minor",
-      "conditionName": "Redirection",
-      "mapDisplayName": "Pendola Pass",
-      "regions": {
-        "europe": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "north-america": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "brazil": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "east-asia": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        },
-        "oceania": {
-          "start": "2026-12-19T22:00:00.000Z",
-          "end": "2026-12-19T23:00:00.000Z"
-        }
-      },
-      "iconUrl": "https://arcraiders.com/icons/map-conditions/redirection.svg"
     },
     {
       "type": "major",
@@ -4902,6 +4454,18 @@
     },
     {
       "type": "minor",
+      "conditionName": "Harvester",
+      "mapDisplayName": "Dam Battlegrounds",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
+    },
+    {
+      "type": "minor",
       "conditionName": "Bird City",
       "mapDisplayName": "Buried City",
       "regions": {
@@ -4927,6 +4491,30 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "ARC Frigate",
+      "mapDisplayName": "Buried City",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/arc-frigate.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Snowblind",
+      "mapDisplayName": "Pendola Pass",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/snowblind.svg"
     },
     {
       "type": "major",
@@ -5005,6 +4593,18 @@
       "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
     },
     {
+      "type": "minor",
+      "conditionName": "Matriarch",
+      "mapDisplayName": "The Blue Gate",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/matriarch.svg"
+    },
+    {
       "type": "major",
       "conditionName": "Cold Snap",
       "mapDisplayName": "Dam Battlegrounds",
@@ -5027,6 +4627,58 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/cold-snap.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Ceasefire",
+      "mapDisplayName": "Dam Battlegrounds",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
+    },
+    {
+      "type": "minor",
+      "conditionName": "Redirection",
+      "mapDisplayName": "Pendola Pass",
+      "regions": {
+        "europe": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        },
+        "oceania": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/redirection.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Ceasefire",
+      "mapDisplayName": "Pendola Pass",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
     },
     {
       "type": "major",
@@ -5051,6 +4703,30 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Night Raid",
+      "mapDisplayName": "Riven Tides",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/night-raid.svg"
+    },
+    {
+      "type": "minor",
+      "conditionName": "Harvester",
+      "mapDisplayName": "Spaceport",
+      "regions": {
+        "oceania": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
     },
     {
       "type": "major",
@@ -5438,6 +5114,150 @@
     },
     {
       "type": "minor",
+      "conditionName": "Harvester",
+      "mapDisplayName": "Spaceport",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T02:00:00.000Z",
+          "end": "2026-12-21T03:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T08:00:00.000Z",
+          "end": "2026-12-21T09:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Hurricane",
+      "mapDisplayName": "Dam Battlegrounds",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T02:00:00.000Z",
+          "end": "2026-12-21T03:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T08:00:00.000Z",
+          "end": "2026-12-21T09:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/hurricane.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "ARC Frigate",
+      "mapDisplayName": "Pendola Pass",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T03:00:00.000Z",
+          "end": "2026-12-21T04:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/arc-frigate.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Ceasefire",
+      "mapDisplayName": "Riven Tides",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T03:00:00.000Z",
+          "end": "2026-12-21T04:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
+    },
+    {
+      "type": "minor",
+      "conditionName": "Launch Tower Loot",
+      "mapDisplayName": "Spaceport",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T03:00:00.000Z",
+          "end": "2026-12-21T04:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/launch-tower-loot.svg"
+    },
+    {
+      "type": "minor",
+      "conditionName": "Lush Blooms",
+      "mapDisplayName": "The Blue Gate",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T03:00:00.000Z",
+          "end": "2026-12-21T04:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T09:00:00.000Z",
+          "end": "2026-12-21T10:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T22:00:00.000Z",
+          "end": "2026-12-20T23:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/lush-blooms.svg"
+    },
+    {
+      "type": "minor",
       "conditionName": "Matriarch",
       "mapDisplayName": "Dam Battlegrounds",
       "regions": {
@@ -5493,6 +5313,54 @@
       "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
     },
     {
+      "type": "major",
+      "conditionName": "Snowblind",
+      "mapDisplayName": "Pendola Pass",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T04:00:00.000Z",
+          "end": "2026-12-21T05:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T11:00:00.000Z",
+          "end": "2026-12-21T12:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/snowblind.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Night Raid",
+      "mapDisplayName": "Riven Tides",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T04:00:00.000Z",
+          "end": "2026-12-21T05:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T11:00:00.000Z",
+          "end": "2026-12-21T12:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/night-raid.svg"
+    },
+    {
       "type": "minor",
       "conditionName": "Harvester",
       "mapDisplayName": "The Blue Gate",
@@ -5519,6 +5387,30 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/harvester.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Ceasefire",
+      "mapDisplayName": "Dam Battlegrounds",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T04:00:00.000Z",
+          "end": "2026-12-21T05:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T11:00:00.000Z",
+          "end": "2026-12-21T12:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T10:00:00.000Z",
+          "end": "2026-12-21T11:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-20T23:00:00.000Z",
+          "end": "2026-12-21T00:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
     },
     {
       "type": "minor",
@@ -5603,7 +5495,91 @@
         }
       },
       "iconUrl": "https://arcraiders.com/icons/map-conditions/arc-frigate.svg"
+    },
+    {
+      "type": "minor",
+      "conditionName": "Bird City",
+      "mapDisplayName": "Buried City",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T06:00:00.000Z",
+          "end": "2026-12-21T07:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T13:00:00.000Z",
+          "end": "2026-12-21T14:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T12:00:00.000Z",
+          "end": "2026-12-21T13:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-21T01:00:00.000Z",
+          "end": "2026-12-21T02:00:00.000Z"
+        },
+        "oceania": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/bird-city.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Night Raid",
+      "mapDisplayName": "Stella Montis",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T06:00:00.000Z",
+          "end": "2026-12-21T07:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T13:00:00.000Z",
+          "end": "2026-12-21T14:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T12:00:00.000Z",
+          "end": "2026-12-21T13:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-21T01:00:00.000Z",
+          "end": "2026-12-21T02:00:00.000Z"
+        },
+        "oceania": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/night-raid.svg"
+    },
+    {
+      "type": "major",
+      "conditionName": "Ceasefire",
+      "mapDisplayName": "Riven Tides",
+      "regions": {
+        "europe": {
+          "start": "2026-12-21T06:00:00.000Z",
+          "end": "2026-12-21T07:00:00.000Z"
+        },
+        "north-america": {
+          "start": "2026-12-21T13:00:00.000Z",
+          "end": "2026-12-21T14:00:00.000Z"
+        },
+        "brazil": {
+          "start": "2026-12-21T12:00:00.000Z",
+          "end": "2026-12-21T13:00:00.000Z"
+        },
+        "east-asia": {
+          "start": "2026-12-21T01:00:00.000Z",
+          "end": "2026-12-21T02:00:00.000Z"
+        },
+        "oceania": {
+          "start": "2026-12-20T21:00:00.000Z",
+          "end": "2026-12-20T22:00:00.000Z"
+        }
+      },
+      "iconUrl": "https://arcraiders.com/icons/map-conditions/ceasefire.svg"
     }
   ],
-  "syncedAt": "2026-12-19T20:31:14Z"
+  "syncedAt": "2026-12-19T23:31:37Z"
 }
